@@ -3,7 +3,7 @@
 window.VOCAB = {
   work: { ko: '꿈의 일 (직업 대신)', en: 'Dream Work (jobs as actions)', items: [
     '요리사: 유명한 식당 운영하기|run a famous restaurant','요리사: 많은 사람에게 요리해 주기|cook for many people','제빵사: 내 빵집 열기|open my own bakery','카페 사장: 카페 운영하기|run a cafe',
-    '천문학자: 별 연구하기|study the stars','천문학자: 새로운 행성 발견하기|discover a new planet','우주비행사: 달 위를 걷기|walk on the moon','우주비행사: 우주 정거장에서 살기|live on a space station',
+    '천문학자: 별 연구하기|study the stars','물리학자: 물리학 연구하기|study physics','물리학자: 우주의 비밀 풀기|solve the mysteries of the universe','물리학자: 노벨상 받기|win a Nobel Prize','수학자: 어려운 수학 문제 풀기|solve a very hard math problem','천문학자: 새로운 행성 발견하기|discover a new planet','우주비행사: 달 위를 걷기|walk on the moon','우주비행사: 우주 정거장에서 살기|live on a space station',
     '동물학자: 야생 동물 연구하기|study wild animals','파충류 학자: 뱀과 도마뱀 연구하기|study snakes and lizards','해양 생물학자: 바다 동물 연구하기|study sea animals','곤충학자: 곤충 연구하기|study insects',
     '고생물학자: 공룡 화석 찾기|find dinosaur fossils','수의사: 아픈 동물 돕기|help sick animals','사육사: 동물원 동물 돌보기|take care of animals at a zoo','동물 조련사: 돌고래 훈련하기|train dolphins',
     '의사: 아픈 사람 돕기|help sick people','간호사: 환자 돌보기|take care of sick people','선생님: 아이들 가르치기|teach children','과학자: 과학 실험하기|do science experiments',
@@ -22,12 +22,17 @@ window.VOCAB = {
     '올림픽 보기|watch the Olympics','에펠탑 보기|see the Eiffel Tower','피라미드 보기|see the pyramids','사막에서 낙타 타기|ride a camel in the desert','정글 탐험하기|explore a jungle','남극 가기|go to Antarctica',
     '펭귄 보기|see penguins','코알라 안아 보기|hug a koala','판다 보기|see a panda','고래 보기|see a whale','스쿠버 다이빙 하기|go scuba diving','번지 점프 하기|go bungee jumping',
     '패러글라이딩 하기|go paragliding','한라산 오르기|climb Hallasan','에베레스트 오르기|climb Mount Everest','마라톤 완주하기|finish a marathon','외국에서 살기|live in another country','외국 친구 사귀기|make foreign friends',
-    '영어로 자유롭게 말하기|speak English well','5개 국어 하기|speak five languages','내 가게 열기|open my own shop','카페 열기|open a cafe','큰 집에서 살기|live in a big house','수영장 있는 집|have a house with a pool',
+    '복권 1등 당첨되기|win first prize in the lottery','부자 되기|become rich','건물 사기|buy a building','수능에서 좋은 점수 받기|get a high score on the CSAT','수능 만점 받기|get a perfect score on the CSAT','좋은 대학교 가기|go to a good university','장학금 받기|get a scholarship','북극곰 보기|see polar bears','남극에서 펭귄 보기|see penguins in Antarctica','통일된 한국에서 기차 타기|ride a train across a united Korea','영어로 자유롭게 말하기|speak English well','5개 국어 하기|speak five languages','내 가게 열기|open my own shop','카페 열기|open a cafe','큰 집에서 살기|live in a big house','수영장 있는 집|have a house with a pool',
     '강아지 키우기|have a puppy','고양이 키우기|have a cat','말 타기|ride a horse','캠핑카 여행|travel in a camping car','기차로 여행하기|travel by train','크루즈 여행|go on a cruise',
     '무대에서 공연하기|perform on stage','콘서트 열기|have my own concert','앨범 내기|make my own album','영화 만들기|make a movie','게임 만들기|make a video game','앱 만들기|make an app',
     '로봇 만들기|make a robot','발명하기|invent something','상 받기|win a prize','금메달 따기|win a gold medal','기네스 기록 세우기|set a world record','100권 읽기|read 100 books',
     '부모님께 선물하기|buy a present for my parents','가족 여행 보내 드리기|send my parents on a trip','어려운 사람 돕기|help people in need','나무 심기|plant trees','지구 지키기|protect the Earth','유튜브 채널 만들기|start a YouTube channel',
     '방탈출 성공하기|escape an escape room','하루 종일 게임하기|play games all day','하루 종일 자기|sleep all day','세상에서 제일 큰 피자 먹기|eat the biggest pizza in the world','모든 나라 음식 먹어 보기|try food from every country','눈 내리는 나라 가기|visit a snowy country'
+  ]},
+  lang: { ko: '언어 (learn ~)', en: 'Languages', items: [
+    '영어|English','일본어|Japanese','중국어|Chinese','러시아어|Russian','덴마크어|Danish','스페인어|Spanish','프랑스어|French','독일어|German',
+    '이탈리아어|Italian','베트남어|Vietnamese','태국어|Thai','아랍어|Arabic','힌디어|Hindi','포르투갈어|Portuguese','노르웨이어|Norwegian','스웨덴어|Swedish',
+    '몽골어|Mongolian','튀르키예어|Turkish','라틴어|Latin','수어 (손으로 말하는 언어)|sign language','외국어 3개|three foreign languages','여러 나라 말|many languages'
   ]},
   act: { ko: '활동', en: 'Activities', items: [
     '수영하다|go swimming|went swimming','캠핑 가다|go camping|went camping','스키 타다|ski|skied','스노보드 타다|snowboard|snowboarded',
@@ -92,7 +97,7 @@ window.VOCAB = {
     '싱가포르|Singapore','말레이시아|Malaysia','인도네시아|Indonesia','발리|Bali','괌|Guam','사이판|Saipan','하와이|Hawaii','미국|the USA',
     '뉴욕|New York','캐나다|Canada','멕시코|Mexico','브라질|Brazil','영국|the UK','런던|London','프랑스|France','파리|Paris',
     '이탈리아|Italy','로마|Rome','스페인|Spain','독일|Germany','스위스|Switzerland','핀란드|Finland','호주|Australia','시드니|Sydney',
-    '뉴질랜드|New Zealand','이집트|Egypt','인도|India','몽골|Mongolia','튀르키예|Turkey','그리스|Greece','디즈니랜드|Disneyland','세계 일주|around the world'
+    '뉴질랜드|New Zealand','이집트|Egypt','인도|India','몽골|Mongolia','튀르키예|Turkey','그리스|Greece','덴마크|Denmark','코펜하겐|Copenhagen','노르웨이|Norway','스웨덴|Sweden','아이슬란드|Iceland','네덜란드|the Netherlands','러시아|Russia','북한|North Korea','평양|Pyongyang','백두산|Baekdusan','북극|the North Pole','북극 지방|the Arctic','남극|Antarctica','남극점|the South Pole','아프리카|Africa','페루|Peru','두바이|Dubai','우주|space','디즈니랜드|Disneyland','세계 일주|around the world'
   ]},
   people: { ko: '사람·동물', en: 'People & Pets', items: [
     '엄마|my mom','아빠|my dad','부모님|my parents','가족|my family','형/오빠|my older brother','남동생|my younger brother','언니/누나|my older sister','여동생|my younger sister',

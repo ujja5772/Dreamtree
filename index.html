@@ -217,12 +217,18 @@ body.helper-open #swrite .wrap{padding-right:360px}
 .gbtn{background:#fff;border:2px solid var(--line);color:var(--ink);font-size:15px;padding:6px 12px}
 .gbtn.on{background:var(--green);color:#fff;border-color:var(--green)}.gbtn.on .en{color:#e8f5ee}
 .mytree .o{width:15%}
+.topList{display:flex;flex-direction:column;gap:6px;margin-top:6px}.topItem{display:flex;gap:10px;align-items:center;text-align:left;font:800 16px Nunito,sans-serif;padding:9px 12px;border-radius:12px;border:2px solid #e6dcc3;background:#fffdf6;cursor:pointer;color:var(--ink)}.topItem:hover{border-color:#e8c766}.topItem.on{background:linear-gradient(160deg,#fff8de,#ffeeb0);border-color:#e0b43a;box-shadow:0 3px 0 #e8c766}.topItem .crown{font-size:20px;width:26px;text-align:center;color:#c9a43a}
+.morePanel{border-bottom:2px dashed #e6dcc3;padding-bottom:14px;margin-bottom:16px}
+.shopBtn[disabled]{background:#efe9da!important;color:#5f5643!important;opacity:1!important;box-shadow:none!important}.shopBtn[disabled] .en{color:#5f5643!important}
+.nextBox{text-align:center;margin-top:18px;padding-top:16px;border-top:2px dashed #e6dcc3}.nextBox .btn.big{font-size:20px;padding:14px 30px}.nextBox .btn[disabled]{opacity:.6}
 .moreBox{text-align:center;margin:6px 0 14px}.moreBox .btn{border-style:dashed;padding:10px 22px}.line.more label{color:#2f7d5b}
 .treeCard .mytree .o[data-k]{cursor:pointer;transition:transform .15s;touch-action:none;user-select:none;-webkit-user-drag:none}.treeCard .mytree .o img{pointer-events:none}.treeCard .mytree .o[data-k].dragging{transform:translate(-50%,-50%) scale(1.25);z-index:5;filter:drop-shadow(0 6px 8px rgba(0,0,0,.35));cursor:grabbing;transition:none}.treeCard .mytree .o[data-k]:hover{transform:translate(-50%,-50%) scale(1.15)}
 .cardList{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .cm{display:grid;grid-template-columns:170px 1fr;gap:12px;background:#fff;border:2px solid var(--line);border-radius:16px;padding:12px}
 .cmImg{width:170px;height:170px;border-radius:12px;background:#f3efe8;display:flex;align-items:center;justify-content:center;overflow:hidden;text-align:center;color:var(--sub)}
 .cmImg img{width:100%;height:100%;object-fit:cover}
+.rvL{display:flex;justify-content:space-between;gap:6px;align-items:center;padding:1px 0}.rvL.rj span{text-decoration:line-through;color:#c0392b}.rjBtn{border:1.5px solid #e0c9a6;background:#fff;border-radius:8px;font-size:12px;padding:1px 7px;cursor:pointer;color:#a0522d;white-space:nowrap}.rvL.rj .rjBtn{background:#fdecea;border-color:#e6a49c}
+.rjLine input{border-color:#e67e22!important;background:#fff6ec}.rjTag{display:block;color:#c0392b;font-weight:800;font-size:13px;margin-top:2px}
 .cmLines{font-family:'Nunito';font-weight:800;font-size:14px;line-height:1.5;margin:6px 0}
 .cmPrompt{width:100%;height:84px;font-size:12px;border:2px solid var(--line);border-radius:8px;padding:6px;resize:vertical;font-family:'Nunito';color:var(--sub)}
 .gsel{background:#fff;border:2px solid var(--line);font-size:13px;padding:3px 8px;color:var(--ink)}.gsel.on{background:var(--ink);color:#fff;border-color:var(--ink)}
@@ -450,8 +456,8 @@ img.santaFly{position:fixed;top:14%;left:-40%;width:min(520px,60vw);z-index:90;a
       <div class="who" id="whoLabel"></div>
       <div class="tabs">
         <button class="tab on" data-t="t1" onclick="showTab('t1')">1단계 버킷리스트 쓰기<span class="en">Step 1 · Write</span></button>
-        <button class="tab" data-t="t2" onclick="showTab('t2')">2단계 미션 &amp; 발표 연습<span class="en">Step 2 · Missions &amp; Practice</span></button>
-        <button class="tab" data-t="t3" onclick="showTab('t3')">3단계 비밀 주문<span class="en">Step 3 · Secret Spells</span></button>
+        <button class="tab" data-t="t2" onclick="showTab('t2')">2단계 1위 고르기 &amp; 발표 연습<span class="en">Step 2 · My #1 &amp; Practice</span></button>
+        <button class="tab" data-t="t3" onclick="showTab('t3')">3단계 더 쓰기 &amp; 비밀 주문<span class="en">Step 3 · More &amp; Secret Spells</span></button>
       </div>
       <div class="row">
         <button class="btn gold small" id="helperBtn" onclick="toggleHelper()">📖 단어 도우미<span class="en">Word Helper</span></button>
@@ -468,10 +474,6 @@ img.santaFly{position:fixed;top:14%;left:-40%;width:min(520px,60vw);z-index:90;a
           </div>
           <button class="btn ghost small" onclick="toggleEx()">💡 예시<span class="en">Example</span></button>
         </div>
-        <div class="row" style="margin:8px 0 10px;gap:16px">
-          <div class="row"><label class="ko" style="font-size:16px">카드 그림 주인공<span class="en">Card picture</span></label>
-            <button class="gbtn" data-g="boy">👦 남자아이<span class="en">boy</span></button><button class="gbtn" data-g="girl">👧 여자아이<span class="en">girl</span></button></div>
-        </div>
         <div class="example hidden" id="exBox" style="display:block"></div>
         <div id="lines" class="linesGrid"></div>
         <div class="actions">
@@ -479,7 +481,7 @@ img.santaFly{position:fixed;top:14%;left:-40%;width:min(520px,60vw);z-index:90;a
           <button class="btn gold" onclick="applyAll()">✨ 고친 문장 모두 적용<span class="en">Apply all fixes</span></button>
           <button class="btn red" onclick="submitMain()">🌟 제출하기<span class="en">Submit</span></button>
         </div>
-        <p class="ko" style="text-align:center;color:var(--sub);font-size:14px;margin:8px 0 0">5문장 이상 쓰고 검사를 통과하면 제출할 수 있어요. 복사·붙여넣기는 안 돼요.<span class="en">Write 5+ sentences and pass the check. No copy &amp; paste.</span></p>
+        <p class="ko" style="text-align:center;color:var(--sub);font-size:14px;margin:8px 0 0">기본 5문장을 모두 쓰고 검사를 통과하면 제출할 수 있어요. 복사·붙여넣기는 안 돼요.<span class="en">Write 5+ sentences and pass the check. No copy &amp; paste.</span></p>
       </div>
       <div class="treeCard" id="treeCard1"></div>
     </div>
@@ -492,6 +494,12 @@ img.santaFly{position:fixed;top:14%;left:-40%;width:min(520px,60vw);z-index:90;a
 
     <div id="t3" class="hidden side2">
       <div class="panel">
+        <div id="morePanel" class="morePanel">
+          <h2 style="font-size:24px">➕ 버킷리스트 더 쓰기<span class="en" style="font-size:.6em">More dreams · +10 points each</span></h2>
+          <div id="moreLock" class="en"></div>
+          <div id="moreLines" class="linesGrid"></div>
+          <div id="moreBox" class="moreBox"></div>
+        </div>
         <h2 style="font-size:26px">🔮 비밀 주문 연습장<span class="en" style="font-size:.55em">Secret Spell Practice</span></h2>
         <div class="ko" style="color:var(--sub);font-size:15px;margin:4px 0 10px">영어 문장을 바르게 쓰면 주문이 걸려요. 어떤 문장을 쓰면 트리에 깜짝 선물이 생길까요? 힌트를 보고 숨은 비밀을 찾아봐요!<span class="en">Type correct sentences to cast spells. Some sentences unlock secret surprises on your tree. Find them all!</span></div>
         <div class="row" style="flex-wrap:nowrap"><input id="spell" maxlength="140" placeholder="주문을 영어로 써요 / Type a sentence" autocomplete="off"><button class="btn red" onclick="castSpell()" style="white-space:nowrap">✨ 주문 걸기<span class="en">Cast</span></button></div>
@@ -507,9 +515,8 @@ img.santaFly{position:fixed;top:14%;left:-40%;width:min(520px,60vw);z-index:90;a
     <div id="t2" class="hidden side2">
       <div class="panel">
         <div class="myList" id="myList"></div>
-        <h2 style="font-size:24px;margin-bottom:10px">✍️ 문장 미션<span class="en" style="font-size:.6em">Writing missions · one ornament each</span></h2>
-        <div class="missions" id="missionBox"></div>
-        <div class="actions"><button class="btn red" onclick="saveMissions()">💾 검사하고 저장하기<span class="en">Check &amp; Save</span></button></div>
+        <div class="missions hidden" id="missionBox"></div>
+
         <div class="speak">
           <h3 style="font-size:22px">🎤 발표 연습 미션<span class="en">Speaking missions</span></h3>
           <div class="pm" id="pracBox" style="grid-template-columns:1fr 1fr;margin-top:8px"></div>
@@ -523,6 +530,7 @@ img.santaFly{position:fixed;top:14%;left:-40%;width:min(520px,60vw);z-index:90;a
           <p class="ko" style="color:var(--sub);margin:0 0 6px;font-size:14px">문장을 누르면 하나씩 들을 수 있어요. 내 녹음은 이 기기에만 저장돼요 (서버에 올라가지 않아요).<span class="en">Tap a sentence to hear it. Your recording stays on this device only.</span></p>
           <div class="script" id="script"></div>
         </div>
+        <div class="nextBox" id="nextBox"></div>
       </div>
       <div class="treeCard" id="treeCard2"></div>
     </div>
@@ -569,7 +577,7 @@ img.santaFly{position:fixed;top:14%;left:-40%;width:min(520px,60vw);z-index:90;a
     <div class="nchips" id="nchips"></div>
     <button class="btn ghost" onclick="toggleNames()" id="nameBtn"></button>
     <button class="btn ghost" onclick="loadTree(true)">🔄 새로고침<span class="en">Refresh</span></button>
-    <button class="btn gold" onclick="openCards()">🖼 카드 만들기 (수업 후)<span class="en">Card maker (after class)</span></button>
+    <button class="btn gold" onclick="openCards()">📝 문장 검토 · 카드 만들기<span class="en">Review &amp; card maker</span></button>
     <button class="btn ghost" onclick="openQR()">📱 우리 반 QR 코드<span class="en">Class QR code</span></button>
     <button class="btn ghost" onclick="openSettings()">⚙️ 설정<span class="en">Settings</span></button>
     <button class="btn ghost" onclick="tLogout()">나가기<span class="en">Exit</span></button>
@@ -581,11 +589,11 @@ img.santaFly{position:fixed;top:14%;left:-40%;width:min(520px,60vw);z-index:90;a
 <section id="cards" class="hidden">
   <div class="wrap">
     <div class="topbar">
-      <h2 style="font-size:28px">🖼 버킷리스트 카드 만들기<span class="en" style="font-size:.55em">Bucket list card maker (teacher only)</span></h2>
+      <h2 style="font-size:28px">📝 문장 검토 · 카드 만들기<span class="en" style="font-size:.55em">Review sentences &amp; make cards (teacher only)</span></h2>
       <div class="row"><button class="btn" style="background:#5b5bd6" onclick="aiAll()">🤖 그림 없는 학생 모두 AI로 만들기<span class="en">Make all missing pictures</span></button><button class="btn red" onclick="printCards()">🖨 이 반 카드 모두 출력<span class="en">Print all cards</span></button><button class="btn ghost" onclick="closeCards()">← 돌아가기<span class="en">Back</span></button></div>
     </div>
     <div class="ctabs" id="cctabs" style="max-width:420px;margin-bottom:10px"></div>
-    <div class="panel ko" style="font-size:15px;margin-bottom:12px">🤖 AI로 그림 만들기를 누르면 Google AI가 그림을 자동으로 그려요. 직접 만든 그림이 있으면 🖼 그림 넣기로 올려도 돼요. 프롬프트는 고쳐 써도 돼요. 그림은 이 컴퓨터 브라우저에만 저장되고 서버에는 올라가지 않아요.
+    <div class="panel ko" style="font-size:15px;margin-bottom:12px">↩ 엉뚱한 문장 옆 <b>↩</b>를 누르면 학생 화면에 "다시 써 달래요"가 떠요. 그 문장은 반 트리·발표·카드·포인트에서 빠지고, 학생이 고쳐 저장하면 표시가 사라져요.<br>🤖 AI로 그림 만들기를 누르면 Google AI가 그림을 자동으로 그려요. 직접 만든 그림이 있으면 🖼 그림 넣기로 올려도 돼요. 프롬프트는 고쳐 써도 돼요. 그림은 이 컴퓨터 브라우저에만 저장되고 서버에는 올라가지 않아요.
       <span class="en">Press "Make with AI" to draw with Google AI, or add your own picture. Pictures stay in this browser only.</span></div>
     <div id="cardList" class="cardList"></div>
   </div>
@@ -614,16 +622,14 @@ function toast(ko,en=''){const t=$('toast');t.innerHTML=esc(ko)+(en?`<span class
 
 /* ========== BUCKET LIST & MISSIONS ========== */
 const ROWS=[['가 보고 싶은 곳','A place to visit','I want to travel to '],['해 보고 싶은 경험','An experience to try','I want to '],['배우고 싶은 것','Something to learn','I want to learn '],['만나고 싶은 사람','Someone to meet','I want to meet '],
-  ['갖고 싶은 것','Something to have','I want to have '],['도전하고 싶은 것','A challenge','I want to '],['누군가를 위해 하고 싶은 일','Something for someone','I want to '],['그 외 (자유)','Anything else','I want to ']];
+  ['갖고 싶은 것','Something to have','I want to have ']];
+const EXTRA_ROWS=[['도전하고 싶은 것','A challenge','I want to '],['누군가를 위해 하고 싶은 일','Something for someone','I want to '],['그 외 (자유)','Anything else','I want to ']];
 const MIN_LINES=5,MAX_ROWS=20;
-const rowDef=i=>ROWS[i]||['더 이루고 싶은 꿈','More dreams','I want to '];
-const EXAMPLE=['I want to travel to Canada.','I want to swim with dolphins.','I want to learn how to fly a plane.','I want to meet my favorite singer.','I want to have a big dog.','I want to climb Hallasan.','I want to buy a present for my parents.'];
+const rowDef=i=>ROWS[i]||EXTRA_ROWS[i-ROWS.length]||['더 이루고 싶은 꿈','More dreams','I want to '];
+const EXAMPLE=['I want to travel to Canada.','I want to swim with dolphins.','I want to learn how to fly a plane.','I want to meet my favorite singer.','I want to have a big dog.'];
 const LINE_ORNS=[1,2,3,5,8,12,9,11];
-const WRITE_M=[
-  {k:'m1',up:true,orn:6,st:'I want to ',t:'내 문장 꾸미기: with ~',en:'Upgrade a sentence: add "with ~"',ex:'I want to travel to Canada. → I want to travel to Canada with my family.',test:s=>/\bwith\b/i.test(s)},
-  {k:'m2',up:true,orn:4,st:'I want to ',t:'내 문장 꾸미기: 언제?',en:'Upgrade a sentence: add someday / when I grow up / before I turn 20',ex:'I want to see a whale. → I want to see a whale someday. (with ~ 문장에 이어서 써도 돼요!)',test:s=>/\b(someday|one day|when I grow up|before I turn|in the future|once in my life|in my life|next year|this year)\b/i.test(s)},
-  {k:'m4',orn:7,st:'I really want to ',t:'버킷리스트 1위',en:'My #1 dream: I really want to ~!',ex:'I really want to go to space!',test:s=>/^I really want to\b/i.test(s)},
-];
+const WRITE_M=[]; // 문장 미션은 없앴어요
+const TOP_M={k:'tp',orn:7};
 const PRAC_M=[
   {k:'pl',orn:3,t:'🔊 끝까지 듣기',en:'Listen to the whole speech'},
   {k:'pr',orn:2,t:'⏺ 내 발표 녹음하기',en:'Record your speech (10+ seconds)'},
@@ -633,17 +639,21 @@ const SLOT_LINES=[[50,46],[40,37],[60,37],[32,48],[68,48],[42,58],[58,58],[50,69
 const SLOT_M=[[27,59],[73,59],[36,69],[64,69],[50,79]];
 const SLOT_P=[[22,70],[78,70]];
 const okLines=lines=>(lines||[]).filter(Boolean);
-// 꾸미기 미션(m1,m2)은 원래 문장을 바꿔 끼우고, 나머지 미션은 새 문장으로 덧붙여요
-function finalLines(nw,bonus){const L=[...(nw||[])];['m1','m2'].forEach(k=>{if(bonus&&bonus[k]&&bonus[k+'i']!=null&&L[bonus[k+'i']])L[bonus[k+'i']]=bonus[k]});return L.filter(Boolean)}
-function extraLines(bonus){return ['m1','m2','m4'].filter(k=>bonus&&bonus[k]&&!((k==='m1'||k==='m2')&&bonus[k+'i']!=null)).map(k=>bonus[k])}
+const rjOf=b=>(b&&Array.isArray(b.rj))?b.rj:[];
+const validLines=(nw,b)=>{const rj=rjOf(b);return (nw||[]).map((x,i)=>rj.includes(i)?'':x)};
+// 꾸미기 미션(m1)은 원래 문장을 바꿔 끼우고, 나머지 미션은 새 문장으로 덧붙여요
+function finalLines(nw,bonus){return validLines(nw,bonus).filter(Boolean)}
+function topOf(nw,b){return b&&b.tp&&b.top!=null&&(nw||[])[b.top]&&!rjOf(b).includes(b.top)?nw[b.top]:''}
+function rankedLines(nw,b){const t=topOf(nw,b),L=finalLines(nw,b);return t?[t,...L.filter(x=>x!==t)]:L}
+function extraLines(bonus){return []}
 // 🛍 상점: 문장·미션·주문으로 포인트를 모아 오너먼트를 사서 트리를 꾸며요
 const PRICE=[0,10,10,10,10,12,12,15,15,15,20,20,25,
   30,30,35,40,30,30,30,40,35,40,35,30,45,50,35,40,45,40,40,50];
 const PT={line:10,mission:15,spell:2,secret:10,spellCap:30};
 function earned(lines,bonus){const b=bonus||{};const sp=b.sp||{};
-  return okLines(lines).length*PT.line+[...WRITE_M,...PRAC_M].filter(m=>b[m.k]).length*PT.mission+Math.min(sp.c||0,PT.spellCap)*PT.spell+(b.fx||[]).length*PT.secret}
+  return okLines(validLines(lines,b)).length*PT.line+[TOP_M,...PRAC_M].filter(m=>b[m.k]).length*PT.mission+Math.min(sp.c||0,PT.spellCap)*PT.spell+(b.fx||[]).length*PT.secret}
 function spent(bonus){return ((bonus&&bonus.inv)||[]).reduce((a,n)=>a+(PRICE[n]||0),0)}
-function points(lines,bonus){return earned(lines,bonus)-spent(bonus)}
+function points(lines,bonus){return Math.max(0,earned(lines,bonus)-spent(bonus))}
 function collected(lines,bonus){return ((bonus&&bonus.inv)||[]).length}
 const MAX_INV=18;
 
@@ -652,16 +662,16 @@ let DEMO=!/(netlify\.app|vercel\.app|github\.io)$/i.test(location.hostname)||/#d
 function demoSeed(){
   const mk=(no,name,orn,nw,bonus={})=>({id:no,class_no:1,student_no:no,pin:'0000',name,last:[],new:nw,bonus,stars:collected(nw,bonus),orn,opened:false,presented:false});
   return {pw:'1234',numbers:{1:[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,51,52,53,54,55],2:[],3:[],4:[]},seq:100,wishes:[
-    mk(1,'',1,['I want to travel to Canada.','I want to see the Northern Lights.','I want to learn the violin.','I want to meet my favorite singer.','I want to have a puppy.'],{g:'girl',inv:[2,5,8,12,3],m1:'I want to travel to Canada with my family.',m1i:0,m4:'I really want to go to space!',pl:true}),
+    mk(1,'',1,['I want to travel to Canada.','I want to see the Northern Lights.','I want to learn the violin.','I want to meet my favorite singer.','I want to have a puppy.'],{g:'girl',inv:[2,5,8,12,3],tp:true,top:0,pl:true}),
     mk(2,'',12,['I want to travel to Japan.','I want to ride a hot air balloon.','I want to learn coding.','I want to meet a famous soccer player.','I want to have a big house.','I want to climb Mount Everest.'],{g:'boy',inv:[1,4,11],m2:'I want to climb Mount Everest when I grow up.',m2i:5}),
     mk(5,'',3,['I want to travel around the world.','I want to go to space.','I want to learn skiing.','I want to make a robot.','I want to win a gold medal.'],{g:'boy',inv:[3,7,10,9],m1:'I want to learn skiing with my dad.',m1i:2,pl:true,pr:true}),
     mk(8,'',9,['I want to travel to Australia.','I want to hug a koala.','I want to learn the drums.','I want to open a cafe.','I want to write a book.'],{g:'girl',inv:[5,9,26,13]}),
-    mk(12,'',6,['I want to swim with dolphins.','I want to go skydiving.','I want to learn how to fly a plane.','I want to meet a famous chef.','I want to have a camping car.','I want to finish a marathon.','I want to help people in need.'],{g:'boy',inv:[1,2,3,5,7,9,10,11,12,4,8,6],m1:'I want to swim with dolphins with my best friend.',m1i:0,m2:'I want to go skydiving before I turn 20.',m2i:1,m4:'I really want to go skydiving!',pl:true,pr:true,fx:['lights','santa','snow','gifts'],sp:{w:6,d:1,g:['a','b','c'],q:0}}),
+    mk(12,'',6,['I want to swim with dolphins.','I want to go skydiving.','I want to learn how to fly a plane.','I want to meet a famous chef.','I want to have a camping car.','I want to finish a marathon.','I want to help people in need.'],{g:'boy',inv:[1,2,3,5,7,9,10,11,12,4,8,6],tp:true,top:1,pl:true,pr:true,fx:['lights','santa','snow','gifts'],sp:{w:6,d:1,g:['a','b','c'],q:0}}),
   ]};
 }
 let DB=null;
-function dbLoad(){if(DB)return DB;const d=ls.get('wt_demo_db16');DB=d||demoSeed();return DB}
-function dbSave(){ls.set('wt_demo_db16',DB)}
+function dbLoad(){if(DB)return DB;const d=ls.get('wt_demo_db18');DB=d||demoSeed();return DB}
+function dbSave(){ls.set('wt_demo_db18',DB)}
 function fail(m){throw new Error(m)}
 const MOCK={
   wt_status:()=>({has_pw:true}),wt_setup:()=>true,
@@ -671,7 +681,9 @@ const MOCK={
   wt_my:a=>{const w=dbLoad().wishes.find(x=>x.class_no===a.p_class&&x.student_no===a.p_no);if(!w)return null;if(w.pin!==a.p_pin)fail('bad_pin');return{name:w.name,last:w.last,new:w.new,bonus:w.bonus,stars:w.stars,orn:w.orn}},
   wt_save:a=>{const d=dbLoad();if(!/^\d{4}$/.test(a.p_pin))fail('bad_pin_format');let w=d.wishes.find(x=>x.class_no===a.p_class&&x.student_no===a.p_no);
     if(w){if(w.pin!==a.p_pin)fail('bad_pin')}else{w={id:++d.seq,class_no:a.p_class,student_no:a.p_no,pin:a.p_pin,opened:false,presented:false};d.wishes.push(w)}
-    Object.assign(w,{name:a.p_name,last:a.p_last,new:a.p_new,bonus:a.p_bonus,stars:a.p_stars,orn:a.p_orn});dbSave();return true},
+    const oldN=w.new||[],rj=((w.bonus&&w.bonus.rj)||[]).filter(i=>(oldN[i]||'')===(a.p_new[i]||'')&&a.p_new[i]);const nb={...a.p_bonus};delete nb.rj;if(rj.length)nb.rj=rj;
+    Object.assign(w,{name:a.p_name,last:a.p_last,new:a.p_new,bonus:nb,stars:a.p_stars,orn:a.p_orn});dbSave();return true},
+  wt_return_line:a=>{const d=dbLoad();if(a.p_pw!==d.pw)fail('bad_pw');const w=d.wishes.find(x=>x.id===a.p_id);if(!w)fail('not_found');w.bonus=w.bonus||{};let v=w.bonus.rj||[];v=v.includes(a.p_idx)?v.filter(x=>x!==a.p_idx):[...v,a.p_idx];w.bonus.rj=v;dbSave();return v},
   wt_tree:a=>{const d=dbLoad();if(a.p_pw!==d.pw)fail('bad_pw');return d.wishes.filter(x=>x.class_no===a.p_class).sort((x,y)=>x.student_no-y.student_no).map(x=>({id:x.id,no:x.student_no,name:x.name,last:x.last,new:x.new,bonus:x.bonus,stars:x.stars,orn:x.orn,opened:x.opened,presented:x.presented}))},
   wt_teacher_action:a=>{const d=dbLoad();if(a.p_pw!==d.pw)fail('bad_pw');const i=d.wishes.findIndex(x=>x.id===a.p_id);if(i<0)return true;const w=d.wishes[i];
     if(a.p_action==='open')w.opened=true;else if(a.p_action==='close'){w.opened=false;w.presented=false}else if(a.p_action==='presented'){w.opened=true;w.presented=true}else if(a.p_action==='unpresent')w.presented=false;else if(a.p_action==='delete')d.wishes.splice(i,1);dbSave();return true},
@@ -777,10 +789,12 @@ const VERBS=new Set([...Object.keys(PAST).filter(v=>!v.endsWith('_')),'try','be'
 const NUMW='two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|twenty|thirty|fifty|hundred|many|lots of|a lot of';
 const PLURAL={book:'books',movie:'movies',song:'songs',friend:'friends',country:'countries',city:'cities',place:'places',game:'games',picture:'pictures',cake:'cakes',comic:'comics',novel:'novels',time:'times',trip:'trips',word:'words',cookie:'cookies'};
 function cleanBasic(s){return s.replace(/\s+/g,' ').trim().replace(/\s+([.!?,])/g,'$1').replace(/([.!?,])(?=[A-Za-z])/g,'$1 ').replace(/\bi\b/g,'I')}
+const BAD_RE=/\b(alcohol|beers?|soju|wine|whiskey|vodka|drunk|cigarettes?|cigars?|tobacco|smok(e|es|ed|ing)|vap(e|es|ing)|(break|smash|destroy|crack)(s|ed|ing)?\s+(the\s+|a\s+|my\s+|our\s+)?(tvs?|televisions?|windows?|phones?|computers?|cars?|doors?|house|school|things)|gambl(e|ing)|missiles?|bombs?|guns?|rifles?|pistols?|nukes?|nuclear weapons?|grenades?|weapons?|kill(s|ed|ing)?|murder|die|dead|death|war|fight people|hit people|drugs?|steal|rob|poop|butt|stupid|idiot)\b/i;
 function checkLine(raw,side){
   const iss=[];const add=(ko,en,fix,extra)=>{if(!iss.some(i=>i.ko===ko))iss.push({ko,en,fix,...extra})};
   let f=cleanBasic(raw||'');if(!f)return {empty:true};
   if(/[ㄱ-ㅎ가-힣]/.test(f))add('한글이 섞여 있어요. 단어 도우미로 찾아서 영어로 써요.','Write it in English. Try the Word Helper.',false);
+  if(side!=='spell'&&BAD_RE.test(f))add('꿈 트리에는 모두가 기분 좋은 꿈을 걸어요. 다른 꿈으로 바꿔 볼까요?','Let\'s hang happy dreams on our tree. Try another one!',false);
   if(/^[a-z]/.test(f)){f=f[0].toUpperCase()+f.slice(1);add('문장 첫 글자는 대문자로 써요.','Start with a capital letter.',true)}
   if(/\bi\b/.test(raw))add('"i"는 항상 대문자 "I"로 써요.','"I" is always a capital letter.',true);
   const words=f.replace(/[.!?]/g,'').split(' ').filter(Boolean);
@@ -892,46 +906,46 @@ async function studentStart(){
   if(!/^\d{4}$/.test(pin))return toast('비밀번호는 숫자 4자리!','PIN: 4 digits');
   try{
     const d=await rpc('wt_my',{p_class:S.cls,p_no:S.no,p_pin:pin});S.pin=pin;
-    if(d)Object.assign(S,{name:d.name,nw:d.new||[],bonus:d.bonus||{},orn:okLines(d.new).length?(d.orn||0):0,exists:true});
+    if(d)Object.assign(S,{_srv:[...(d.new||[])],name:d.name,nw:d.new||[],bonus:d.bonus||{},orn:okLines(d.new).length?(d.orn||0):0,exists:true});
     else toast('처음이네요! 비밀번호를 꼭 기억해요 🔑','Welcome! Remember your PIN.');
     openWriter();
   }catch(e){errToast(e)}
 }
-const submitted=()=>okLines(S.nw).length>=MIN_LINES;
+const submitted=()=>okLines(validLines(S.nw,S.bonus)).length>=MIN_LINES;
 const draftKey=()=>`wt_draft_bkt_${S.cls}_${S.no}`;
 function openWriter(){
   $('slogin').classList.add('hidden');$('swrite').classList.remove('hidden');
   $('whoLabel').innerHTML=B(`${GRADE}-${S.cls} · ${S.no}번`,`Class ${GRADE}-${S.cls} · No. ${S.no}`);
   $('exBox').innerHTML=`<b>🌟 My Bucket List (예시 Example)</b><br>${EXAMPLE.map(esc).join('<br>')}`;
-  setGender(S.bonus.g||'');
   S._fxPrev=[...(S.bonus.fx||[])];spLog=[];
   renderLines();updateTabs();showTab('t1');
 }
-function setGender(g){S.g=g;document.querySelectorAll('.gbtn').forEach(b=>b.classList.toggle('on',b.dataset.g===g))}
-document.querySelectorAll('.gbtn').forEach(b=>b.onclick=()=>setGender(b.dataset.g));
 function curVals(){const dr=ls.get(draftKey());return (!submitted()&&dr&&dr.lines)?dr.lines:S.nw}
 function renderLines(){
   const vals=curVals();
   let n=ROWS.length;(vals||[]).forEach((v,i)=>{if(v&&v.trim()&&v.trim()!=='I want to')n=Math.max(n,i+1)});n=Math.min(n,MAX_ROWS);
-  $('lines').innerHTML=Array.from({length:n},(_,i)=>lineHTML(i,vals[i])).join('');
+  $('lines').innerHTML=Array.from({length:ROWS.length},(_,i)=>lineHTML(i,vals[i])).join('');
+  $('moreLines').innerHTML=Array.from({length:n-ROWS.length},(_,j)=>lineHTML(j+ROWS.length,vals[j+ROWS.length])).join('');
   rows().forEach(bindRow);renderMoreBtn();
 }
-function lineHTML(i,v){const r=rowDef(i);return `<div class="line ${i>=ROWS.length?'more':''}"><label>${i+1}. ${r[0]}<span class="en">${r[1]}</span></label><input data-side="bkt" data-i="${i}" value="${esc(v||r[2])}" maxlength="140"><div class="fb" id="fb_bkt_${i}"></div></div>`}
+function lineHTML(i,v){const r=rowDef(i),rj=rjOf(S.bonus).includes(i);return `<div class="line ${i>=ROWS.length?'more':''} ${rj?'rjLine':''}"><label>${i+1}. ${r[0]}<span class="en">${r[1]}</span>${rj?'<span class="rjTag">↩ 선생님이 다시 써 달래요! 진짜 이루고 싶은 꿈으로 바꿔요. · Please rewrite this.</span>':''}</label><input data-side="bkt" data-i="${i}" value="${esc(v||r[2])}" maxlength="140"><div class="fb" id="fb_bkt_${i}"></div></div>`}
 function bindRow(inp){guard(inp);inp.addEventListener('input',()=>{inp.classList.remove('okk','warn');$(`fb_bkt_${inp.dataset.i}`).innerHTML='';saveDraft()});inp.addEventListener('blur',()=>{checkInput(inp);liveTree()})}
 function renderMoreBtn(){
-  const n=rows().length;let box=$('moreBox');
-  if(!box){box=document.createElement('div');box.id='moreBox';box.className='moreBox';$('lines').after(box)}
-  box.innerHTML=n<MAX_ROWS?`<button class="btn ghost" onclick="addRow()">➕ 버킷리스트 더 쓰기 <small>(${n}/${MAX_ROWS})</small><span class="en">Add more dreams · +${PT.line} points each</span></button>`
-    :`<div class="en">🎉 ${MAX_ROWS}개 꽉 채웠어요! Wow, ${MAX_ROWS} dreams!</div>`;
+  const n=rows().length,open=shopOpen();
+  $('moreLock').innerHTML=open?'':`🔒 2단계를 모두 마치면 열려요.<br>${todoHTML()}<br>Finish Step 2 to write more.`;
+  $('moreLines').classList.toggle('hidden',!open);
+  $('moreBox').innerHTML=!open?'':(n<MAX_ROWS?`<button class="btn ghost" onclick="addRow()">➕ 한 줄 더 쓰기 <small>(${n}/${MAX_ROWS})</small><span class="en">Add a line</span></button>`:`<div class="en">🎉 ${MAX_ROWS}개 꽉 채웠어요! Wow, ${MAX_ROWS} dreams!</div>`)
+    +(n>ROWS.length?` <button class="btn red" onclick="saveMore()">💾 검사하고 저장하기<span class="en">Check &amp; Save</span></button>`:'');
 }
 function addRow(){
+  if(!shopOpen())return toast('1·2단계를 먼저 마쳐요!','Finish Steps 1–2 first.');
   const R=rows(),n=R.length;if(n>=MAX_ROWS)return;
   const empty=R.filter(x=>isBlank(x));
   if(empty.length){empty[0].focus();return toast(`빈 칸 ${empty.length}개를 먼저 채워요!`,'Fill in the empty lines first!')}
-  $('lines').insertAdjacentHTML('beforeend',lineHTML(n,''));
+  $('moreLines').insertAdjacentHTML('beforeend',lineHTML(n,''));
   const inp=rows()[n];bindRow(inp);renderMoreBtn();inp.focus();try{inp.setSelectionRange(inp.value.length,inp.value.length)}catch(_){}
 }
-function rows(){return [...document.querySelectorAll('#lines input[data-side]')]}
+function rows(){return [...document.querySelectorAll('#lines input[data-side],#moreLines input[data-side]')]}
 function isBlank(inp){const st=rowDef(+inp.dataset.i)[2].trim();const v=inp.value.trim();return !v||v===st}
 function saveDraft(){ls.set(draftKey(),{lines:rows().map(x=>x.value)})}
 function checkInput(inp){
@@ -954,19 +968,20 @@ function applyAll(){rows().forEach(checkInput);rows().forEach(inp=>{if(inp._res&
 function toggleEx(){$('exBox').classList.toggle('hidden')}
 async function submitMain(){
   checkAll();
-  if(!S.g)return toast('카드 그림 주인공(남자아이/여자아이)을 골라요.','Choose boy or girl for your card picture.');
   const filled=rows().filter(x=>!isBlank(x));
-  if(filled.length<MIN_LINES)return toast(`${MIN_LINES}문장 이상 써요! (지금 ${filled.length}문장)`,`Write ${MIN_LINES}+ sentences. (Now: ${filled.length})`);
+  if(filled.length<MIN_LINES)return toast(`기본 ${MIN_LINES}문장을 모두 써요! (지금 ${filled.length}문장)`,`Write all ${MIN_LINES} sentences. (Now: ${filled.length})`);
   const bad=filled.filter(x=>!x._res||!x._res.ok);
   if(bad.length){bad[0].focus();return toast(`고칠 문장이 ${bad.length}개 있어요. ⚠ 표시를 확인해요.`,`${bad.length} sentence(s) to fix.`)}
   const dup=filled.map(x=>norm(x.value));if(new Set(dup).size<dup.length)return toast('같은 문장이 있어요. 다른 꿈으로 바꿔요.','Two sentences are the same.');
-  S.name='';S.nw=rows().map(x=>isBlank(x)?'':x.value.trim());S.bonus={...S.bonus,g:S.g};
+  S.name='';S.nw=rows().map(x=>isBlank(x)?'':x.value.trim());
   if(!S.orn){$('t1wrap').classList.add('hidden');showOrnPick();return}
   if(await saveAll(`제출 완료! 💰 포인트 ${points(S.nw,S.bonus)}점! 상점에서 오너먼트를 사요!`,'Submitted! Buy ornaments in the shop!'))showTab('t2');
 }
 async function saveAll(ko,en){
+  const rj0=rjOf(S.bonus),rj=rj0.filter(i=>S.nw[i]&&S.nw[i]===(S._srv||[])[i]);
+  S.bonus={...S.bonus};if(rj.length)S.bonus.rj=rj;else delete S.bonus.rj;
   try{await rpc('wt_save',{p_class:S.cls,p_no:S.no,p_pin:S.pin,p_name:S.name,p_last:[],p_new:S.nw,p_bonus:S.bonus,p_stars:collected(S.nw,S.bonus),p_orn:S.orn||1});
-    S.exists=true;ls.del(draftKey());updateTabs();if(ko)toast(ko,en);return true}
+    S.exists=true;S._srv=[...S.nw];ls.del(draftKey());if(rj.length!==rj0.length)renderLines();updateTabs();renderMoreBtn();if(ko)toast(ko,en);return true}
   catch(e){errToast(e);return false}
 }
 let ornSel=1;
@@ -976,17 +991,19 @@ function showOrnPick(){
   $('ornPick').querySelectorAll('.orn-pick').forEach(b=>b.onclick=()=>{ornSel=+b.dataset.o;$('ornPick').querySelectorAll('.orn-pick').forEach(x=>x.classList.toggle('on',x===b))});
 }
 async function saveOrn(){S.orn=ornSel;if(await saveAll(`제출 완료! 💰 ${points(S.nw,S.bonus)}포인트! 🛍 상점에서 오너먼트를 사요!`,'Submitted! Buy ornaments in the shop!')){$('tOrn').classList.add('hidden');showTab('t2')}}
-function updateTabs(){document.querySelectorAll('.tab').forEach(t=>{if(t.dataset.t!=='t1')t.classList.toggle('locked',!submitted())})}
+function updateTabs(){document.querySelectorAll('.tab').forEach(t=>{if(t.dataset.t==='t2')t.classList.toggle('locked',!submitted());if(t.dataset.t==='t3')t.classList.toggle('locked',!submitted()||!shopOpen())})}
 function showTab(t){
   if(t!=='t1'&&!submitted())return toast('먼저 버킷리스트를 제출해요!','Submit your bucket list first.');
+  if(t==='t3'&&!shopOpen())return toast('2단계(👑 1위 고르기 · 🔊 끝까지 듣기 · 🎤 녹음하기)를 먼저 마쳐요!','Finish Step 2 first.');
   ['t1wrap','t2','t3','tOrn'].forEach(x=>$(x).classList.add('hidden'));$(t==='t1'?'t1wrap':t).classList.remove('hidden');
   document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
   stopSpeak();
   if(t==='t1'){setTimeout(()=>{rows().forEach(checkInput);S._shown=liveLines().map(Boolean);lastLive=okLines(liveLines()).length;renderTreeCard(null,liveLines())},0)}
   if(t==='t2'){renderMissions();renderScript();renderTreeCard();loadMine()}
+  if(t==='t3')renderMoreBtn();
   if(t==='t3'){renderSecrets();renderTreeCard()}
 }
-const ALL_M=()=>[...WRITE_M,...PRAC_M];
+const ALL_M=()=>[TOP_M,...PRAC_M];
 function mDone(){return ALL_M().filter(m=>S.bonus&&S.bonus[m.k]).length}
 function shopOpen(){return !!S.exists&&mDone()>=ALL_M().length}
 function renderTreeCard(pop,lines){
@@ -995,14 +1012,20 @@ function renderTreeCard(pop,lines){
   const html=`<h3>🎄 나만의 꿈 트리<span class="en">My Dream Tree</span></h3>${myTreeHTML(S.orn,L,S.bonus,false,pop)}
     <div class="wallet">💰 ${pts} <small>포인트 · points</small></div>
     ${shopOpen()?`<button class="btn gold shopBtn" onclick="openShop()">🛍 오너먼트 상점<span class="en">Ornament Shop</span></button>`
-      :`<button class="btn gold shopBtn" disabled>🔒 오너먼트 상점<span class="en">${S.exists?`미션·발표 연습 ${mDone()}/${ALL_M().length} 완료하면 열려요 · Finish all missions`:'1·2단계를 마치면 열려요 · Finish Steps 1–2'}</span></button>`}
-    <div class="en" style="margin-top:6px">✏️ 문장 +${PT.line} · 🎯 미션 +${PT.mission} · 🔮 주문 +${PT.spell} · 🔍 비밀 +${PT.secret}<br>${shopOpen()?'오너먼트를 끌어서 원하는 곳에 달아요. 누르면 빼거나 바꿔요.<br>Drag to move · Tap to remove or change.':'포인트는 지금부터 모여요. 상점이 열리면 쓸 수 있어요! Points are saved for the shop.'}</div>`;
+      :`<button class="btn gold shopBtn" disabled>🔒 오너먼트 상점<span class="en">${S.exists?`2단계 ${todoHTML()} 를 모두 하면 열려요`:'1·2단계를 마치면 열려요 · Finish Steps 1–2'}</span></button>`}
+    <div class="en" style="margin-top:6px">✏️ 문장 +${PT.line} · 👑🔊🎤 2단계 +${PT.mission} · 🔮 주문 +${PT.spell} · 🔍 비밀 +${PT.secret}<br>${shopOpen()?'오너먼트를 끌어서 원하는 곳에 달아요. 누르면 빼거나 바꿔요.<br>Drag to move · Tap to remove or change.':'포인트는 지금부터 모여요. 상점이 열리면 쓸 수 있어요! Points are saved for the shop.'}</div>`;
   $('treeCard1').innerHTML=html;$('treeCard2').innerHTML=html;$('treeCard3').innerHTML=html;
 }
-function renderMissions(){
-  const L=S.nw.map((x,i)=>({x,i})).filter(o=>o.x);
+function todoHTML(){return [['tp','👑 1위 고르기','#1'],['pl','🔊 끝까지 듣기','Listen'],['pr','🎤 녹음하기','Record']].map(([k,ko,en])=>`${S.bonus&&S.bonus[k]?'✅':'⬜'} ${ko}`).join(' · ')}
+function renderNext(){const d=mDone(),n=ALL_M().length;
+  $('nextBox').innerHTML=d>=n?`<button class="btn gold big" onclick="showTab('t3')">다음: 3단계로 가기 ➜<span class="en">Next: Step 3 · More &amp; Secret Spells</span></button>`
+    :`<button class="btn big" disabled>🔒 3단계로 가기<span class="en">${todoHTML()} — 모두 ✅ 하면 열려요 · Finish all to go on</span></button>`}
+function renderMissions(){renderNext();updateTabs();
+  const L=validLines(S.nw,S.bonus).map((x,i)=>({x,i})).filter(o=>o.x);
   const fl=finalLines(S.nw,S.bonus);
-  $('myList').innerHTML=`<h3 style="font-size:20px">📜 내 버킷리스트<span class="en">My bucket list</span></h3><ol>${fl.map(x=>`<li>${esc(x)}</li>`).join('')}${['m4'].filter(k=>S.bonus[k]).map(k=>`<li class="plus">${esc(S.bonus[k])}</li>`).join('')}</ol>`;
+  const tp=S.bonus.tp?S.bonus.top:null;
+  $('myList').innerHTML=`<h3 style="font-size:20px">👑 버킷리스트 1위 고르기 ${S.bonus.tp?'✔':''}<span class="en">Tap your #1 dream · +${PT.mission} points</span></h3>
+    <div class="topList">${L.map(o=>`<button class="topItem ${tp===o.i?'on':''}" onclick="pickTop(${o.i})"><span class="crown">${tp===o.i?'👑':'☆'}</span>${esc(o.x)}</button>`).join('')}</div>`;
   const dr=S.mdraft||{};
   $('missionBox').innerHTML=WRITE_M.map(m=>{
     let pick='';
@@ -1015,8 +1038,7 @@ function renderMissions(){
   $('pracBox').innerHTML=PRAC_M.map(p=>`<div class="mission ${S.bonus[p.k]?'done':''}"><div class="reward">${ornHTML(p.orn)}</div><h3>${S.bonus[p.k]?'✔ ':''}${p.t}<span class="en">${p.en}</span></h3></div>`).join('');
   document.querySelectorAll('input[data-m]').forEach(inp=>{guard(inp);inp.addEventListener('input',()=>{inp.classList.remove('okk','warn');$('mfb_'+inp.dataset.m).innerHTML=''})});
   document.querySelectorAll('select[data-ms]').forEach(sel=>sel.onchange=()=>{const k=sel.dataset.ms,inp=document.querySelector(`input[data-m="${k}"]`);
-    let line=sel.value===''?'':S.nw[+sel.value];const ok=WRITE_M.find(x=>x.up&&x.k!==k),oi=document.querySelector(`input[data-m="${ok.k}"]`);
-    if(sel.value!==''&&selOf(ok.k)===+sel.value&&oi&&oi.value.trim()&&ok.test(oi.value))line=oi.value.trim();
+    let line=sel.value===''?'':S.nw[+sel.value];
     inp.value=line.replace(/[.!?]+$/,'')+' ';inp._prev=inp.value;inp.focus();try{inp.setSelectionRange(inp.value.length,inp.value.length)}catch(_){}
     inp.classList.remove('okk','warn');$('mfb_'+k).innerHTML=B('👉 문장 끝에 꾸미는 말을 덧붙여요.','Add your words at the end.')});
   WRITE_M.forEach(m=>{if(S.bonus[m.k]||dr[m.k])checkMission(m.k)});
@@ -1045,9 +1067,21 @@ function checkMission(k){
   return pass;
 }
 function shopNotice(was){if(!was&&shopOpen())setTimeout(()=>{toast('🛍 상점이 열렸어요! 포인트로 트리를 꾸며 봐요.','The shop is open! Decorate your tree.');document.querySelectorAll('.shopBtn').forEach(b=>b.classList.add('pop'))},1600)}
+async function saveMore(){
+  const ex=rows().slice(ROWS.length);ex.forEach(checkInput);
+  const bad=ex.filter(x=>!isBlank(x)&&(!x._res||!x._res.ok));
+  if(bad.length){bad[0].focus();return toast(`고칠 문장이 ${bad.length}개 있어요. ⚠ 표시를 확인해요.`,`${bad.length} sentence(s) to fix.`)}
+  const all=rows().filter(x=>!isBlank(x)).map(x=>norm(x.value));if(new Set(all).size<all.length)return toast('같은 문장이 있어요. 다른 꿈으로 바꿔요.','Two sentences are the same.');
+  const before=okLines(S.nw).length;S.nw=rows().map(x=>isBlank(x)?'':x.value.trim());
+  const plus=okLines(S.nw).length-before;
+  if(await saveAll(plus>0?`저장했어요! +${plus*PT.line} 포인트`:'저장했어요.',plus>0?`Saved! +${plus*PT.line} points`:'Saved.')){renderTreeCard();renderMoreBtn()}
+}
+async function pickTop(i){
+  if(S.bonus.tp&&S.bonus.top===i)return;
+  const first=!S.bonus.tp,was=shopOpen();S.bonus={...S.bonus,tp:true,top:i};
+  if(await saveAll(first?`👑 1위 꿈을 골랐어요! +${PT.mission}포인트`:'👑 1위 꿈을 바꿨어요!',first?'Your #1 dream! +points':'Changed your #1 dream!')){renderMissions();renderScript();renderTreeCard(first?'tp':null);shopNotice(was)}
+}
 async function saveMissions(){
-  {const [a,c]=WRITE_M.filter(x=>x.up),ia=document.querySelector(`input[data-m="${a.k}"]`),ic=document.querySelector(`input[data-m="${c.k}"]`);
-   if(selOf(a.k)!==null&&selOf(a.k)===selOf(c.k)){const both=[ia,ic].find(x=>a.test(x.value)&&c.test(x.value));if(both){ia.value=ic.value=both.value;ia._prev=ic._prev=both.value}}}
   S.mdraft={};document.querySelectorAll('input[data-m]').forEach(i=>S.mdraft[i.dataset.m]=i.value);
   document.querySelectorAll('select[data-ms]').forEach(sel=>S.mdraft[sel.dataset.ms+'i']=sel.value===''?null:+sel.value);
   const was=shopOpen();
@@ -1106,7 +1140,7 @@ function logout(){stopSpeak();go('home')}
 
 /* 🛍 오너먼트 상점 */
 function openShop(){
-  if(!shopOpen())return toast('1·2단계 미션과 발표 연습을 모두 마치면 상점이 열려요!','Finish Steps 1–2 to open the shop!');
+  if(!shopOpen())return toast('1위 고르기와 발표 연습을 모두 마치면 상점이 열려요!','Finish Steps 1–2 to open the shop!');
   const pts=points(S.nw,S.bonus),inv=S.bonus.inv||[];
   const item=n=>`<button class="sItem ${n>ORN_COUNT?'premium':''}" data-o="${n}" ${pts<PRICE[n]||inv.length>=MAX_INV?'disabled':''}><div class="sImg">${ornHTML(n)}</div><div class="sPrice">💰 ${PRICE[n]}</div></button>`;
   $('modalBox').className='box wide';
@@ -1186,7 +1220,7 @@ const SECRETS=[
 ];
 let spLog=[];
 function spSt(){const b=S.bonus;b.sp=b.sp||{w:0,d:0,g:[],q:0};b.sp.g=b.sp.g||[];return b.sp}
-function topDream(){const t=S.bonus.m4||okLines(S.nw)[0]||'';return norm(t).replace(/^i really want to /,'i want to ')}
+function topDream(){const t=topOf(S.nw,S.bonus)||okLines(S.nw)[0]||'';return norm(t).replace(/^i really want to /,'i want to ')}
 function renderSecrets(){
   const fx=S.bonus.fx||[],st=spSt();
   $('fxCount').textContent=`${fx.length} / ${SECRETS.length}`;
@@ -1257,7 +1291,7 @@ async function loadTree(force){
   try{const [d,nums]=await Promise.all([rpc('wt_tree',{p_pw:TPW,p_class:TC}),numsCache[TC]&&!force?numsCache[TC]:rpc('wt_numbers',{p_class:TC})]);
     numsCache[TC]=nums||[];TREE=d||[];renderBoard()}catch(e){errToast(e)}
 }
-const bktOf=s=>okLines(s.new);
+const bktOf=s=>finalLines(s.new,s.bonus);
 const pool=()=>TREE.filter(s=>bktOf(s).length>=MIN_LINES);
 function slots(n){
   let rows=3;while((rows*(rows+3))/2<n)rows++;
@@ -1282,7 +1316,7 @@ function renderBoard(){
 }
 function setNameBtn(){$('nameBtn').innerHTML=showNums?B('🏷 번호 숨기기','Hide numbers'):B('🏷 번호 보이기','Show numbers')}
 function toggleNames(){showNums=!showNums;setNameBtn();renderBoard()}
-function allLinesOf(s){return [...finalLines(s.new,s.bonus),...extraLines(s.bonus)]}
+function allLinesOf(s){const t=topOf(s.new,s.bonus);return rankedLines(s.new,s.bonus).map(x=>t&&x===t?'👑 '+x:x)}
 function whoQ(line){const m=(line||'').match(/^I\s+(?:really\s+)?want\s+to\s+(.+?)[.!?]*$/i);return m?`Who wants to ${m[1]}?`:'Who wrote this?'}
 function randomPick(){
   const P=pool(),left=P.filter(x=>!x.presented);
@@ -1295,8 +1329,8 @@ function randomPick(){
 /* 오너먼트를 열면 그 안에 버킷리스트가 들어 있어요 */
 function openOrn(id,fromEl){
   const s=TREE.find(x=>x.id===id);if(!s)return;
-  const b=s.bonus||{};const first=b.m4||bktOf(s)[0];
-  const lines=[...(b.m4?[b.m4]:[]),...finalLines(s.new,b)].slice(0,6);
+  const b=s.bonus||{};const first=topOf(s.new,b)||bktOf(s)[0];
+  const lines=rankedLines(s.new,b).slice(0,6);
   $('modalBox').className='box ornBox';
   $('modalBox').innerHTML=`<button class="x" id="mx">✕</button>
     <div class="bigOrn"><div class="bigOrnImg">${ornHTML(s.orn)}</div>
@@ -1366,23 +1400,24 @@ function genderOf(s){return GOV[imgKey(s)]||(s.bonus&&s.bonus.g)||'boy'}
 function toPhrase(line){let m=line.match(/^I\s+(?:really\s+)?want\s+to\s+(.+?)[.!?]*$/i);if(!m)return line;let p=m[1];if(/^be\s/i.test(p))p='working as '+p.replace(/^be\s+/i,'');
   return p.replace(/\bmy\b/gi,'their').replace(/\bme\b/gi,'them')}
 function promptOf(s){
-  const g=genderOf(s)==='girl'?'girl':'boy';
-  const b=s.bonus||{};const items=[...(b.m4?[b.m4]:[]),...finalLines(s.new,b)].map(toPhrase);
-  const uniq=[...new Set(items)].slice(0,5);
-  return `A cute, warm children's book illustration for an elementary school bucket list card. Main character: a cheerful Korean ${g}, about 11 years old, simple cartoon style (not a real person). One dreamy collage scene that shows the ${g} doing these bucket list dreams: ${uniq.map((x,i)=>`(${i+1}) ${x}`).join('; ')}. Soft pastel colors, clean thick outlines, gentle lighting, happy and hopeful mood, a few small stars and sparkles. No text, no letters, no words. Square image.`;
+  const b=s.bonus||{},top=topOf(s.new,b);
+  const items=[...new Set(rankedLines(s.new,b).map(toPhrase))];
+  const scene=top?`The main scene: the dream to ${toPhrase(top)}, coming true.${items.length>1?` Small details in the background hint at other dreams: ${items.slice(1,4).join('; ')}.`:''}`
+    :`One dreamy collage scene of these dreams: ${items.slice(0,4).map((x,i)=>`(${i+1}) ${x}`).join('; ')}.`;
+  return `A cute, warm children's book illustration for an elementary school bucket list card. Show the place and the moment of the dream, not a portrait. ${scene} If people appear, keep them small, seen from behind or far away, simple cartoon figures (no real person). Soft pastel colors, clean thick outlines, gentle lighting, happy and hopeful mood, a few small stars and sparkles. No text, no letters, no words. Square image.`;
 }
 async function openCards(){
   $('board').classList.add('hidden');$('cards').classList.remove('hidden');
   $('cctabs').innerHTML=Array.from({length:CLASSES},(_,i)=>`<button class="ctab ${i+1===TC?'on':''}" data-c="${i+1}">${GRADE}-${i+1}<span class="en">Class ${i+1}</span></button>`).join('');
   $('cctabs').querySelectorAll('.ctab').forEach(b=>b.onclick=async()=>{TC=+b.dataset.c;await loadTree(true);openCards()});
-  const P=pool();
+  const P=TREE.filter(s=>okLines(s.new).length);
   if(!P.length){$('cardList').innerHTML=`<p class="ko">${B('아직 제출한 버킷리스트가 없어요.','No bucket lists yet.')}</p>`;return}
   $('cardList').innerHTML=P.map(s=>`<div class="cm" data-id="${s.id}">
     <div class="cmImg" id="img_${s.id}"><span class="ko">${B('그림 없음','No picture')}</span></div>
     <div class="cmBody">
       <div class="row" style="justify-content:space-between"><b class="ko" style="font-size:20px">${s.no}번</b>
-        <div class="row"><button class="gsel ${genderOf(s)==='boy'?'on':''}" data-g="boy">👦 boy</button><button class="gsel ${genderOf(s)==='girl'?'on':''}" data-g="girl">👧 girl</button></div></div>
-      <div class="cmLines">${allLinesOf(s).map(x=>'☐ '+esc(x)).join('<br>')}</div>
+</div>
+      <div class="cmLines">${(s.new||[]).map((x,i)=>x?`<div class="rvL ${rjOf(s.bonus).includes(i)?'rj':''}"><span>${topOf(s.new,s.bonus)===x?'👑':'☐'} ${esc(x)}</span><button class="rjBtn" data-rj="${i}" title="다시 쓰기 요청">${rjOf(s.bonus).includes(i)?'↩ 요청함 · 취소':'↩'}</button></div>`:'').join('')}</div>
       <textarea class="cmPrompt">${esc(promptOf(s))}</textarea>
       <div class="row"><button class="btn small" data-copy>${B('📋 프롬프트 복사','Copy prompt')}</button>
         <label class="btn gold small" style="cursor:pointer">${B('🖼 그림 넣기','Add picture')}<input type="file" accept="image/*" hidden data-file></label>
@@ -1392,9 +1427,11 @@ async function openCards(){
   for(const s of P){const v=await IDB.get(imgKey(s));if(v)$('img_'+s.id).innerHTML=`<img src="${v}" alt="">`}
   $('cardList').querySelectorAll('.cm').forEach(el=>{
     const s=TREE.find(x=>x.id===+el.dataset.id);
-    el.querySelectorAll('.gsel').forEach(b=>b.onclick=()=>{GOV[imgKey(s)]=b.dataset.g;el.querySelectorAll('.gsel').forEach(x=>x.classList.toggle('on',x===b));el.querySelector('.cmPrompt').value=promptOf(s)});
     el.querySelector('[data-copy]').onclick=async()=>{const t=el.querySelector('.cmPrompt');try{await navigator.clipboard.writeText(t.value);toast('복사했어요! 이미지 생성 AI에 붙여 넣으세요.','Copied!')}catch(e){t.select();toast('선택된 글을 Ctrl+C로 복사하세요.','Press Ctrl+C to copy.')}};
     el.querySelector('[data-file]').onchange=async e=>{const f=e.target.files[0];if(!f)return;const url=await shrink(f);await IDB.set(imgKey(s),url);$('img_'+s.id).innerHTML=`<img src="${url}" alt="">`;toast('그림을 넣었어요.','Picture added.')};
+    el.querySelectorAll('[data-rj]').forEach(bt=>bt.onclick=async()=>{try{const v=await rpc('wt_return_line',{p_pw:TPW,p_id:s.id,p_idx:+bt.dataset.rj});s.bonus={...(s.bonus||{}),rj:Array.isArray(v)?v:[]};
+      const on=rjOf(s.bonus).includes(+bt.dataset.rj);bt.closest('.rvL').classList.toggle('rj',on);bt.textContent=on?'↩ 요청함 · 취소':'↩';el.querySelector('.cmPrompt').value=promptOf(s);
+      toast(on?'다시 쓰기를 요청했어요. 학생 화면에 표시돼요.':'요청을 취소했어요.',on?'Sent back to the student.':'Cancelled.')}catch(e){errToast(e)}});
     el.querySelector('[data-ai]').onclick=()=>aiOne(s,el.querySelector('.cmPrompt').value);
     el.querySelector('[data-del]').onclick=async()=>{await IDB.set(imgKey(s),null);$('img_'+s.id).innerHTML=`<span class="ko">${B('그림 없음','No picture')}</span>`};
   });
@@ -1464,7 +1501,7 @@ async function printCards(){
   setTimeout(()=>{try{window.print()}catch(e){}},500);
 }
 
-Object.assign(window,{addRow,playMine,openShop,openQR,castSpell,go,studentStart,showTab,logout,toggleEx,checkAll,applyAll,submitMain,saveOrn,saveMissions,speakAll,stopSpeak,toggleRec,teacherLogin,randomPick,toggleNames,loadTree,printCards,openSettings,tLogout,toggleHelper,openCards,closeCards,aiAll,
+Object.assign(window,{saveMore,pickTop,addRow,playMine,openShop,openQR,castSpell,go,studentStart,showTab,logout,toggleEx,checkAll,applyAll,submitMain,saveOrn,saveMissions,speakAll,stopSpeak,toggleRec,teacherLogin,randomPick,toggleNames,loadTree,printCards,openSettings,tLogout,toggleHelper,openCards,closeCards,aiAll,
   _t:{checkLine,openOrn,getS:()=>S,promptOf:id=>promptOf(TREE.find(x=>x.id===id))}});
 }
 </script>
