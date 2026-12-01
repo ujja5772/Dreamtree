@@ -232,7 +232,8 @@ body.helper-open #swrite .wrap{padding-right:360px}
 .moreBox{text-align:center;margin:6px 0 14px}.moreBox .btn{border-style:dashed;padding:10px 22px}.line.more label{color:#2f7d5b}
 .treeCard .mytree .o[data-k]{cursor:pointer;transition:transform .15s;touch-action:none;user-select:none;-webkit-user-drag:none}.treeCard .mytree .o img{pointer-events:none}.treeCard .mytree .o[data-k].dragging{transform:translate(-50%,-50%) scale(1.25);z-index:5;filter:drop-shadow(0 6px 8px rgba(0,0,0,.35));cursor:grabbing;transition:none}.treeCard .mytree .o[data-k]:hover{transform:translate(-50%,-50%) scale(1.15)}
 .cardList{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.cm{display:grid;grid-template-columns:170px 1fr;gap:12px;background:#fff;border:2px solid var(--line);border-radius:16px;padding:12px}
+.cmCmt{width:100%;font:15px/1.5 inherit;border:2px solid var(--line);border-radius:10px;padding:8px;margin-top:4px;resize:vertical}
+.cm{display:grid;grid-template-columns:1fr;gap:12px;background:#fff;border:2px solid var(--line);border-radius:16px;padding:12px}
 .cmImg{width:170px;height:170px;border-radius:12px;background:#f3efe8;display:flex;align-items:center;justify-content:center;overflow:hidden;text-align:center;color:var(--sub)}
 .cmImg img{width:100%;height:100%;object-fit:cover}
 .rvL{display:flex;justify-content:space-between;gap:6px;align-items:center;padding:1px 0}.rvL.rj span{text-decoration:line-through;color:#c0392b}.rjBtn{border:1.5px solid #e0c9a6;background:#fff;border-radius:8px;font-size:12px;padding:1px 7px;cursor:pointer;color:#a0522d;white-space:nowrap}.rvL.rj .rjBtn{background:#fdecea;border-color:#e6a49c}
@@ -396,6 +397,13 @@ img.santaFly{position:fixed;top:14%;left:-40%;width:min(520px,60vw);z-index:90;a
   #qrPrintBox svg{width:150mm!important;height:150mm!important}
   .qrUrl{margin-top:8mm;font-size:13px;color:#555;word-break:break-all}
   .qrFoot{margin-top:6mm;font-size:12px;color:#888}
+  .bcard{position:relative;width:190mm;height:107mm;margin:0 auto 12mm;page-break-inside:avoid}
+  .bcard:nth-child(2n){page-break-after:always}
+  .bcard img{position:absolute;inset:0;width:100%;height:100%}
+  .bText{position:absolute;left:9%;right:8%;top:19%;bottom:13%;font-family:'Nunito',sans-serif;font-weight:800;color:#5a3e2b;line-height:1.55;display:flex;flex-direction:column;justify-content:center}
+  .bText.two{display:block;column-count:2;column-gap:6mm}
+  .bText .bl{break-inside:avoid}
+  .bFoot{position:absolute;bottom:3.2%;left:0;right:0;text-align:center;font-family:'Nunito',sans-serif;font-weight:800;font-size:11px;color:#9c7b5b}
   .pcard{height:136mm;border:2.5px dashed #c9b98f;border-radius:8mm;padding:7mm 9mm;margin-bottom:5mm;page-break-inside:avoid;position:relative;display:grid;grid-template-columns:60mm 1fr;gap:6mm}
   .pcard:nth-child(2n){page-break-after:always}
   .pcard .mytree{width:44mm}
@@ -595,10 +603,11 @@ img.santaFly{position:fixed;top:14%;left:-40%;width:min(520px,60vw);z-index:90;a
     <div class="nchips" id="nchips"></div>
     <button class="btn ghost" onclick="toggleNames()" id="nameBtn"></button>
     <button class="btn ghost" onclick="loadTree(true)">🔄 새로고침<span class="en">Refresh</span></button>
-    <button class="btn gold" onclick="openCards()">📝 문장 검토 · 카드 만들기<span class="en">Review &amp; card maker</span></button>
+    <button class="btn gold" onclick="openCards()">📝 문장 검토 · 출력 · 평어<span class="en">Review, print &amp; comments</span></button>
     <button class="btn ghost" onclick="openQR()">📱 우리 반 QR 코드<span class="en">Class QR code</span></button>
     <button class="btn ghost" id="galBtn" onclick="toggleGallery()">🌲 친구들 트리<span class="en">Friends' trees</span></button>
     <button class="btn ghost" onclick="openSettings()">👩‍🏫 학생 관리<span class="en">Students &amp; Settings</span></button>
+    <button class="btn ghost" onclick="pwDialog()">🔑 비밀번호 바꾸기<span class="en">Change password</span></button>
     <button class="btn ghost" onclick="tLogout()">나가기<span class="en">Exit</span></button>
     <footer style="margin-top:auto">made by Tr. Olivia</footer>
   </div>
@@ -608,12 +617,12 @@ img.santaFly{position:fixed;top:14%;left:-40%;width:min(520px,60vw);z-index:90;a
 <section id="cards" class="hidden">
   <div class="wrap">
     <div class="topbar">
-      <h2 style="font-size:28px">📝 문장 검토 · 카드 만들기<span class="en" style="font-size:.55em">Review sentences &amp; make cards (teacher only)</span></h2>
-      <div class="row"><button class="btn" style="background:#5b5bd6" onclick="aiAll()">🤖 그림 없는 학생 모두 AI로 만들기<span class="en">Make all missing pictures</span></button><button class="btn red" onclick="printCards()">🖨 이 반 카드 모두 출력<span class="en">Print all cards</span></button><button class="btn ghost" onclick="closeCards()">← 돌아가기<span class="en">Back</span></button></div>
+      <h2 style="font-size:28px">📝 문장 검토 · 출력 · 평어<span class="en" style="font-size:.55em">Review, print &amp; comments (teacher only)</span></h2>
+      <div class="row"><button class="btn gold" onclick="downloadCSV()">📥 평어 CSV 받기<span class="en">Download comments (CSV)</span></button><button class="btn red" onclick="printCards()">🖨 이 반 버킷리스트 출력<span class="en">Print bucket lists</span></button><button class="btn ghost" onclick="closeCards()">← 반 트리로<span class="en">Back</span></button></div>
     </div>
     <div class="ctabs" id="cctabs" style="max-width:420px;margin-bottom:10px"></div>
-    <div class="panel ko" style="font-size:15px;margin-bottom:12px">↩ 엉뚱한 문장 옆 <b>↩</b>를 누르면 학생 화면에 "다시 써 달래요"가 떠요. 그 문장은 반 트리·발표·카드·포인트에서 빠지고, 학생이 고쳐 저장하면 표시가 사라져요.<br>🤖 AI로 그림 만들기를 누르면 Google AI가 그림을 자동으로 그려요. 직접 만든 그림이 있으면 🖼 그림 넣기로 올려도 돼요. 프롬프트는 고쳐 써도 돼요. 그림은 이 컴퓨터 브라우저에만 저장되고 서버에는 올라가지 않아요.
-      <span class="en">Press "Make with AI" to draw with Google AI, or add your own picture. Pictures stay in this browser only.</span></div>
+    <div class="panel ko" style="font-size:15px;margin-bottom:12px">↩ 엉뚱한 문장 옆 <b>↩</b>를 누르면 학생 화면에 "다시 써 달래요"가 떠요. 그 문장은 반 트리·발표·출력·포인트에서 빠지고, 학생이 고쳐 저장하면 표시가 사라져요.<br>✍️ 평어는 학생 글을 바탕으로 자동으로 써 두었어요. 고치면 이 컴퓨터에 저장되고, <b>📥 평어 CSV 받기</b>로 엑셀 파일로 받을 수 있어요.
+      <span class="en">Comments are drafted automatically. Edit them, then download as CSV.</span></div>
     <div id="cardList" class="cardList"></div>
   </div>
 </section>
@@ -735,13 +744,14 @@ async function rpc(fn,args={}){
 }
 const ERR={bad_pin:['비밀번호가 달라요. 기억나지 않으면 선생님께!','Wrong PIN. Ask your teacher if you forgot it.'],bad_pin_format:['비밀번호는 숫자 4자리예요.','PIN must be 4 digits.'],bad_pw:['선생님 비밀번호가 달라요.','Wrong teacher password.'],pw_short:['비밀번호는 4자 이상이에요.','At least 4 characters.'],too_long:['글이 너무 길어요.','Too long.'],bad_no:['번호를 확인하세요.','Check your number.'],network:['인터넷 연결을 확인하세요.','Check the internet connection.']};
 function errToast(e){const m=ERR[e.message];m?toast(m[0],m[1]):toast('문제가 생겼어요: '+e.message,'Something went wrong.')}
-function ask(ko,en,{input=false,okKo='확인',okEn='OK',danger=false}={}){
+function ask(ko,en,{input=false,okKo='확인',okEn='OK',danger=false,pw=false}={}){
   return new Promise(res=>{
-    $('dlgBox').innerHTML=`<h3>${esc(ko)}<span class="en">${esc(en)}</span></h3>${input?'<input id="dlgIn" inputmode="numeric" maxlength="4" style="font-size:22px;text-align:center;letter-spacing:6px;max-width:200px">':''}
+    $('dlgBox').innerHTML=`<h3>${esc(ko)}<span class="en">${esc(en)}</span></h3>${input?(pw?'<input id="dlgIn" type="password" maxlength="40" style="font-size:20px;text-align:center;max-width:260px">':'<input id="dlgIn" inputmode="numeric" maxlength="4" style="font-size:22px;text-align:center;letter-spacing:6px;max-width:200px">'):''}
       <div class="modal-actions"><button class="btn ghost" id="dlgNo">${B('취소','Cancel')}</button><button class="btn ${danger?'red':''}" id="dlgYes">${B(okKo,okEn)}</button></div>`;
     $('dlg').classList.remove('hidden');if(input)setTimeout(()=>$('dlgIn').focus(),50);
     const done=v=>{$('dlg').classList.add('hidden');res(v)};
     $('dlgNo').onclick=()=>done(input?null:false);$('dlgYes').onclick=()=>done(input?$('dlgIn').value.trim():true);
+    if(input)$('dlgIn').onkeydown=e=>{if(e.key==='Enter')$('dlgYes').click()};
   });
 }
 function go(id){
@@ -1517,28 +1527,43 @@ async function openCards(){
   const P=TREE.filter(s=>okLines(s.new).length);
   if(!P.length){$('cardList').innerHTML=`<p class="ko">${B('아직 제출한 버킷리스트가 없어요.','No bucket lists yet.')}</p>`;return}
   $('cardList').innerHTML=P.map(s=>`<div class="cm" data-id="${s.id}">
-    <div class="cmImg" id="img_${s.id}"><span class="ko">${B('그림 없음','No picture')}</span></div>
     <div class="cmBody">
-      <div class="row" style="justify-content:space-between"><b class="ko" style="font-size:20px">${s.no}번</b>
-</div>
+      <b class="ko" style="font-size:20px">${GRADE}-${TC} · ${s.no}번</b> <span class="ko" style="color:var(--sub);font-size:14px">(${finalLines(s.new,s.bonus).length}문장)</span>
       <div class="cmLines">${(s.new||[]).map((x,i)=>x?`<div class="rvL ${rjOf(s.bonus).includes(i)?'rj':''}"><span>${topOf(s.new,s.bonus)===x?'👑':'☐'} ${esc(x)}</span><button class="rjBtn" data-rj="${i}" title="다시 쓰기 요청">${rjOf(s.bonus).includes(i)?'↩ 요청함 · 취소':'↩'}</button></div>`:'').join('')}</div>
-      <textarea class="cmPrompt">${esc(promptOf(s))}</textarea>
-      <div class="row"><button class="btn small" data-copy>${B('📋 프롬프트 복사','Copy prompt')}</button>
-        <label class="btn gold small" style="cursor:pointer">${B('🖼 그림 넣기','Add picture')}<input type="file" accept="image/*" hidden data-file></label>
-        <button class="btn small" style="background:#5b5bd6" data-ai>${B('🤖 AI로 그림 만들기','Make with AI')}</button>
-        <button class="btn ghost small" data-del>${B('그림 빼기','Remove')}</button></div>
+      <label class="ko" style="font-size:14px;color:var(--sub)">✍️ 평어 <button class="btn ghost small" data-regen style="padding:2px 8px">${B('다시 만들기','Redo')}</button></label>
+      <textarea class="cmCmt" rows="3">${esc(cmtOf(s))}</textarea>
     </div></div>`).join('');
-  for(const s of P){const v=await IDB.get(imgKey(s));if(v)$('img_'+s.id).innerHTML=`<img src="${v}" alt="">`}
   $('cardList').querySelectorAll('.cm').forEach(el=>{
-    const s=TREE.find(x=>x.id===+el.dataset.id);
-    el.querySelector('[data-copy]').onclick=async()=>{const t=el.querySelector('.cmPrompt');try{await navigator.clipboard.writeText(t.value);toast('복사했어요! 이미지 생성 AI에 붙여 넣으세요.','Copied!')}catch(e){t.select();toast('선택된 글을 Ctrl+C로 복사하세요.','Press Ctrl+C to copy.')}};
-    el.querySelector('[data-file]').onchange=async e=>{const f=e.target.files[0];if(!f)return;const url=await shrink(f);await IDB.set(imgKey(s),url);$('img_'+s.id).innerHTML=`<img src="${url}" alt="">`;toast('그림을 넣었어요.','Picture added.')};
+    const s=TREE.find(x=>x.id===+el.dataset.id),ta=el.querySelector('.cmCmt');
+    ta.oninput=()=>ls.set(cmtKey(s),ta.value);
+    el.querySelector('[data-regen]').onclick=()=>{ta.value=genComment(s);ls.set(cmtKey(s),ta.value)};
     el.querySelectorAll('[data-rj]').forEach(bt=>bt.onclick=async()=>{try{const v=await rpc('wt_return_line',{p_pw:TPW,p_id:s.id,p_idx:+bt.dataset.rj});s.bonus={...(s.bonus||{}),rj:Array.isArray(v)?v:[]};
-      const on=rjOf(s.bonus).includes(+bt.dataset.rj);bt.closest('.rvL').classList.toggle('rj',on);bt.textContent=on?'↩ 요청함 · 취소':'↩';el.querySelector('.cmPrompt').value=promptOf(s);
+      const on=rjOf(s.bonus).includes(+bt.dataset.rj);bt.closest('.rvL').classList.toggle('rj',on);bt.textContent=on?'↩ 요청함 · 취소':'↩';
       toast(on?'다시 쓰기를 요청했어요. 학생 화면에 표시돼요.':'요청을 취소했어요.',on?'Sent back to the student.':'Cancelled.')}catch(e){errToast(e)}});
-    el.querySelector('[data-ai]').onclick=()=>aiOne(s,el.querySelector('.cmPrompt').value);
-    el.querySelector('[data-del]').onclick=async()=>{await IDB.set(imgKey(s),null);$('img_'+s.id).innerHTML=`<span class="ko">${B('그림 없음','No picture')}</span>`};
   });
+}
+/* ✍️ 평어: 학생 글을 바탕으로 짧게 자동 작성 (선생님이 고치면 이 브라우저에 저장) */
+const cmtKey=s=>`wt_cmt_${TC}_${s.no}`;
+function cmtOf(s){const v=ls.get(cmtKey(s));return typeof v==='string'&&v.trim()?v:genComment(s)}
+function genComment(s){
+  const b=s.bonus||{},L=finalLines(s.new,b),n=L.length,top=topOf(s.new,b),h=(s.no*7+n)%3;
+  const has=re=>L.some(x=>re.test(x));
+  const topics=[has(/\b(travel|visit|go to)\b/i)&&'가고 싶은 곳',has(/\blearn\b/i)&&'배우고 싶은 것',has(/\bmeet\b/i)&&'만나고 싶은 사람',has(/\b(help|for my|parents|donate|volunteer|save)\b/i)&&'남을 위해 하고 싶은 일'].filter(Boolean);
+  const out=[];
+  const s1=[`'I want to ~.' 표현을 활용하여 자신의 버킷리스트를 영어 문장 ${n}개로 정확하게 씀.`,`하고 싶은 일을 묻고 답하는 표현을 익혀 자신의 꿈을 영어 문장 ${n}개로 바르게 표현함.`,`'I want to ~.'를 사용해 ${topics.length?topics.slice(0,2).join('과 ')+' 등 ':''}자신의 꿈을 영어로 ${n}문장 써 냄.`][h];
+  out.push(n>=8?s1.replace(/\.$/,'')+'으며, 기본 문장보다 많은 문장을 스스로 더 써 보는 적극성을 보임.':s1);
+  if(top)out.push(b.pr?`가장 이루고 싶은 꿈을 '${top}'라고 정하고 자신 있게 읽고 녹음함.`:`가장 이루고 싶은 꿈을 '${top}'라고 정함.`);
+  else if(b.pl&&b.pr)out.push('원어민 음성을 듣고 자신의 글을 녹음하며 말하기 연습에 성실히 참여함.');
+  if((b.fx||[]).length>=3)out.push('여러 가지 문장을 스스로 만들어 보며 영어 쓰기에 흥미를 보임.');
+  return out.join(' ');
+}
+function downloadCSV(){
+  const P=TREE.filter(s=>okLines(s.new).length);if(!P.length)return toast('받을 내용이 없어요.','Nothing to download.');
+  const q=v=>`"${String(v??'').replace(/"/g,'""')}"`;
+  const rows=[['반','번호','문장 수','1위 꿈','버킷리스트','평어'],...P.map(s=>[`${GRADE}-${TC}`,s.no,finalLines(s.new,s.bonus).length,topOf(s.new,s.bonus)||'',finalLines(s.new,s.bonus).join(' / '),cmtOf(s)])];
+  const csv='﻿'+rows.map(r=>r.map(q).join(',')).join('\r\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download=`꿈트리_${GRADE}-${TC}_평어.csv`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);
+  toast(`${GRADE}-${TC}반 평어 CSV를 받았어요.`,'CSV downloaded.');
 }
 function shrink(file){return new Promise(res=>{const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const m=900,sc=Math.min(1,m/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=im.width*sc;c.height=im.height*sc;c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.88))};im.src=fr.result};fr.readAsDataURL(file)})}
 async function aiOne(s,prompt,quiet){
@@ -1611,20 +1636,25 @@ async function delOne(id,no){if(await ask(`${no}번 학생 글을 삭제할까�
 async function resetCls(mode){const del=mode==='delete_all';
   if(!await ask(del?`${GRADE}-${TC} 글을 모두 삭제할까요? 되돌릴 수 없어요.`:'발표 기록을 모두 초기화할까요?',del?`Delete everything in Class ${GRADE}-${TC}? This can't be undone.`:'Reset all presentations?',{okKo:del?'삭제':'초기화',okEn:del?'Delete':'Reset',danger:del}))return;
   try{await rpc('wt_reset_class',{p_pw:TPW,p_class:TC,p_mode:mode});await loadTree(true);openSettings();toast('완료','Done')}catch(e){errToast(e)}}
+async function pwDialog(){
+  const n=await ask('새 선생님 비밀번호 (4자 이상)','New teacher password (4+ characters)',{input:true,pw:true,okKo:'다음',okEn:'Next'});if(!n)return;
+  if(n.length<4)return toast('4자 이상으로 정해 주세요.','Use 4 or more characters.');
+  const n2=await ask('한 번 더 입력해 주세요','Type it once more',{input:true,pw:true,okKo:'바꾸기',okEn:'Change'});if(n2===null||n2===undefined||n2==='')return;
+  if(n!==n2)return toast('두 번 입력한 비밀번호가 달라요.','Passwords do not match.');
+  try{await rpc('wt_change_pw',{p_pw:TPW,p_new:n});TPW=n;ss.set('wt_tpw',n);toast('비밀번호를 바꿨어요. 다음 로그인부터 새 비밀번호를 써요.','Password changed.')}catch(e){errToast(e)}}
 async function changePw(){const n=$('newPw').value;try{await rpc('wt_change_pw',{p_pw:TPW,p_new:n});TPW=n;ss.set('wt_tpw',n);toast('비밀번호를 바꿨어요.','Password changed.')}catch(e){errToast(e)}}
 async function printCards(){
   const P=pool();
   if(!P.length)return toast('출력할 버킷리스트가 없어요.','No bucket lists to print.');
-  const imgs={};for(const s of P)imgs[s.id]=await IDB.get(imgKey(s));
-  $('printArea').innerHTML=P.map(s=>`<div class="pcard"><div class="pimg">${imgs[s.id]?`<img src="${imgs[s.id]}" alt="">`:myTreeHTML(s.orn,s.new,s.bonus,false)}</div>
-    <div><h2>🌟 My Bucket List</h2>
-      <div class="pl" style="${(n=>n>14?'font-size:10.5px;line-height:1.3':n>10?'font-size:12px;line-height:1.4':'font-size:14px;line-height:1.6')}(allLinesOf(s).length);margin-top:2mm">${allLinesOf(s).map(x=>'☐ '+esc(x)).join('<br>')}</div></div>
-    <div class="pf"><span>${GRADE}-${TC} · No. ${s.no}</span><span>📬 Check ✔ what comes true!</span><span>Tr. Olivia</span></div></div>`).join('');
+  $('printArea').innerHTML=P.map(s=>{const L=allLinesOf(s),n=L.length,two=n>9,fs=n<=6?20:n<=9?16:n<=14?13:11.5;
+    return `<div class="bcard"><img src="bucket_bg.jpg" alt="">
+      <div class="bText ${two?'two':''}" style="font-size:${fs}px">${L.map(x=>`<div class="bl">${x.startsWith('👑')?'👑':'☐'} ${esc(x.replace(/^👑\s*/,''))}</div>`).join('')}</div>
+      <div class="bFoot">${GRADE}-${TC} · No. ${s.no}</div></div>`}).join('');
   if(DEMO)toast('체험 모드에서는 인쇄 창이 열리지 않을 수 있어요.','Printing may not work in demo mode.');
-  setTimeout(()=>{try{window.print()}catch(e){}},500);
+  setTimeout(()=>{try{window.print()}catch(e){}},700);
 }
 
-Object.assign(window,{toggleGallery,saveMore,pickTop,addRow,playMine,openShop,openQR,castSpell,go,studentStart,showTab,logout,toggleEx,checkAll,applyAll,submitMain,saveOrn,saveMissions,speakAll,stopSpeak,toggleRec,teacherLogin,randomPick,toggleNames,loadTree,printCards,openSettings,tLogout,toggleHelper,openCards,closeCards,aiAll,
+Object.assign(window,{pwDialog,toggleGallery,saveMore,pickTop,addRow,playMine,openShop,openQR,castSpell,go,studentStart,showTab,logout,toggleEx,checkAll,applyAll,submitMain,saveOrn,saveMissions,speakAll,stopSpeak,toggleRec,teacherLogin,randomPick,toggleNames,loadTree,printCards,openSettings,tLogout,toggleHelper,openCards,closeCards,aiAll,
   _t:{checkLine,openOrn,getS:()=>S,promptOf:id=>promptOf(TREE.find(x=>x.id===id))}});
 }
 </script>
