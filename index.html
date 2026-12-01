@@ -220,6 +220,14 @@ body.helper-open #swrite .wrap{padding-right:360px}
 .topList{display:flex;flex-direction:column;gap:6px;margin-top:6px}.topItem{display:flex;gap:10px;align-items:center;text-align:left;font:800 16px Nunito,sans-serif;padding:9px 12px;border-radius:12px;border:2px solid #e6dcc3;background:#fffdf6;cursor:pointer;color:var(--ink)}.topItem:hover{border-color:#e8c766}.topItem.on{background:linear-gradient(160deg,#fff8de,#ffeeb0);border-color:#e0b43a;box-shadow:0 3px 0 #e8c766}.topItem .crown{font-size:20px;width:26px;text-align:center;color:#c9a43a}
 .morePanel{border-bottom:2px dashed #e6dcc3;padding-bottom:14px;margin-bottom:16px}
 .shopBtn[disabled]{background:#efe9da!important;color:#5f5643!important;opacity:1!important;box-shadow:none!important}.shopBtn[disabled] .en{color:#5f5643!important}
+.tab.forest{background:#e8f5ee;border-color:#9fd3b6}.tab.forest.on{background:#2f7d5b;color:#fff}
+.forest{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px;margin-top:14px}
+.fCard{background:linear-gradient(#24496a,#3a6d86);border-radius:18px;padding:8px 8px 10px;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.12);transition:transform .15s}
+.fCard:hover{transform:translateY(-3px)}.fCard.mine{outline:4px solid #f4c430}
+.fFoot{display:flex;justify-content:space-between;align-items:center;color:#fff;font-size:15px;margin-top:4px;padding:0 4px}
+.heart{border:none;border-radius:20px;background:rgba(255,255,255,.9);font:800 15px Nunito,sans-serif;padding:4px 10px;cursor:pointer}.heart.on{background:#ffe3e3}.heart[disabled]{cursor:default;opacity:.9}
+.forestClosed{text-align:center;padding:50px 10px;font-size:20px;color:var(--sub);grid-column:1/-1}
+.fBox .fBig{width:min(360px,80vw);margin:8px auto 0;background:linear-gradient(#24496a,#3a6d86);border-radius:20px;padding:6px}
 .nextBox{text-align:center;margin-top:18px;padding-top:16px;border-top:2px dashed #e6dcc3}.nextBox .btn.big{font-size:20px;padding:14px 30px}.nextBox .btn[disabled]{opacity:.6}
 .moreBox{text-align:center;margin:6px 0 14px}.moreBox .btn{border-style:dashed;padding:10px 22px}.line.more label{color:#2f7d5b}
 .treeCard .mytree .o[data-k]{cursor:pointer;transition:transform .15s;touch-action:none;user-select:none;-webkit-user-drag:none}.treeCard .mytree .o img{pointer-events:none}.treeCard .mytree .o[data-k].dragging{transform:translate(-50%,-50%) scale(1.25);z-index:5;filter:drop-shadow(0 6px 8px rgba(0,0,0,.35));cursor:grabbing;transition:none}.treeCard .mytree .o[data-k]:hover{transform:translate(-50%,-50%) scale(1.15)}
@@ -458,6 +466,7 @@ img.santaFly{position:fixed;top:14%;left:-40%;width:min(520px,60vw);z-index:90;a
         <button class="tab on" data-t="t1" onclick="showTab('t1')">1단계 버킷리스트 쓰기<span class="en">Step 1 · Write</span></button>
         <button class="tab" data-t="t2" onclick="showTab('t2')">2단계 1위 고르기 &amp; 발표 연습<span class="en">Step 2 · My #1 &amp; Practice</span></button>
         <button class="tab" data-t="t3" onclick="showTab('t3')">3단계 더 쓰기 &amp; 비밀 주문<span class="en">Step 3 · More &amp; Secret Spells</span></button>
+        <button class="tab forest" data-t="t4" onclick="showTab('t4')">🌲 친구들 트리<span class="en">Friends' Trees</span></button>
       </div>
       <div class="row">
         <button class="btn gold small" id="helperBtn" onclick="toggleHelper()">📖 단어 도우미<span class="en">Word Helper</span></button>
@@ -534,6 +543,15 @@ img.santaFly{position:fixed;top:14%;left:-40%;width:min(520px,60vw);z-index:90;a
       </div>
       <div class="treeCard" id="treeCard2"></div>
     </div>
+    <div id="t4" class="hidden">
+      <div class="panel">
+        <div class="row" style="justify-content:space-between;align-items:flex-end">
+          <h2 style="font-size:26px">🌲 우리 반 트리 숲<span class="en" style="font-size:.55em">Our Class Tree Forest</span></h2>
+          <div class="ko" style="color:var(--sub);font-size:15px">마음에 드는 트리에 ❤️를 눌러 줘요!<span class="en">Send a heart to trees you like.</span></div>
+        </div>
+        <div id="forest" class="forest"></div>
+      </div>
+    </div>
   </div>
   <footer>made by Tr. Olivia</footer>
 </section>
@@ -579,7 +597,8 @@ img.santaFly{position:fixed;top:14%;left:-40%;width:min(520px,60vw);z-index:90;a
     <button class="btn ghost" onclick="loadTree(true)">🔄 새로고침<span class="en">Refresh</span></button>
     <button class="btn gold" onclick="openCards()">📝 문장 검토 · 카드 만들기<span class="en">Review &amp; card maker</span></button>
     <button class="btn ghost" onclick="openQR()">📱 우리 반 QR 코드<span class="en">Class QR code</span></button>
-    <button class="btn ghost" onclick="openSettings()">⚙️ 설정<span class="en">Settings</span></button>
+    <button class="btn ghost" id="galBtn" onclick="toggleGallery()">🌲 친구들 트리<span class="en">Friends' trees</span></button>
+    <button class="btn ghost" onclick="openSettings()">👩‍🏫 학생 관리<span class="en">Students &amp; Settings</span></button>
     <button class="btn ghost" onclick="tLogout()">나가기<span class="en">Exit</span></button>
     <footer style="margin-top:auto">made by Tr. Olivia</footer>
   </div>
@@ -661,7 +680,7 @@ const MAX_INV=18;
 let DEMO=!/(netlify\.app|vercel\.app|github\.io)$/i.test(location.hostname)||/#demo/.test(location.hash);
 function demoSeed(){
   const mk=(no,name,orn,nw,bonus={})=>({id:no,class_no:1,student_no:no,pin:'0000',name,last:[],new:nw,bonus,stars:collected(nw,bonus),orn,opened:false,presented:false});
-  return {pw:'1234',numbers:{1:[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,51,52,53,54,55],2:[],3:[],4:[]},seq:100,wishes:[
+  return {pw:'1234',gallery:{1:true},hearts:[{to:12,c:1,n:1},{to:12,c:1,n:2},{to:2,c:1,n:5}],numbers:{1:[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,51,52,53,54,55],2:[],3:[],4:[]},seq:100,wishes:[
     mk(1,'',1,['I want to travel to Canada.','I want to see the Northern Lights.','I want to learn the violin.','I want to meet my favorite singer.','I want to have a puppy.'],{g:'girl',inv:[2,5,8,12,3],tp:true,top:0,pl:true}),
     mk(2,'',12,['I want to travel to Japan.','I want to ride a hot air balloon.','I want to learn coding.','I want to meet a famous soccer player.','I want to have a big house.','I want to climb Mount Everest.'],{g:'boy',inv:[1,4,11],m2:'I want to climb Mount Everest when I grow up.',m2i:5}),
     mk(5,'',3,['I want to travel around the world.','I want to go to space.','I want to learn skiing.','I want to make a robot.','I want to win a gold medal.'],{g:'boy',inv:[3,7,10,9],m1:'I want to learn skiing with my dad.',m1i:2,pl:true,pr:true}),
@@ -670,10 +689,21 @@ function demoSeed(){
   ]};
 }
 let DB=null;
-function dbLoad(){if(DB)return DB;const d=ls.get('wt_demo_db19');DB=d||demoSeed();return DB}
-function dbSave(){ls.set('wt_demo_db19',DB)}
+function dbLoad(){if(DB)return DB;const d=ls.get('wt_demo_db20');DB=d||demoSeed();return DB}
+function dbSave(){ls.set('wt_demo_db20',DB)}
 function fail(m){throw new Error(m)}
 const MOCK={
+  wt_teacher_edit:a=>{const d=dbLoad();if(a.p_pw!==d.pw)fail('bad_pw');const w=d.wishes.find(x=>x.id===a.p_id);if(!w)fail('not_found');const old=w.new||[];
+    w.bonus=w.bonus||{};w.bonus.rj=(w.bonus.rj||[]).filter(i=>(old[i]||'')===(a.p_new[i]||''));w.new=a.p_new;dbSave();return true},
+  wt_set_gallery:a=>{const d=dbLoad();if(a.p_pw!==d.pw)fail('bad_pw');d.gallery=d.gallery||{};d.gallery[a.p_class]=a.p_open;dbSave();return d.gallery},
+  wt_get_gallery:a=>{const d=dbLoad();if(a.p_pw!==d.pw)fail('bad_pw');return d.gallery||{}},
+  wt_gallery:a=>{const d=dbLoad();const me=d.wishes.find(x=>x.class_no===a.p_class&&x.student_no===a.p_no);if(!me||me.pin!==a.p_pin)fail('bad_pin');
+    if(!(d.gallery||{})[a.p_class])return {open:false};d.hearts=d.hearts||[];
+    return {open:true,trees:d.wishes.filter(w=>w.class_no===a.p_class&&((w.bonus||{}).inv||[]).length).sort((x,y)=>x.student_no-y.student_no).map(w=>({id:w.id,no:w.student_no,mine:w.id===me.id,inv:w.bonus.inv||[],pos:w.bonus.pos||[],fx:w.bonus.fx||[],
+      hearts:d.hearts.filter(h=>h.to===w.id).length,liked:d.hearts.some(h=>h.to===w.id&&h.c===a.p_class&&h.n===a.p_no)}))}},
+  wt_heart:a=>{const d=dbLoad();const me=d.wishes.find(x=>x.class_no===a.p_class&&x.student_no===a.p_no);if(!me||me.pin!==a.p_pin)fail('bad_pin');if(me.id===a.p_id)fail('own_tree');
+    d.hearts=d.hearts||[];const i=d.hearts.findIndex(h=>h.to===a.p_id&&h.c===a.p_class&&h.n===a.p_no);let liked;if(i>=0){d.hearts.splice(i,1);liked=false}else{d.hearts.push({to:a.p_id,c:a.p_class,n:a.p_no});liked=true}
+    dbSave();return {liked,hearts:d.hearts.filter(h=>h.to===a.p_id).length}},
   wt_status:()=>({has_pw:true}),wt_setup:()=>true,
   wt_change_pw:a=>{const d=dbLoad();if(a.p_pw!==d.pw)fail('bad_pw');if((a.p_new||'').length<4)fail('pw_short');d.pw=a.p_new;dbSave();return true},
   wt_numbers:a=>dbLoad().numbers[a.p_class]||[],
@@ -686,7 +716,7 @@ const MOCK={
   wt_return_line:a=>{const d=dbLoad();if(a.p_pw!==d.pw)fail('bad_pw');const w=d.wishes.find(x=>x.id===a.p_id);if(!w)fail('not_found');w.bonus=w.bonus||{};let v=w.bonus.rj||[];v=v.includes(a.p_idx)?v.filter(x=>x!==a.p_idx):[...v,a.p_idx];w.bonus.rj=v;dbSave();return v},
   wt_tree:a=>{const d=dbLoad();if(a.p_pw!==d.pw)fail('bad_pw');return d.wishes.filter(x=>x.class_no===a.p_class).sort((x,y)=>x.student_no-y.student_no).map(x=>({id:x.id,no:x.student_no,name:x.name,last:x.last,new:x.new,bonus:x.bonus,stars:x.stars,orn:x.orn,opened:x.opened,presented:x.presented}))},
   wt_teacher_action:a=>{const d=dbLoad();if(a.p_pw!==d.pw)fail('bad_pw');const i=d.wishes.findIndex(x=>x.id===a.p_id);if(i<0)return true;const w=d.wishes[i];
-    if(a.p_action==='open')w.opened=true;else if(a.p_action==='close'){w.opened=false;w.presented=false}else if(a.p_action==='presented'){w.opened=true;w.presented=true}else if(a.p_action==='unpresent')w.presented=false;else if(a.p_action==='delete')d.wishes.splice(i,1);dbSave();return true},
+    if(a.p_action==='open')w.opened=true;else if(a.p_action==='close'){w.opened=false;w.presented=false}else if(a.p_action==='presented'){w.opened=true;w.presented=true}else if(a.p_action==='unpresent')w.presented=false;else if(a.p_action==='delete'){d.wishes.splice(i,1);d.hearts=(d.hearts||[]).filter(h=>h.to!==a.p_id)}dbSave();return true},
   wt_reset_pin:a=>{const d=dbLoad();if(a.p_pw!==d.pw)fail('bad_pw');if(!/^\d{4}$/.test(a.p_pin))fail('bad_pin_format');const w=d.wishes.find(x=>x.id===a.p_id);if(w)w.pin=a.p_pin;dbSave();return true},
   wt_reset_class:a=>{const d=dbLoad();if(a.p_pw!==d.pw)fail('bad_pw');if(a.p_mode==='delete_all')d.wishes=d.wishes.filter(x=>x.class_no!==a.p_class);else d.wishes.forEach(x=>{if(x.class_no===a.p_class){x.opened=false;x.presented=false}});dbSave();return true},
 };
@@ -1006,11 +1036,12 @@ function showOrnPick(){
   $('ornPick').querySelectorAll('.orn-pick').forEach(b=>b.onclick=()=>{ornSel=+b.dataset.o;$('ornPick').querySelectorAll('.orn-pick').forEach(x=>x.classList.toggle('on',x===b))});
 }
 async function saveOrn(){S.orn=ornSel;if(await saveAll(`제출 완료! 💰 ${points(S.nw,S.bonus)}포인트! 🛍 상점에서 오너먼트를 사요!`,'Submitted! Buy ornaments in the shop!')){$('tOrn').classList.add('hidden');showTab('t2')}}
-function updateTabs(){document.querySelectorAll('.tab').forEach(t=>{if(t.dataset.t==='t2')t.classList.toggle('locked',!submitted());if(t.dataset.t==='t3')t.classList.toggle('locked',!submitted()||!shopOpen())})}
+function updateTabs(){document.querySelectorAll('.tab').forEach(t=>{if(t.dataset.t==='t4')t.classList.toggle('locked',!submitted());if(t.dataset.t==='t2')t.classList.toggle('locked',!submitted());if(t.dataset.t==='t3')t.classList.toggle('locked',!submitted()||!shopOpen())})}
 function showTab(t){
   if(t!=='t1'&&!submitted())return toast('먼저 버킷리스트를 제출해요!','Submit your bucket list first.');
+  if(t==='t4'){['t1wrap','t2','t3','tOrn'].forEach(x=>$(x).classList.add('hidden'));$('t4').classList.remove('hidden');document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.t==='t4'));stopSpeak();loadForest();return}
   if(t==='t3'&&!shopOpen())return toast('2단계(👑 1위 고르기 · 🔊 끝까지 듣기 · 🎤 녹음하기)를 먼저 마쳐요!','Finish Step 2 first.');
-  ['t1wrap','t2','t3','tOrn'].forEach(x=>$(x).classList.add('hidden'));$(t==='t1'?'t1wrap':t).classList.remove('hidden');
+  ['t1wrap','t2','t3','t4','tOrn'].forEach(x=>$(x).classList.add('hidden'));clearTimeout(forestT);$(t==='t1'?'t1wrap':t).classList.remove('hidden');
   document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
   stopSpeak();
   if(t==='t1'){setTimeout(()=>{rows().forEach(checkInput);S._shown=liveLines().map(Boolean);lastLive=okLines(liveLines()).length;renderTreeCard(null,liveLines())},0)}
@@ -1033,6 +1064,43 @@ function renderTreeCard(pop,lines){
   $('treeCard1').innerHTML=html;$('treeCard2').innerHTML=html;$('treeCard3').innerHTML=html;
 }
 function todoHTML(){return [['tp','👑 1위 고르기','#1'],['pl','🔊 끝까지 듣기','Listen'],['pr','🎤 녹음하기','Record']].map(([k,ko,en])=>`${S.bonus&&S.bonus[k]?'✅':'⬜'} ${ko}`).join(' · ')}
+/* 🌲 친구들 트리 숲: 반 친구들이 꾸민 트리만 모아 보여 줘요 (문장은 안 보여요) */
+let forestT=null,FOREST=[];
+async function loadForest(){
+  clearTimeout(forestT);
+  try{const d=await rpc('wt_gallery',{p_class:S.cls,p_no:S.no,p_pin:S.pin});
+    if(!d||!d.open){$('forest').innerHTML=`<div class="forestClosed">🔒 선생님이 열어 주면 친구들 트리를 볼 수 있어요.<span class="en">Your teacher will open the forest soon!</span></div>`}
+    else{FOREST=d.trees||[];renderForest()}
+  }catch(e){errToast(e)}
+  if(!$('t4').classList.contains('hidden'))forestT=setTimeout(loadForest,20000);
+}
+function fTree(t){return myTreeHTML(0,[],{inv:t.inv,pos:t.pos,fx:t.fx},false)}
+function renderForest(){
+  if(!FOREST.length){$('forest').innerHTML=`<div class="forestClosed">아직 꾸민 트리가 없어요.<span class="en">No trees yet.</span></div>`;return}
+  const L=[...FOREST].sort((a,b)=>(b.mine-a.mine)||(a.no-b.no));
+  $('forest').innerHTML=L.map(t=>`<div class="fCard ${t.mine?'mine':''}" data-id="${t.id}">
+    <div class="fTree">${fTree(t)}</div>
+    <div class="fFoot"><b>${t.mine?'⭐ 내 트리':`${GRADE}-${S.cls} · ${t.no}번`}</b>
+      <button class="heart ${t.liked?'on':''}" data-h="${t.id}" ${t.mine?'disabled':''}>${t.liked||t.mine?'❤️':'🤍'} ${t.hearts}</button></div></div>`).join('');
+  $('forest').querySelectorAll('[data-h]').forEach(b=>b.onclick=e=>{e.stopPropagation();sendHeart(+b.dataset.h)});
+  $('forest').querySelectorAll('.fCard').forEach(c=>c.onclick=()=>openForestTree(+c.dataset.id));
+}
+async function sendHeart(id){
+  try{const r=await rpc('wt_heart',{p_class:S.cls,p_no:S.no,p_pin:S.pin,p_id:id});const t=FOREST.find(x=>x.id===id);if(t){t.liked=r.liked;t.hearts=r.hearts}
+    renderForest();if(!$('modal').classList.contains('hidden')&&$('modalBox').classList.contains('fBox'))openForestTree(id);
+    if(r.liked)toast('❤️ 하트를 보냈어요!','Heart sent!')}catch(e){errToast(e)}
+}
+function openForestTree(id){
+  const t=FOREST.find(x=>x.id===id);if(!t)return;
+  $('modalBox').className='box fBox';
+  $('modalBox').innerHTML=`<button class="x" id="mx">✕</button>
+    <h2 style="font-size:24px;text-align:center">${t.mine?'⭐ 내 트리 · My tree':`🎄 ${GRADE}-${S.cls} · ${t.no}번의 트리`}</h2>
+    <div class="fBig">${fTree(t)}</div>
+    <div style="text-align:center;margin-top:10px">${t.mine?`<span class="ko" style="font-size:18px">❤️ 받은 하트 ${t.hearts}개<span class="en">Hearts received</span></span>`
+      :`<button class="btn ${t.liked?'red':'gold'}" id="fHeart">${t.liked?'❤️ 하트 보냄 · 취소':'🤍 하트 보내기'} (${t.hearts})<span class="en">${t.liked?'Sent · Undo':'Send a heart'}</span></button>`}</div>`;
+  $('modal').classList.remove('hidden');$('mx').onclick=()=>$('modal').classList.add('hidden');
+  if($('fHeart'))$('fHeart').onclick=()=>sendHeart(id);
+}
 function renderNext(){const d=mDone(),n=ALL_M().length;
   $('nextBox').innerHTML=d>=n?`<button class="btn gold big" onclick="showTab('t3')">다음: 3단계로 가기 ➜<span class="en">Next: Step 3 · More &amp; Secret Spells</span></button>`
     :`<button class="btn big" disabled>🔒 3단계로 가기<span class="en">${todoHTML()} — 모두 ✅ 하면 열려요 · Finish all to go on</span></button>`}
@@ -1131,15 +1199,27 @@ function speakAll(){speechSynthesis.cancel();const run=++speakRun;const els=[...
 function stopSpeak(){speakRun++;if('speechSynthesis' in window)speechSynthesis.cancel();document.querySelectorAll('.speaking').forEach(e=>e.classList.remove('speaking'))}
 let rec=null,chunks=[],recStart=0;
 const recKey=()=>`rec_${S.cls}_${S.no}`;
-function setMine(blob){const a=$('recAudio');a.pause();if(a.src)URL.revokeObjectURL(a.src);
-  if(!blob){a.removeAttribute('src');$('playBtn').classList.add('hidden');return}
-  a.src=URL.createObjectURL(blob);$('playBtn').classList.remove('hidden');$('playBtn').innerHTML=B('▶ 내 목소리 듣기','Listen to me');
-  a.onended=a.onpause=()=>{$('playBtn').innerHTML=B('▶ 내 목소리 듣기','Listen to me')}}
+let mineBlob=null,mineBuf=null,mineNode=null,actx=null;
+const playLbl=on=>{$('playBtn').innerHTML=on?B('⏸ 멈추기','Pause'):B('▶ 내 목소리 듣기','Listen to me')};
+function stopMine(){try{if(mineNode){mineNode.onended=null;mineNode.stop()}}catch(_){}mineNode=null;try{$('recAudio').pause()}catch(_){}playLbl(false)}
+function setMine(blob){stopMine();mineBlob=blob||null;mineBuf=null;
+  if(!blob){$('playBtn').classList.add('hidden');return}
+  $('playBtn').classList.remove('hidden');playLbl(false)}
 async function loadMine(){try{const b=await IDB.get(recKey());setMine(b instanceof Blob?b:null);if(b)$('recBtn').innerHTML=B('⏺ 다시 녹음','Record again');else $('recBtn').innerHTML=B('⏺ 녹음','Record')}catch(_){}}
-function playMine(){const a=$('recAudio');if(!a.src)return;if(!a.paused){a.pause();return}stopSpeak();a.currentTime=0;a.play().then(()=>{$('playBtn').innerHTML=B('⏸ 멈추기','Pause')}).catch(()=>{})}
+async function playMine(){
+  if(!mineBlob)return;
+  if(mineNode||!$('recAudio').paused){stopMine();return}
+  stopSpeak();
+  // Web Audio로 재생해요 (일부 환경에서 blob 주소 재생이 막혀도 들려요)
+  try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')await actx.resume();
+    if(!mineBuf)mineBuf=await actx.decodeAudioData(await mineBlob.arrayBuffer());
+    const n=actx.createBufferSource();n.buffer=mineBuf;n.connect(actx.destination);n.onended=()=>{if(mineNode===n){mineNode=null;playLbl(false)}};n.start();mineNode=n;playLbl(true);return}catch(e){}
+  try{const a=$('recAudio');if(a._u)URL.revokeObjectURL(a._u);a._u=URL.createObjectURL(mineBlob);a.src=a._u;a.onended=a.onpause=()=>playLbl(false);await a.play();playLbl(true)}
+  catch(e){toast('이 화면에서는 녹음을 다시 들을 수 없어요. 실제 사이트에서는 들려요.','Playback is blocked here.')}
+}
 async function toggleRec(){
   if(rec&&rec.state==='recording'){rec.stop();return}
-  $('recAudio').pause();
+  stopMine();
   try{
     const st=await navigator.mediaDevices.getUserMedia({audio:true});
     rec=new MediaRecorder(st);chunks=[];recStart=Date.now();
@@ -1226,7 +1306,7 @@ function fxHTML(fx){fx=fx||[];let h='';
   return h}
 const ANIMALS='dolphin|dolphins|whale|whales|koala|koalas|puppy|puppies|dog|dogs|cat|cats|kitten|penguin|penguins|panda|pandas|horse|horses|camel|camels|bird|birds|lion|lions|tiger|tigers|elephant|elephants|giraffe|giraffes|rabbit|rabbits|hamster|turtle|turtles|snake|snakes|lizard|shark|sharks|fish|monkey|monkeys|bear|bears|fox|owl|reindeer|dinosaur|dinosaurs|parrot|seal|seals|otter|otters|deer|sheep|cow|pig|duck|frog|insects|butterfly|butterflies';
 const SECRETS=[
-  {k:'lights',icon:'💡',name:'반짝반짝 트리 불빛',en:'Tree lights',hint:'"I want to ~." 주문을 5번 바르게 걸어 보세요.',hEn:'Cast 5 correct "I want to ~." spells.',prog:st=>`${Math.min(st.w,5)}/5`},
+  {k:'lights',icon:'💡',name:'반짝반짝 트리 불빛',en:'Tree lights',hint:'서로 다른 "I want to ~." 주문 5개를 바르게 걸어 보세요. (아직 못 찾은 다른 비밀용 문장은 빼고)',hEn:'Cast 5 different "I want to ~." spells (sentences for other unfound secrets don\'t count).',prog:st=>`${Math.min(st.w,5)}/5`},
   {k:'star',icon:'🌟',name:'금빛 꿈의 별',en:'Golden dream star',hint:'나의 버킷리스트 1위 꿈을 3번 똑같이 써 보세요.',hEn:'Type your #1 dream 3 times.',prog:st=>`${Math.min(st.d,3)}/3`},
   {k:'snow',icon:'❄️',name:'눈 내리는 트리',en:'Snowy tree',hint:'"this winter"가 들어간 소망을 써 보세요.',hEn:'Use "this winter" in a wish.'},
   {k:'rudolph',icon:'🦌',name:'루돌프',en:'Rudolph',hint:'동물이 나오는 꿈을 써 보세요.',hEn:'Write a dream with an animal.'},
@@ -1234,7 +1314,7 @@ const SECRETS=[
   {k:'bell',icon:'🔔',name:'노래하는 종',en:'Singing bell',hint:'친구에게 꿈을 묻는 질문을 3번 써 보세요.',hEn:'Ask a friend about their dream 3 times.',prog:st=>`${Math.min(st.q,3)}/3`},
 ];
 let spLog=[];
-function spSt(){const b=S.bonus;b.sp=b.sp||{w:0,d:0,g:[],q:0};b.sp.g=b.sp.g||[];return b.sp}
+function spSt(){const b=S.bonus;b.sp=b.sp||{w:0,d:0,g:[],q:0};b.sp.g=b.sp.g||[];b.sp.ws=b.sp.ws||[];return b.sp}
 function topDream(){const t=topOf(S.nw,S.bonus)||okLines(S.nw)[0]||'';return norm(t).replace(/^i really want to /,'i want to ')}
 function renderSecrets(){
   const fx=S.bonus.fx||[],st=spSt();
@@ -1255,8 +1335,13 @@ async function castSpell(){
   spLog.unshift({t:v,ok:true});spLog=spLog.slice(0,8);
   const st=spSt(),n=norm(v),fx=new Set(S.bonus.fx||[]),before=fx.size;
   st.c=(st.c||0)+1;
-  if(isWant)st.w++;
-  if(isWant&&n.replace(/^i really want to /,'i want to ')===topDream())st.d++;
+  // 1위 꿈 반복은 별(★)에만, 불빛은 서로 다른 I want to 문장으로만 세요
+  const isTop=isWant&&n.replace(/^i really want to /,'i want to ')===topDream();
+  const isAnimal=isWant&&new RegExp(`\\b(${ANIMALS})\\b`,'i').test(v),isWith=/\bwith my\b/i.test(v),isWinter=/\bthis winter\b/i.test(v);
+  // 아직 못 찾은 비밀용 문장은 그 비밀에만 세고, 이미 찾은 비밀이면 불빛에도 세요
+  const forOther=(isTop&&!fx.has('star'))||(isAnimal&&!fx.has('rudolph'))||(isWith&&!fx.has('gifts'))||(isWinter&&!fx.has('snow'));
+  if(isTop)st.d++;
+  if(isWant&&!forOther&&!st.ws.includes(n)&&st.ws.length<5){st.ws.push(n);st.w=st.ws.length}
   if(/\bwith my\b/i.test(v)&&!st.g.includes(n)&&st.g.length<3)st.g.push(n);
   if(/^what do you want to do\b.*\?$/i.test(v))st.q++;
   if(st.w>=5)fx.add('lights');
@@ -1301,7 +1386,12 @@ function openBoard(){
   clearInterval(poll);poll=setInterval(()=>{if(document.visibilityState==='visible'&&$('modal').classList.contains('hidden')&&!$('board').classList.contains('hidden'))loadTree()},10000);
 }
 async function switchClass(c){TC=c;lastIds=null;document.querySelectorAll('.ctab').forEach(b=>b.classList.toggle('on',+b.dataset.c===c));await loadTree(true)}
+let GAL={};
+function renderGalBtn(){const on=!!GAL[TC]||!!GAL[String(TC)];if($('galBtn'))$('galBtn').innerHTML=on?`🌲 친구들 트리: 열림 ✔<span class="en">Forest open · tap to close</span>`:`🌲 친구들 트리: 닫힘<span class="en">Forest closed · tap to open</span>`;if($('galBtn'))$('galBtn').classList.toggle('gold',on)}
+async function toggleGallery(){try{const on=!!GAL[TC]||!!GAL[String(TC)];GAL=await rpc('wt_set_gallery',{p_pw:TPW,p_class:TC,p_open:!on})||{};renderGalBtn();
+  toast(!on?`${GRADE}-${TC}반 학생들이 친구들 트리를 볼 수 있어요.`:'친구들 트리를 닫았어요.',!on?'Forest opened.':'Forest closed.')}catch(e){errToast(e)}}
 async function loadTree(force){
+  if(force||!Object.keys(GAL).length)rpc('wt_get_gallery',{p_pw:TPW}).then(g=>{GAL=g||{};renderGalBtn()}).catch(()=>{});
   try{const [d,nums]=await Promise.all([rpc('wt_tree',{p_pw:TPW,p_class:TC}),numsCache[TC]&&!force?numsCache[TC]:rpc('wt_numbers',{p_class:TC})]);
     numsCache[TC]=nums||[];TREE=d||[];renderBoard()}catch(e){errToast(e)}
 }
@@ -1477,13 +1567,13 @@ function parseNums(t){const out=new Set();t.split(/[,\s]+/).forEach(p=>{const m=
 function compress(a){const r=[];for(let i=0;i<a.length;i++){let j=i;while(j+1<a.length&&a[j+1]===a[j]+1)j++;r.push(j>i?`${a[i]}-${a[j]}`:`${a[i]}`);i=j}return r.join(', ')}
 function openSettings(){
   $('modalBox').className='box';$('modalBox').innerHTML=`<button class="x" id="mx">✕</button><div class="setting">
-    <h2 style="font-size:28px;margin-bottom:12px">${B(`⚙️ ${GRADE}-${TC} 설정`,`Settings · Class ${GRADE}-${TC}`)}</h2>
+    <h2 style="font-size:28px;margin-bottom:12px">${B(`👩‍🏫 ${GRADE}-${TC} 학생 관리 · 설정`,`Students & Settings · Class ${GRADE}-${TC}`)}</h2>
     <h3 style="font-size:20px">${B('학생 번호 등록 (선택)','Student numbers (optional)')}</h3>
     <p class="ko" style="color:var(--sub);margin:4px 0">${B('등록하면 아직 안 쓴 학생 번호가 보여요. 예: 1-15, 51-60','Shows who has not submitted yet. e.g. 1-15, 51-60')}</p>
     <div class="row"><input id="numsTxt" value="${esc(compress(numsCache[TC]||[]))}" style="flex:1"><button class="btn" id="saveNumsBtn">${B('저장','Save')}</button></div>
-    <h3 style="font-size:20px;margin-top:20px">${B('제출한 학생','Submissions')}</h3>
+    <h3 style="font-size:20px;margin-top:20px">${B('제출한 학생','Submissions')}</h3><p class="ko" style="color:var(--sub);margin:2px 0 6px;font-size:14px">${B('✏️ 글 고치기로 학생 문장을 직접 고치거나 지울 수 있어요. 삭제하면 그 학생의 글·오너먼트·하트가 모두 지워져요.','Edit or delete a student\'s sentences.')}</p>
     <table><tr><th>${B('번호','No.')}</th><th>${B('오너먼트','Ornaments')}</th><th>${B('발표','Presented')}</th><th></th></tr>
-    ${TREE.map(s=>`<tr><td>${s.no}</td><td>🎁 ${collected(s.new,s.bonus)+1}</td><td>${s.presented?'✔':''}</td><td style="text-align:right"><button class="btn ghost small" data-act="pin" data-id="${s.id}" data-no="${s.no}">${B('PIN 재설정','Reset PIN')}</button> <button class="btn ghost small" data-act="close" data-id="${s.id}">${B('발표 취소','Undo presented')}</button> <button class="btn red small" data-act="delete" data-id="${s.id}" data-no="${s.no}">${B('삭제','Delete')}</button></td></tr>`).join('')||`<tr><td colspan="4">${B('아직 없어요.','None yet.')}</td></tr>`}
+    ${TREE.map(s=>`<tr><td>${s.no}</td><td>🎁 ${collected(s.new,s.bonus)}</td><td>${s.presented?'✔':''}</td><td style="text-align:right"><button class="btn gold small" data-act="edit" data-id="${s.id}" data-no="${s.no}">${B('✏️ 글 고치기','Edit')}</button> <button class="btn ghost small" data-act="pin" data-id="${s.id}" data-no="${s.no}">${B('PIN 재설정','Reset PIN')}</button> <button class="btn ghost small" data-act="close" data-id="${s.id}">${B('발표 취소','Undo presented')}</button> <button class="btn red small" data-act="delete" data-id="${s.id}" data-no="${s.no}">${B('삭제','Delete')}</button></td></tr>`).join('')||`<tr><td colspan="4">${B('아직 없어요.','None yet.')}</td></tr>`}
     </table>
     <h3 style="font-size:20px;margin-top:20px">${B('반 전체','Whole class')}</h3>
     <div class="row"><button class="btn ghost" id="closeAllBtn">${B('발표 기록 모두 초기화','Reset all presentations')}</button><button class="btn red" id="delAllBtn">${B('이 반 글 모두 삭제','Delete all in this class')}</button></div>
@@ -1492,12 +1582,31 @@ function openSettings(){
   </div>`;
   $('mx').onclick=()=>$('modal').classList.add('hidden');$('saveNumsBtn').onclick=saveNums;$('pwBtn').onclick=changePw;
   $('closeAllBtn').onclick=()=>resetCls('close_all');$('delAllBtn').onclick=()=>resetCls('delete_all');
-  $('modalBox').querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>{const id=+b.dataset.id,no=b.dataset.no;if(b.dataset.act==='pin')resetPin(id,no);else if(b.dataset.act==='delete')delOne(id,no);else tAct(id,'close')});
+  $('modalBox').querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>{const id=+b.dataset.id,no=b.dataset.no;if(b.dataset.act==='edit')editStudent(id);else if(b.dataset.act==='pin')resetPin(id,no);else if(b.dataset.act==='delete')delOne(id,no);else tAct(id,'close')});
   $('modal').classList.remove('hidden');
 }
 async function saveNums(){const a=parseNums($('numsTxt').value);try{await rpc('wt_set_numbers',{p_pw:TPW,p_class:TC,p_numbers:a});numsCache[TC]=a;toast(`${a.length}명 번호를 저장했어요.`,`Saved ${a.length} numbers.`);renderBoard()}catch(e){errToast(e)}}
 async function resetPin(id,no){const p=await ask(`${no}번 학생의 새 PIN (숫자 4자리)`,`New 4-digit PIN for No. ${no}`,{input:true,okKo:'바꾸기',okEn:'Change'});if(!p)return;try{await rpc('wt_reset_pin',{p_pw:TPW,p_id:id,p_pin:p});toast(`${no}번 PIN을 ${p}(으)로 바꿨어요.`,`PIN changed to ${p}.`)}catch(e){errToast(e)}}
 async function tAct(id,a){try{await rpc('wt_teacher_action',{p_pw:TPW,p_id:id,p_action:a});await loadTree(true);openSettings();toast('완료','Done')}catch(e){errToast(e)}}
+function editStudent(id){
+  const s=TREE.find(x=>x.id===id);if(!s)return;
+  const L=[...(s.new||[])];while(L.length&&!L[L.length-1])L.pop();if(L.length<5)while(L.length<5)L.push('');
+  const rows=()=>L.map((x,i)=>`<div class="row" style="margin:4px 0;gap:8px"><b style="width:28px;text-align:right">${i+1}.</b><input class="edL" data-i="${i}" value="${esc(x)}" maxlength="140" style="flex:1" placeholder="(빈 줄)">${rjOf(s.bonus).includes(i)?'<span title="다시 쓰기 요청 중">↩</span>':''}</div>`).join('');
+  const draw=()=>{$('modalBox').className='box wide';$('modalBox').innerHTML=`<button class="x" id="mx">✕</button>
+    <h2 style="font-size:24px">${B(`✏️ ${GRADE}-${TC} · ${s.no}번 글 고치기`,`Edit No. ${s.no}`)}</h2>
+    <p class="ko" style="color:var(--sub);font-size:14px;margin:4px 0 8px">${B('줄을 비우면 그 문장이 지워져요. 저장하면 학생 화면·반 트리·카드에 바로 반영돼요.','Clear a line to delete it.')}</p>
+    <div id="edRows">${rows()}</div>
+    <div class="row" style="justify-content:space-between;margin-top:12px">
+      <button class="btn ghost" id="edAdd" ${L.length>=MAX_ROWS?'disabled':''}>${B('➕ 줄 추가','Add line')}</button>
+      <div class="row"><button class="btn ghost" id="edBack">${B('← 목록','Back')}</button><button class="btn red" id="edSave">${B('💾 저장','Save')}</button></div></div>`;
+    $('mx').onclick=()=>$('modal').classList.add('hidden');$('edBack').onclick=openSettings;
+    $('edAdd').onclick=()=>{sync();if(L.length<MAX_ROWS){L.push('');draw()}};
+    $('edSave').onclick=async()=>{sync();const out=L.map(x=>x.trim());while(out.length&&!out[out.length-1])out.pop();
+      try{await rpc('wt_teacher_edit',{p_pw:TPW,p_id:id,p_new:out});await loadTree(true);toast(`${s.no}번 글을 저장했어요.`,'Saved.');openSettings()}catch(e){errToast(e)}};
+    $('modal').classList.remove('hidden')};
+  const sync=()=>document.querySelectorAll('.edL').forEach(i=>L[+i.dataset.i]=i.value);
+  draw();
+}
 async function delOne(id,no){if(await ask(`${no}번 학생 글을 삭제할까요? 되돌릴 수 없어요.`,`Delete No. ${no}? This can't be undone.`,{okKo:'삭제',okEn:'Delete',danger:true}))tAct(id,'delete')}
 async function resetCls(mode){const del=mode==='delete_all';
   if(!await ask(del?`${GRADE}-${TC} 글을 모두 삭제할까요? 되돌릴 수 없어요.`:'발표 기록을 모두 초기화할까요?',del?`Delete everything in Class ${GRADE}-${TC}? This can't be undone.`:'Reset all presentations?',{okKo:del?'삭제':'초기화',okEn:del?'Delete':'Reset',danger:del}))return;
@@ -1515,7 +1624,7 @@ async function printCards(){
   setTimeout(()=>{try{window.print()}catch(e){}},500);
 }
 
-Object.assign(window,{saveMore,pickTop,addRow,playMine,openShop,openQR,castSpell,go,studentStart,showTab,logout,toggleEx,checkAll,applyAll,submitMain,saveOrn,saveMissions,speakAll,stopSpeak,toggleRec,teacherLogin,randomPick,toggleNames,loadTree,printCards,openSettings,tLogout,toggleHelper,openCards,closeCards,aiAll,
+Object.assign(window,{toggleGallery,saveMore,pickTop,addRow,playMine,openShop,openQR,castSpell,go,studentStart,showTab,logout,toggleEx,checkAll,applyAll,submitMain,saveOrn,saveMissions,speakAll,stopSpeak,toggleRec,teacherLogin,randomPick,toggleNames,loadTree,printCards,openSettings,tLogout,toggleHelper,openCards,closeCards,aiAll,
   _t:{checkLine,openOrn,getS:()=>S,promptOf:id=>promptOf(TREE.find(x=>x.id===id))}});
 }
 </script>
