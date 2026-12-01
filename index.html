@@ -226,6 +226,8 @@ body.helper-open #swrite .wrap{padding-right:360px}
 .fCard:hover{transform:translateY(-3px)}.fCard.mine{outline:4px solid #f4c430}
 .fFoot{display:flex;justify-content:space-between;align-items:center;color:#fff;font-size:15px;margin-top:4px;padding:0 4px}
 .heart{border:none;border-radius:20px;background:rgba(255,255,255,.9);font:800 15px Nunito,sans-serif;padding:4px 10px;cursor:pointer}.heart.on{background:#ffe3e3}.heart[disabled]{cursor:default;opacity:.9}
+.postAsk{grid-column:1/-1;background:#fff8e1;border:2px dashed #e8c766;border-radius:14px;padding:12px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between;font-size:17px}
+.postBtn{width:100%;margin-top:8px}.btn.green{background:#2f7d5b;color:#fff}
 .forestClosed{text-align:center;padding:50px 10px;font-size:20px;color:var(--sub);grid-column:1/-1}
 .fBox .fBig{width:min(360px,80vw);margin:8px auto 0;background:linear-gradient(#24496a,#3a6d86);border-radius:20px;padding:6px}
 .nextBox{text-align:center;margin-top:18px;padding-top:16px;border-top:2px dashed #e6dcc3}.nextBox .btn.big{font-size:20px;padding:14px 30px}.nextBox .btn[disabled]{opacity:.6}
@@ -692,14 +694,14 @@ function demoSeed(){
   return {pw:'1234',gallery:{1:true},hearts:[{to:12,c:1,n:1},{to:12,c:1,n:2},{to:2,c:1,n:5}],numbers:{1:[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,51,52,53,54,55],2:[],3:[],4:[]},seq:100,wishes:[
     mk(1,'',1,['I want to travel to Canada.','I want to see the Northern Lights.','I want to learn the violin.','I want to meet my favorite singer.','I want to have a puppy.'],{g:'girl',inv:[2,5,8,12,3],tp:true,top:0,pl:true}),
     mk(2,'',12,['I want to travel to Japan.','I want to ride a hot air balloon.','I want to learn coding.','I want to meet a famous soccer player.','I want to have a big house.','I want to climb Mount Everest.'],{g:'boy',inv:[1,4,11],m2:'I want to climb Mount Everest when I grow up.',m2i:5}),
-    mk(5,'',3,['I want to travel around the world.','I want to go to space.','I want to learn skiing.','I want to make a robot.','I want to win a gold medal.'],{g:'boy',inv:[3,7,10,9],m1:'I want to learn skiing with my dad.',m1i:2,pl:true,pr:true}),
-    mk(8,'',9,['I want to travel to Australia.','I want to hug a koala.','I want to learn the drums.','I want to open a cafe.','I want to write a book.'],{g:'girl',inv:[5,9,26,13]}),
-    mk(12,'',6,['I want to swim with dolphins.','I want to go skydiving.','I want to learn how to fly a plane.','I want to meet a famous chef.','I want to have a camping car.','I want to finish a marathon.','I want to help people in need.'],{g:'boy',inv:[1,2,3,5,7,9,10,11,12,4,8,6],tp:true,top:1,pl:true,pr:true,fx:['lights','snow','gifts'],sp:{w:6,d:1,g:['a','b','c'],q:0}}),
+    mk(5,'',3,['I want to travel around the world.','I want to go to space.','I want to learn skiing.','I want to make a robot.','I want to win a gold medal.'],{g:'boy',pub:true,inv:[3,7,10,9],m1:'I want to learn skiing with my dad.',m1i:2,pl:true,pr:true}),
+    mk(8,'',9,['I want to travel to Australia.','I want to hug a koala.','I want to learn the drums.','I want to open a cafe.','I want to write a book.'],{g:'girl',inv:[5,9,26,13],pub:true}),
+    mk(12,'',6,['I want to swim with dolphins.','I want to go skydiving.','I want to learn how to fly a plane.','I want to meet a famous chef.','I want to have a camping car.','I want to finish a marathon.','I want to help people in need.'],{g:'boy',inv:[1,2,3,5,7,9,10,11,12,4,8,6],tp:true,top:1,pl:true,pr:true,pub:true,fx:['lights','snow','gifts'],sp:{w:6,d:1,g:['a','b','c'],q:0}}),
   ]};
 }
 let DB=null;
-function dbLoad(){if(DB)return DB;const d=ls.get('wt_demo_db20');DB=d||demoSeed();return DB}
-function dbSave(){ls.set('wt_demo_db20',DB)}
+function dbLoad(){if(DB)return DB;const d=ls.get('wt_demo_db21');DB=d||demoSeed();return DB}
+function dbSave(){ls.set('wt_demo_db21',DB)}
 function fail(m){throw new Error(m)}
 const MOCK={
   wt_teacher_edit:a=>{const d=dbLoad();if(a.p_pw!==d.pw)fail('bad_pw');const w=d.wishes.find(x=>x.id===a.p_id);if(!w)fail('not_found');const old=w.new||[];
@@ -708,7 +710,7 @@ const MOCK={
   wt_get_gallery:a=>{const d=dbLoad();if(a.p_pw!==d.pw)fail('bad_pw');return d.gallery||{}},
   wt_gallery:a=>{const d=dbLoad();const me=d.wishes.find(x=>x.class_no===a.p_class&&x.student_no===a.p_no);if(!me||me.pin!==a.p_pin)fail('bad_pin');
     if(!(d.gallery||{})[a.p_class])return {open:false};d.hearts=d.hearts||[];
-    return {open:true,trees:d.wishes.filter(w=>w.class_no===a.p_class&&((w.bonus||{}).inv||[]).length).sort((x,y)=>x.student_no-y.student_no).map(w=>({id:w.id,no:w.student_no,mine:w.id===me.id,inv:w.bonus.inv||[],pos:w.bonus.pos||[],fx:w.bonus.fx||[],
+    return {open:true,posted:!!(me.bonus||{}).pub,trees:d.wishes.filter(w=>w.class_no===a.p_class&&(w.bonus||{}).pub).sort((x,y)=>x.student_no-y.student_no).map(w=>({id:w.id,no:w.student_no,mine:w.id===me.id,inv:w.bonus.inv||[],pos:w.bonus.pos||[],fx:w.bonus.fx||[],
       hearts:d.hearts.filter(h=>h.to===w.id).length,liked:d.hearts.some(h=>h.to===w.id&&h.c===a.p_class&&h.n===a.p_no)}))}},
   wt_heart:a=>{const d=dbLoad();const me=d.wishes.find(x=>x.class_no===a.p_class&&x.student_no===a.p_no);if(!me||me.pin!==a.p_pin)fail('bad_pin');if(me.id===a.p_id)fail('own_tree');
     d.hearts=d.hearts||[];const i=d.hearts.findIndex(h=>h.to===a.p_id&&h.c===a.p_class&&h.n===a.p_no);let liked;if(i>=0){d.hearts.splice(i,1);liked=false}else{d.hearts.push({to:a.p_id,c:a.p_class,n:a.p_no});liked=true}
@@ -1068,7 +1070,8 @@ function renderTreeCard(pop,lines){
   const pts=points(S.nw,S.bonus);
   const html=`<h3>🎄 나만의 꿈 트리<span class="en">My Dream Tree</span></h3>${myTreeHTML(S.orn,L,S.bonus,false,pop)}
     <div class="wallet">💰 ${pts} <small>포인트 · points</small></div>
-    ${shopOpen()?`<button class="btn gold shopBtn" onclick="openShop()">🛍 오너먼트 상점<span class="en">Ornament Shop</span></button>`
+    ${shopOpen()?`<button class="btn gold shopBtn" onclick="openShop()">🛍 오너먼트 상점<span class="en">Ornament Shop</span></button>
+      <button class="btn ${S.bonus.pub?'ghost':'green'} postBtn" onclick="togglePost()">${S.bonus.pub?'📌 게시 중 · 내리기<span class="en">Posted · Take down</span>':'📌 친구들 트리 숲에 게시하기<span class="en">Post my tree</span>'}</button>`
       :`<button class="btn gold shopBtn" disabled>🔒 오너먼트 상점<span class="en">${S.exists?`2단계 ${todoHTML()} 를 모두 하면 열려요`:'1·2단계를 마치면 열려요 · Finish Steps 1–2'}</span></button>`}
     <div class="en" style="margin-top:6px">✏️ 문장 +${PT.line} · 👑🔊🎤 2단계 +${PT.mission} · 🔮 주문 +${PT.spell} · 🔍 비밀 +${PT.secret}<br>${shopOpen()?'오너먼트를 끌어서 원하는 곳에 달아요. 누르면 빼거나 바꿔요.<br>Drag to move · Tap to remove or change.':'포인트는 지금부터 모여요. 상점이 열리면 쓸 수 있어요! Points are saved for the shop.'}</div>`;
   $('treeCard1').innerHTML=html;$('treeCard2').innerHTML=html;$('treeCard3').innerHTML=html;
@@ -1080,13 +1083,19 @@ async function loadForest(){
   clearTimeout(forestT);
   try{const d=await rpc('wt_gallery',{p_class:S.cls,p_no:S.no,p_pin:S.pin});
     if(!d||!d.open){$('forest').innerHTML=`<div class="forestClosed">🔒 선생님이 열어 주면 친구들 트리를 볼 수 있어요.<span class="en">Your teacher will open the forest soon!</span></div>`}
-    else{FOREST=d.trees||[];renderForest()}
+    else{FOREST=d.trees||[];renderForest();
+      if(!S.bonus.pub)$('forest').insertAdjacentHTML('afterbegin',`<div class="postAsk">📌 내 트리는 아직 게시하지 않았어요.<span class="en">Your tree is not posted yet.</span> <button class="btn green" onclick="togglePost()">📌 내 트리 게시하기<span class="en">Post my tree</span></button></div>`)}
   }catch(e){errToast(e)}
   if(!$('t4').classList.contains('hidden'))forestT=setTimeout(loadForest,20000);
 }
 function fTree(t){return myTreeHTML(0,[],{inv:t.inv,pos:t.pos,fx:t.fx},false)}
+async function togglePost(){
+  if(!S.bonus.pub&&!((S.bonus.inv||[]).length))return toast('오너먼트를 하나 이상 달고 게시해요!','Decorate your tree first!');
+  const on=!S.bonus.pub;S.bonus={...S.bonus,pub:on};
+  if(await saveAll(on?'📌 내 트리를 친구들 트리 숲에 걸었어요!':'트리를 내렸어요.',on?'Your tree is posted!':'Taken down.')){renderTreeCard();if(!$('t4').classList.contains('hidden'))loadForest()}
+}
 function renderForest(){
-  if(!FOREST.length){$('forest').innerHTML=`<div class="forestClosed">아직 꾸민 트리가 없어요.<span class="en">No trees yet.</span></div>`;return}
+  if(!FOREST.length){$('forest').innerHTML=`<div class="forestClosed">아직 게시된 트리가 없어요. 첫 번째로 걸어 볼까요?<span class="en">No trees posted yet.</span></div>`;return}
   const L=[...FOREST].sort((a,b)=>(b.mine-a.mine)||(a.no-b.no));
   $('forest').innerHTML=L.map(t=>`<div class="fCard ${t.mine?'mine':''}" data-id="${t.id}">
     <div class="fTree">${fTree(t)}</div>
@@ -1654,7 +1663,7 @@ async function printCards(){
   setTimeout(()=>{try{window.print()}catch(e){}},700);
 }
 
-Object.assign(window,{pwDialog,toggleGallery,saveMore,pickTop,addRow,playMine,openShop,openQR,castSpell,go,studentStart,showTab,logout,toggleEx,checkAll,applyAll,submitMain,saveOrn,saveMissions,speakAll,stopSpeak,toggleRec,teacherLogin,randomPick,toggleNames,loadTree,printCards,openSettings,tLogout,toggleHelper,openCards,closeCards,aiAll,
+Object.assign(window,{togglePost,pwDialog,toggleGallery,saveMore,pickTop,addRow,playMine,openShop,openQR,castSpell,go,studentStart,showTab,logout,toggleEx,checkAll,applyAll,submitMain,saveOrn,saveMissions,speakAll,stopSpeak,toggleRec,teacherLogin,randomPick,toggleNames,loadTree,printCards,openSettings,tLogout,toggleHelper,openCards,closeCards,aiAll,
   _t:{checkLine,openOrn,getS:()=>S,promptOf:id=>promptOf(TREE.find(x=>x.id===id))}});
 }
 </script>
