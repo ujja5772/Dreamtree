@@ -481,7 +481,7 @@ img.santaFly{position:fixed;top:14%;left:-40%;width:min(520px,60vw);z-index:90;a
           <button class="btn gold" onclick="applyAll()">✨ 고친 문장 모두 적용<span class="en">Apply all fixes</span></button>
           <button class="btn red" onclick="submitMain()">🌟 제출하기<span class="en">Submit</span></button>
         </div>
-        <p class="ko" style="text-align:center;color:var(--sub);font-size:14px;margin:8px 0 0">기본 5문장을 모두 쓰고 검사를 통과하면 제출할 수 있어요. 복사·붙여넣기는 안 돼요.<span class="en">Write 5+ sentences and pass the check. No copy &amp; paste.</span></p>
+        <p class="ko" style="text-align:center;color:var(--sub);font-size:14px;margin:8px 0 0">기본 5문장을 모두 쓰고 검사를 통과하면 제출할 수 있어요. 복사·붙여넣기는 안 돼요.<span class="en">Write all 5 sentences and pass the check. No copy &amp; paste.</span></p>
       </div>
       <div class="treeCard" id="treeCard1"></div>
     </div>
@@ -647,8 +647,8 @@ function topOf(nw,b){return b&&b.tp&&b.top!=null&&(nw||[])[b.top]&&!rjOf(b).incl
 function rankedLines(nw,b){const t=topOf(nw,b),L=finalLines(nw,b);return t?[t,...L.filter(x=>x!==t)]:L}
 function extraLines(bonus){return []}
 // 🛍 상점: 문장·미션·주문으로 포인트를 모아 오너먼트를 사서 트리를 꾸며요
-const PRICE=[0,10,10,10,10,12,12,15,15,15,20,20,25,
-  30,30,35,40,30,30,30,40,35,40,35,30,45,50,35,40,45,40,40,50];
+const PRICE=[0,8,8,8,8,9,9,12,12,12,15,15,18,
+  22,22,26,30,22,22,22,30,26,30,26,22,34,38,26,30,34,30,30,38];
 const PT={line:10,mission:15,spell:2,secret:10,spellCap:30};
 function earned(lines,bonus){const b=bonus||{};const sp=b.sp||{};
   return okLines(validLines(lines,b)).length*PT.line+[TOP_M,...PRAC_M].filter(m=>b[m.k]).length*PT.mission+Math.min(sp.c||0,PT.spellCap)*PT.spell+(b.fx||[]).length*PT.secret}
@@ -666,12 +666,12 @@ function demoSeed(){
     mk(2,'',12,['I want to travel to Japan.','I want to ride a hot air balloon.','I want to learn coding.','I want to meet a famous soccer player.','I want to have a big house.','I want to climb Mount Everest.'],{g:'boy',inv:[1,4,11],m2:'I want to climb Mount Everest when I grow up.',m2i:5}),
     mk(5,'',3,['I want to travel around the world.','I want to go to space.','I want to learn skiing.','I want to make a robot.','I want to win a gold medal.'],{g:'boy',inv:[3,7,10,9],m1:'I want to learn skiing with my dad.',m1i:2,pl:true,pr:true}),
     mk(8,'',9,['I want to travel to Australia.','I want to hug a koala.','I want to learn the drums.','I want to open a cafe.','I want to write a book.'],{g:'girl',inv:[5,9,26,13]}),
-    mk(12,'',6,['I want to swim with dolphins.','I want to go skydiving.','I want to learn how to fly a plane.','I want to meet a famous chef.','I want to have a camping car.','I want to finish a marathon.','I want to help people in need.'],{g:'boy',inv:[1,2,3,5,7,9,10,11,12,4,8,6],tp:true,top:1,pl:true,pr:true,fx:['lights','santa','snow','gifts'],sp:{w:6,d:1,g:['a','b','c'],q:0}}),
+    mk(12,'',6,['I want to swim with dolphins.','I want to go skydiving.','I want to learn how to fly a plane.','I want to meet a famous chef.','I want to have a camping car.','I want to finish a marathon.','I want to help people in need.'],{g:'boy',inv:[1,2,3,5,7,9,10,11,12,4,8,6],tp:true,top:1,pl:true,pr:true,fx:['lights','snow','gifts'],sp:{w:6,d:1,g:['a','b','c'],q:0}}),
   ]};
 }
 let DB=null;
-function dbLoad(){if(DB)return DB;const d=ls.get('wt_demo_db18');DB=d||demoSeed();return DB}
-function dbSave(){ls.set('wt_demo_db18',DB)}
+function dbLoad(){if(DB)return DB;const d=ls.get('wt_demo_db19');DB=d||demoSeed();return DB}
+function dbSave(){ls.set('wt_demo_db19',DB)}
 function fail(m){throw new Error(m)}
 const MOCK={
   wt_status:()=>({has_pw:true}),wt_setup:()=>true,
@@ -729,7 +729,7 @@ const FILL=[[50,46],[41,57],[59,57],[42,35],[58,35],[35,68],[65,68],[50,68],[32,
 function myTreeHTML(orn,lines,bonus,showEmpty=false,pop=null){
   let h=`<div class="mytree"><img class="tr" src="tree.png" alt="">`;
   const items=((bonus&&bonus.inv)||[]).map((n,i)=>[n,'i'+i]);const oc={};
-  if(orn)h+=`<div class="o ${pop==='main'?'pop':''}" data-k="main" style="left:${SLOT_MAIN[0]}%;top:${SLOT_MAIN[1]}%">${ornHTML(orn)}</div>`;
+  if(false)h+=`<div class="o ${pop==='main'?'pop':''}" data-k="main" style="left:${SLOT_MAIN[0]}%;top:${SLOT_MAIN[1]}%">${ornHTML(orn)}</div>`;
   const pos=(bonus&&bonus.pos)||[];
   items.forEach(([n,key],i)=>{const [x,y]=(Array.isArray(pos[i])&&pos[i].length===2)?pos[i]:FILL[i%FILL.length];h+=`<div class="o ${pop===key?'pop':''}" data-k="${key}" style="left:${x}%;top:${y}%">${ornHTML(oc[key]||n)}</div>`});
   h+=fxHTML(bonus&&bonus.fx);
@@ -785,6 +785,11 @@ const PAST={read:'read',learn:'learned',join:'joined',travel:'traveled',go:'went
 const WRONG_PAST={readed:'read',learnd:'learned',learnt:'learned',traveld:'traveled',travelled:'traveled',goed:'went',maked:'made',eated:'ate',seed:'saw',swimed:'swam',swimmed:'swam',rided:'rode',flied:'flew',flyed:'flew',getted:'got',winned:'won',taked:'took',buyed:'bought',meeted:'met',studyed:'studied',writed:'wrote',drawed:'drew',singed:'sang',builded:'built',runned:'ran',becomed:'became',haved:'had',doed:'did',joinned:'joined',visitted:'visited',gived:'gave',spended:'spent',sleeped:'slept',drinked:'drank',keeped:'kept'};
 const BASE={};Object.entries(PAST).forEach(([b,p])=>{if(p!==b&&!b.endsWith('_'))BASE[p]=b});BASE.travelled='travel';
 const ING={reading:'read',learning:'learn',joining:'join',traveling:'travel',travelling:'travel',going:'go',visiting:'visit',playing:'play',making:'make',eating:'eat',watching:'watch',swimming:'swim',riding:'ride',baking:'bake',cleaning:'clean',flying:'fly',inviting:'invite',studying:'study',practicing:'practice',writing:'write',drawing:'draw',singing:'sing',building:'build',cooking:'cook',dancing:'dance',skiing:'ski',climbing:'climb',running:'run',getting:'get',buying:'buy',meeting:'meet',spending:'spend'};
+const GO_ING=new Set(['skydiving','bungee jumping','scuba diving','paragliding','parasailing','camping','hiking','fishing','ice fishing','shopping','skiing','snowboarding','surfing','swimming','skating','ice skating','sledding','bowling','horseback riding','snorkeling','rafting','kayaking','canoeing','sightseeing','jogging','rock climbing','mountain climbing','sailing','diving','windsurfing','biking','cycling','running','dancing']);
+let _VS=null,_PW=null;
+function verbSet(){if(_VS)return _VS;_VS=new Set(VERBS);const V=window.VOCAB||{};['exp','chal','give','work'].forEach(k=>(V[k]?V[k].items:[]).forEach(it=>{const b=(it.split('|')[1]||'').toLowerCase().split(' ')[0];if(b)_VS.add(b)}));
+  ['go','be','get','buy','build','fly','drive','run','sing','dance','draw','paint','write','cook','bake','help','save','grow','live','become','own','study','win','climb','walk','jump','catch','meet','have','learn','travel','visit','see','eat','drink','play','ride','swim','ski','skate','surf','dive','camp','hike','fish','shop','sleep','stay','spend','give','take','throw','start','finish','invent','discover','explore','enter','join','hug','feed','raise','keep','make','do','watch','hear','read','tell','know','solve','design','create','film','record','perform','sail','row','marry','bring','ring','swing','sting','buy','sell','hold','touch','pet','try','change','protect','clean','plant','send','teach','work','sing'].forEach(v=>_VS.add(v));return _VS}
+function PLACE_W(){if(_PW)return _PW;_PW=new Set();const V=window.VOCAB||{};(V.go?V.go.items:[]).forEach(it=>(it.split('|')[1]||'').toLowerCase().replace(/^the\s+/,'').split(/\s+/).slice(0,1).forEach(w=>_PW.add(w)));['canada','japan','korea','america','usa','paris','london','space','europe','africa','hawaii','jeju','seoul','busan','china','denmark','russia'].forEach(w=>_PW.add(w));return _PW}
 const VERBS=new Set([...Object.keys(PAST).filter(v=>!v.endsWith('_')),'try','be','find','teach','talk','speak','listen','send','open','exercise','wake']);
 const NUMW='two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|twenty|thirty|fifty|hundred|many|lots of|a lot of';
 const PLURAL={book:'books',movie:'movies',song:'songs',friend:'friends',country:'countries',city:'cities',place:'places',game:'games',picture:'pictures',cake:'cakes',comic:'comics',novel:'novels',time:'times',trip:'trips',word:'words',cookie:'cookies'};
@@ -793,6 +798,7 @@ const BAD_RE=/\b(alcohol|beers?|soju|wine|whiskey|vodka|drunk|cigarettes?|cigars
 function checkLine(raw,side){
   const iss=[];const add=(ko,en,fix,extra)=>{if(!iss.some(i=>i.ko===ko))iss.push({ko,en,fix,...extra})};
   let f=cleanBasic(raw||'');if(!f)return {empty:true};
+  if(/\bI\s+want\s+to\s+I\s+want\s+to\b/i.test(f)){f=f.replace(/\b(I\s+want\s+to\s+)I\s+want\s+to\s+/i,'$1');add('"I want to"를 두 번 썼어요. 한 번만!','You wrote "I want to" twice.',true)}
   if(/[ㄱ-ㅎ가-힣]/.test(f))add('한글이 섞여 있어요. 단어 도우미로 찾아서 영어로 써요.','Write it in English. Try the Word Helper.',false);
   if(side!=='spell'&&BAD_RE.test(f))add('꿈 트리에는 모두가 기분 좋은 꿈을 걸어요. 다른 꿈으로 바꿔 볼까요?','Let\'s hang happy dreams on our tree. Try another one!',false);
   if(/^[a-z]/.test(f)){f=f[0].toUpperCase()+f.slice(1);add('문장 첫 글자는 대문자로 써요.','Start with a capital letter.',true)}
@@ -812,7 +818,14 @@ function checkLine(raw,side){
     if(m){const w=m[1].toLowerCase();if(VERBS.has(w)||BASE[w]||ING[w]){f=f.replace(/^(I\s+(?:really\s+)?want)\s+/i,'$1 to ');add('want 다음에 to를 넣어요.','want + to + verb',true)}}
     m=f.match(/^I\s+(?:really\s+)?want\s+to\s+([A-Za-z]+)/i);
     if(m){const w=m[1].toLowerCase();let b=null;if(WRONG_PAST[w])b=BASE[WRONG_PAST[w]]||null;if(!b&&BASE[w])b=BASE[w];if(!b&&ING[w])b=ING[w];
-      if(b){f=f.replace(/^(I\s+(?:really\s+)?want\s+to\s+)[A-Za-z]+/i,'$1'+b);add(`want to 다음엔 동사원형: ${w} → ${b}`,'Use the base verb after "want to".',true)}}
+      if(b){f=f.replace(/^(I\s+(?:really\s+)?want\s+to\s+)[A-Za-z]+/i,'$1'+b);add(`want to 다음엔 동사원형: ${w} → ${b}`,'Use the base verb after "want to".',true)}
+      else{const rest=f.replace(/^I\s+(?:really\s+)?want\s+to\s+/i,'').toLowerCase(),two=(rest.match(/^[a-z]+\s+[a-z]+/)||[''])[0];
+        const goPh=GO_ING.has(two)?two:GO_ING.has(w)?w:null;
+        if(goPh&&!verbSet().has(w)){f=f.replace(/^(I\s+(?:really\s+)?want\s+to\s+)/i,'$1go ');add(`~ing 활동은 go를 붙여요: go ${goPh}`,`Say "go ${goPh}".`,true)}
+        else if(/^(a|an|the|my|some|many|lots)$/.test(w))add('want to 다음에 "무엇을 하는지" 동사를 넣어요. (예: have a puppy, see the sea)','Put a verb after "want to". (e.g. have a puppy)',false);
+        else if(/ing$/.test(w)&&!verbSet().has(w))add(`want to 다음엔 동사원형을 써요. (${w} ✗ · 예: go ${w}, do ${w})`,'Use a base verb after "want to".',false);
+        else if(!verbSet().has(w)&&PLACE_W().has(w))add(`어디에 가고 싶은지 쓸 때는: go to ~ / travel to ~ / visit ~`,'Use "go to ~" or "visit ~".',false);
+      }}
     else if(!/\bwant\b/i.test(f))add('"I want to ~."로 써요.','Write "I want to ~."',false);
   }
   f=f.replace(/\b[A-Za-z]+\b/g,t=>{const r=WRONG_PAST[t.toLowerCase()];if(r){add(`과거형: ${t.toLowerCase()} → ${r}`,'Past tense',true);return r}return t});
@@ -855,7 +868,9 @@ function guard(inp){
 
 /* ========== WORD HELPER ========== */
 let lastInp=null,hcat='all';
-document.addEventListener('focusin',e=>{if(e.target.matches('input[data-side],input[data-m]'))lastInp=e.target});
+function catForRow(i){const V=window.VOCAB||{};const k=Object.keys(V).find(k=>V[k].row===i);return k||null}
+document.addEventListener('focusin',e=>{if(e.target.matches('input[data-side],input[data-m]')){lastInp=e.target;
+  const k=e.target.dataset.i!=null?catForRow(+e.target.dataset.i):null;if(k&&k!==hcat){hcat=k;if(!$('helper').classList.contains('hidden'))renderHelper()}}});
 function closeHelper(){$('helper').classList.add('hidden');document.body.classList.remove('helper-open')}
 function toggleHelper(){const open=$('helper').classList.contains('hidden');if(!open)return closeHelper();$('helper').classList.remove('hidden');document.body.classList.add('helper-open');renderHelper();$('hq').focus()}
 function renderHelper(){
@@ -928,7 +943,7 @@ function renderLines(){
   $('moreLines').innerHTML=Array.from({length:n-ROWS.length},(_,j)=>lineHTML(j+ROWS.length,vals[j+ROWS.length])).join('');
   rows().forEach(bindRow);renderMoreBtn();
 }
-function lineHTML(i,v){const r=rowDef(i),rj=rjOf(S.bonus).includes(i);return `<div class="line ${i>=ROWS.length?'more':''} ${rj?'rjLine':''}"><label>${i+1}. ${r[0]}<span class="en">${r[1]}</span>${rj?'<span class="rjTag">↩ 선생님이 다시 써 달래요! 진짜 이루고 싶은 꿈으로 바꿔요. · Please rewrite this.</span>':''}</label><input data-side="bkt" data-i="${i}" value="${esc(v||r[2])}" maxlength="140"><div class="fb" id="fb_bkt_${i}"></div></div>`}
+function lineHTML(i,v){const r=rowDef(i),rj=rjOf(S.bonus).includes(i);return `<div class="line ${i>=ROWS.length?'more':''} ${rj?'rjLine':''}"><label>${i+1}. ${r[0]}<span class="en">${r[1]}</span>${rj?'<span class="rjTag">↩ 선생님이 다시 써 달래요! 진짜 이루고 싶은 꿈으로 바꿔요. · Please rewrite this.</span>':''}</label><input data-side="bkt" data-i="${i}" value="${esc(v||'')}" placeholder="${esc(r[2])}~" maxlength="140" autocomplete="off"><div class="fb" id="fb_bkt_${i}"></div></div>`}
 function bindRow(inp){guard(inp);inp.addEventListener('input',()=>{inp.classList.remove('okk','warn');$(`fb_bkt_${inp.dataset.i}`).innerHTML='';saveDraft()});inp.addEventListener('blur',()=>{checkInput(inp);liveTree()})}
 function renderMoreBtn(){
   const n=rows().length,open=shopOpen();
@@ -974,8 +989,8 @@ async function submitMain(){
   if(bad.length){bad[0].focus();return toast(`고칠 문장이 ${bad.length}개 있어요. ⚠ 표시를 확인해요.`,`${bad.length} sentence(s) to fix.`)}
   const dup=filled.map(x=>norm(x.value));if(new Set(dup).size<dup.length)return toast('같은 문장이 있어요. 다른 꿈으로 바꿔요.','Two sentences are the same.');
   S.name='';S.nw=rows().map(x=>isBlank(x)?'':x.value.trim());
-  if(!S.orn){$('t1wrap').classList.add('hidden');showOrnPick();return}
-  if(await saveAll(`제출 완료! 💰 포인트 ${points(S.nw,S.bonus)}점! 상점에서 오너먼트를 사요!`,'Submitted! Buy ornaments in the shop!'))showTab('t2');
+  if(!S.orn)S.orn=((S.no-1)%ORN_COUNT)+1; // 반 트리용 기본 오너먼트 (고르는 단계 없음)
+  if(await saveAll(`제출 완료! 💰 포인트 ${points(S.nw,S.bonus)}점! 2단계를 마치면 상점이 열려요!`,'Submitted! Finish Step 2 to open the shop.'))showTab('t2');
 }
 async function saveAll(ko,en){
   const rj0=rjOf(S.bonus),rj=rj0.filter(i=>S.nw[i]&&S.nw[i]===(S._srv||[])[i]);
@@ -1003,6 +1018,7 @@ function showTab(t){
   if(t==='t3')renderMoreBtn();
   if(t==='t3'){renderSecrets();renderTreeCard()}
 }
+const repOrn=s=>{const i=((s.bonus&&s.bonus.inv)||[])[0];return i||s.orn||1};
 const ALL_M=()=>[TOP_M,...PRAC_M];
 function mDone(){return ALL_M().filter(m=>S.bonus&&S.bonus[m.k]).length}
 function shopOpen(){return !!S.exists&&mDone()>=ALL_M().length}
@@ -1152,7 +1168,7 @@ function openShop(){
     <div class="shop">${Array.from({length:ORN_COUNT},(_,i)=>i+1).map(item).join('')}</div>
     <h3 class="shopH prem">${B('✨ 프리미엄 오너먼트','Premium')}</h3>
     <div class="shop">${Array.from({length:SHOP_COUNT-ORN_COUNT},(_,i)=>i+1+ORN_COUNT).map(item).join('')}</div></div>
-    <p class="ko" style="color:var(--sub);font-size:14px;margin-top:10px">${B('포인트가 모자라면 3단계 비밀 주문으로 더 모아요!','Need more? Cast secret spells in Step 3!')}</p></div>`;
+    <p class="ko" style="color:var(--sub);font-size:14px;margin-top:10px">${B('포인트가 모자라면 3단계에서 버킷리스트를 더 써요! (한 문장 +10)','Need more? Write more dreams in Step 3! (+10 each)')}</p></div>`;
   $('modal').classList.remove('hidden');$('mx').onclick=()=>$('modal').classList.add('hidden');
   $('modalBox').querySelectorAll('.sItem').forEach(b=>b.onclick=async()=>{const n=+b.dataset.o;
     if(points(S.nw,S.bonus)<PRICE[n])return toast('포인트가 모자라요.','Not enough points.');
@@ -1211,7 +1227,6 @@ function fxHTML(fx){fx=fx||[];let h='';
 const ANIMALS='dolphin|dolphins|whale|whales|koala|koalas|puppy|puppies|dog|dogs|cat|cats|kitten|penguin|penguins|panda|pandas|horse|horses|camel|camels|bird|birds|lion|lions|tiger|tigers|elephant|elephants|giraffe|giraffes|rabbit|rabbits|hamster|turtle|turtles|snake|snakes|lizard|shark|sharks|fish|monkey|monkeys|bear|bears|fox|owl|reindeer|dinosaur|dinosaurs|parrot|seal|seals|otter|otters|deer|sheep|cow|pig|duck|frog|insects|butterfly|butterflies';
 const SECRETS=[
   {k:'lights',icon:'💡',name:'반짝반짝 트리 불빛',en:'Tree lights',hint:'"I want to ~." 주문을 5번 바르게 걸어 보세요.',hEn:'Cast 5 correct "I want to ~." spells.',prog:st=>`${Math.min(st.w,5)}/5`},
-  {k:'santa',icon:'🎅',name:'산타 할아버지',en:'Santa',hint:'크리스마스 인사를 영어로 해 보세요.',hEn:'Say a Christmas greeting in English.'},
   {k:'star',icon:'🌟',name:'금빛 꿈의 별',en:'Golden dream star',hint:'나의 버킷리스트 1위 꿈을 3번 똑같이 써 보세요.',hEn:'Type your #1 dream 3 times.',prog:st=>`${Math.min(st.d,3)}/3`},
   {k:'snow',icon:'❄️',name:'눈 내리는 트리',en:'Snowy tree',hint:'"this winter"가 들어간 소망을 써 보세요.',hEn:'Use "this winter" in a wish.'},
   {k:'rudolph',icon:'🦌',name:'루돌프',en:'Rudolph',hint:'동물이 나오는 꿈을 써 보세요.',hEn:'Write a dream with an animal.'},
@@ -1245,7 +1260,6 @@ async function castSpell(){
   if(/\bwith my\b/i.test(v)&&!st.g.includes(n)&&st.g.length<3)st.g.push(n);
   if(/^what do you want to do\b.*\?$/i.test(v))st.q++;
   if(st.w>=5)fx.add('lights');
-  if(/^merry christmas\b/i.test(v))fx.add('santa');
   if(st.d>=3)fx.add('star');
   if(/\bthis winter\b/i.test(v))fx.add('snow');
   if(isWant&&new RegExp(`\\b(${ANIMALS})\\b`,'i').test(v))fx.add('rudolph');
@@ -1260,7 +1274,7 @@ async function castSpell(){
 }
 function celebrate(x){
   toast(`${x.icon} 비밀 발견! "${x.name}"`,`Secret found: ${x.en}!`);
-  if(x.k==='santa'){const f=document.createElement('img');f.className='santaFly';f.src='santa_sleigh.png';document.body.appendChild(f);setTimeout(()=>f.remove(),5200)}
+  if(x.k==='lights'){const f=document.createElement('img');f.className='santaFly';f.src='santa_sleigh.png';document.body.appendChild(f);setTimeout(()=>f.remove(),5200)}
   else{const img={rudolph:'rudolph.png',gifts:'gifts.png',bell:'bell.png'}[x.k];const f=document.createElement('div');f.className='fxBurst';f.innerHTML=img?`<img src="${img}" alt="">`:`<div class="ring ${x.k}"></div>`;document.body.appendChild(f);setTimeout(()=>f.remove(),1600)}
 }
 
@@ -1303,7 +1317,7 @@ function slots(n){
 function renderBoard(){
   const P=pool(),n=P.length,pos=slots(Math.max(n,1)),sz=n<=12?15:n<=20?13:11.5;
   const pres=P.filter(x=>x.presented).length;
-  $('ctree').innerHTML=`<img src="tree.png" alt="">`+P.map((s,i)=>`<button class="slot ${s.presented?'done':''} ${lastIds&&!lastIds.has(s.id)?'pop':''}" style="left:${pos[i].x}%;top:${pos[i].y}%;width:${sz}%" data-id="${s.id}">${ornHTML(s.orn)}${showNums?`<span class="tag">${s.no}</span>`:''}</button>`).join('')+
+  $('ctree').innerHTML=`<img src="tree.png" alt="">`+P.map((s,i)=>`<button class="slot ${s.presented?'done':''} ${lastIds&&!lastIds.has(s.id)?'pop':''}" style="left:${pos[i].x}%;top:${pos[i].y}%;width:${sz}%" data-id="${s.id}">${ornHTML(repOrn(s))}${showNums?`<span class="tag">${s.no}</span>`:''}</button>`).join('')+
     `<div class="ccount">${B(`🎁 ${n}개 · 🎤 발표 ${pres}`,'ornaments · presented')}</div>`;
   lastIds=new Set(P.map(s=>s.id));
   $('ctree').querySelectorAll('.slot').forEach(b=>b.onclick=()=>openOrn(+b.dataset.id,b));
@@ -1333,7 +1347,7 @@ function openOrn(id,fromEl){
   const lines=rankedLines(s.new,b).slice(0,6);
   $('modalBox').className='box ornBox';
   $('modalBox').innerHTML=`<button class="x" id="mx">✕</button>
-    <div class="bigOrn"><div class="bigOrnImg">${ornHTML(s.orn)}</div>
+    <div class="bigOrn"><div class="bigOrnImg">${ornHTML(repOrn(s))}</div>
       <div class="bigOrnIn"><div class="q">🤔 ${esc(whoQ(first))}</div>
         <div class="ol">${lines.map((x,i)=>`<div class="l" style="transition-delay:${i*0.6}s">${esc(x)}</div>`).join('')}</div>
       </div></div>
