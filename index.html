@@ -235,6 +235,10 @@ body.helper-open #swrite .wrap{padding-right:360px}
 .moreBox{text-align:center;margin:6px 0 14px}.moreBox .btn{border-style:dashed;padding:10px 22px}.line.more label{color:#2f7d5b}
 .treeCard .mytree .o[data-k]{cursor:pointer;transition:transform .15s;touch-action:none;user-select:none;-webkit-user-drag:none}.treeCard .mytree .o img{pointer-events:none}.treeCard .mytree .o[data-k].dragging{transform:translate(-50%,-50%) scale(1.25);z-index:5;filter:drop-shadow(0 6px 8px rgba(0,0,0,.35));cursor:grabbing;transition:none}.treeCard .mytree .o[data-k]:hover{transform:translate(-50%,-50%) scale(1.15)}
 .cardList{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fxList{max-height:55vh;overflow:auto;border:2px solid var(--line);border-radius:12px;padding:6px}
+.fxRow{display:grid;grid-template-columns:22px 44px 1fr 18px 1.2fr;gap:8px;align-items:center;padding:6px 4px;border-bottom:1px dashed #eadfca;font-size:15px}
+.fxO{color:#b0563f;text-decoration:line-through}.fxA{color:var(--sub)}.fxN{font:700 15px Nunito,sans-serif;border:2px solid #cfe7d8;border-radius:8px;padding:4px 8px;color:#2f7d5b}
+.fixedTag{font-size:12px;background:#ece9ff;color:#5b5bd6;border-radius:999px;padding:2px 8px;margin-left:6px;cursor:help}
 .cmCmt{width:100%;font:15px/1.5 inherit;border:2px solid var(--line);border-radius:10px;padding:8px;margin-top:4px;resize:vertical}
 .cm{display:grid;grid-template-columns:1fr;gap:12px;background:#fff;border:2px solid var(--line);border-radius:16px;padding:12px}
 .cmImg{width:170px;height:170px;border-radius:12px;background:#f3efe8;display:flex;align-items:center;justify-content:center;overflow:hidden;text-align:center;color:var(--sub)}
@@ -330,6 +334,10 @@ body.helper-open #swrite .wrap{padding-right:360px}
 .secret .sh{font-size:13px;color:var(--sub);margin-top:2px}
 .spellLog{font-family:'Nunito';font-weight:800;font-size:15px;line-height:1.6}
 .spellLog .no{color:#9a5b00}
+.padTab{display:none}.share .padTab{display:inline-block;background:#fff4e0;border-color:#f0c27a}.share .padTab.on{background:#e8902a;color:#fff}
+.share .tab.forest,.share .postBtn,.share .tLink,.share #demoBar{display:none!important}
+.cardCv{width:100%;height:auto;border-radius:14px;box-shadow:0 4px 16px rgba(0,0,0,.12);background:#fdf6ec}
+.padSteps{margin:8px 0 4px 22px;font-size:17px;line-height:1.7}.padSteps .en{display:inline;margin-left:4px}
 .moreDreams{margin-top:8px}
 .fxL.big{width:3.6%;z-index:1;box-shadow:0 0 14px 6px currentColor}#ctree.lit>img{filter:drop-shadow(0 0 18px rgba(255,220,120,.75)) brightness(1.06)}
 .fxL{position:absolute;width:3.2%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 8px 3px currentColor;animation:blink 1.5s infinite;pointer-events:none}
@@ -480,6 +488,7 @@ img.santaFly{position:fixed;top:14%;left:-40%;width:min(520px,60vw);z-index:90;a
         <button class="tab" data-t="t2" onclick="showTab('t2')">2단계 1위 고르기 &amp; 발표 연습<span class="en">Step 2 · My #1 &amp; Practice</span></button>
         <button class="tab" data-t="t3" onclick="showTab('t3')">3단계 더 쓰기 &amp; 비밀 주문<span class="en">Step 3 · More &amp; Secret Spells</span></button>
         <button class="tab forest" data-t="t4" onclick="showTab('t4')">🌲 친구들 트리<span class="en">Friends' Trees</span></button>
+        <button class="tab padTab" data-t="t5" onclick="showTab('t5')">📸 4단계 저장하기<span class="en">Step 4 · Save &amp; Share</span></button>
       </div>
       <div class="row">
         <button class="btn gold small" id="helperBtn" onclick="toggleHelper()">📖 단어 도우미<span class="en">Word Helper</span></button>
@@ -556,6 +565,24 @@ img.santaFly{position:fixed;top:14%;left:-40%;width:min(520px,60vw);z-index:90;a
       </div>
       <div class="treeCard" id="treeCard2"></div>
     </div>
+    <div id="t5" class="hidden">
+      <div class="panel">
+        <h2 style="font-size:26px">📸 내 꿈 트리 저장해서 올리기<span class="en" style="font-size:.55em">Save your tree and share it on the class board</span></h2>
+        <ol class="padSteps ko">
+          <li><b>이름</b>을 쓰고(선택) <b>✨ 반짝이 GIF 저장</b>을 눌러요. (움직이지 않는 사진은 💾 PNG) <span class="en">Type your name (optional) and save the picture.</span></li>
+          <li><b>🔗 패들릿 열기</b>를 눌러 우리 반 게시판으로 가요. <span class="en">Open our class Padlet.</span></li>
+          <li><b>＋</b> 버튼 → 저장한 사진을 올려요. 꾸밀수록 멋져요! <span class="en">Tap + and upload your picture.</span></li>
+        </ol>
+        <div class="row" style="gap:10px;align-items:center;margin:10px 0">
+          <input id="cardName" maxlength="20" placeholder="이름 (선택) · Name" style="max-width:240px">
+          <button class="btn red" onclick="saveCardGif()">✨ 반짝이 GIF 저장<span class="en">Save sparkly GIF</span></button>
+          <button class="btn ghost" onclick="saveCardImg()">💾 사진(PNG) 저장<span class="en">Save still picture</span></button>
+          <a class="btn gold" id="padBtn" target="_blank" rel="noopener">🔗 패들릿 열기<span class="en">Open Padlet</span></a>
+        </div>
+        <canvas id="cardCv" width="1672" height="941" class="cardCv"></canvas>
+        <div class="row" style="justify-content:flex-end;margin-top:10px"><button class="btn ghost small" onclick="shareReset()">🔄 처음부터 다시 쓰기<span class="en">Start over</span></button></div>
+      </div>
+    </div>
     <div id="t4" class="hidden">
       <div class="panel">
         <div class="row" style="justify-content:space-between;align-items:flex-end">
@@ -623,7 +650,7 @@ img.santaFly{position:fixed;top:14%;left:-40%;width:min(520px,60vw);z-index:90;a
   <div class="wrap">
     <div class="topbar">
       <h2 style="font-size:28px">📝 문장 검토 · 출력 · 평어<span class="en" style="font-size:.55em">Review, print &amp; comments (teacher only)</span></h2>
-      <div class="row"><button class="btn gold" onclick="downloadCSV()">📥 평어 CSV 받기<span class="en">Download comments (CSV)</span></button><button class="btn red" onclick="printCards()">🖨 이 반 버킷리스트 출력<span class="en">Print bucket lists</span></button><button class="btn ghost" onclick="closeCards()">← 반 트리로<span class="en">Back</span></button></div>
+      <div class="row"><button class="btn" style="background:#5b5bd6" onclick="aiFixAll()">✨ AI로 모두 첨삭<span class="en">AI-correct all</span></button><button class="btn gold" onclick="downloadCSV()">📥 평어 CSV 받기<span class="en">Download comments (CSV)</span></button><button class="btn red" onclick="printCards()">🖨 이 반 버킷리스트 출력<span class="en">Print bucket lists</span></button><button class="btn ghost" onclick="closeCards()">← 반 트리로<span class="en">Back</span></button></div>
     </div>
     <div class="ctabs" id="cctabs" style="max-width:420px;margin-bottom:10px"></div>
     <div class="panel ko" style="font-size:15px;margin-bottom:12px">↩ 엉뚱한 문장 옆 <b>↩</b>를 누르면 학생 화면에 "다시 써 달래요"가 떠요. 그 문장은 반 트리·발표·출력·포인트에서 빠지고, 학생이 고쳐 저장하면 표시가 사라져요.<br>✍️ 평어는 학생 글을 바탕으로 자동으로 써 두었어요. 고치면 이 컴퓨터에 저장되고, <b>📥 평어 CSV 받기</b>로 엑셀 파일로 받을 수 있어요.
@@ -640,6 +667,9 @@ img.santaFly{position:fixed;top:14%;left:-40%;width:min(520px,60vw);z-index:90;a
 <script src="qr.js"></script>
 <script src="vocab.js"></script>
 <script>
+/* 공유판: window.SHARE_MODE=true 이면 서버 없이 이 기기에만 저장하고, 마지막에 이미지로 저장해 패들릿에 올려요 */
+window.SHARE_MODE=window.SHARE_MODE||false;
+const SHARE=!!window.SHARE_MODE;
 {
 /* ========== CONFIG ========== */
 const SB_URL='https://kpjbzvcvbhuakevhyruz.supabase.co';
@@ -691,7 +721,7 @@ function collected(lines,bonus){return ((bonus&&bonus.inv)||[]).length}
 const MAX_INV=18;
 
 /* ========== DEMO ========== */
-let DEMO=!/(netlify\.app|vercel\.app|github\.io)$/i.test(location.hostname)||/#demo/.test(location.hash);
+let DEMO=SHARE||!/(netlify\.app|vercel\.app|github\.io)$/i.test(location.hostname)||/#demo/.test(location.hash);
 function demoSeed(){
   const mk=(no,name,orn,nw,bonus={})=>({id:no,class_no:1,student_no:no,pin:'0000',name,last:[],new:nw,bonus,stars:collected(nw,bonus),orn,opened:false,presented:false});
   return {pw:'1234',gallery:{1:true},hearts:[{to:12,c:1,n:1},{to:12,c:1,n:2},{to:2,c:1,n:5}],numbers:{1:[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,51,52,53,54,55],2:[],3:[],4:[]},seq:100,wishes:[
@@ -703,14 +733,15 @@ function demoSeed(){
   ]};
 }
 let DB=null;
-function dbLoad(){if(DB)return DB;const d=ls.get('wt_demo_db21');DB=d||demoSeed();return DB}
-function dbSave(){ls.set('wt_demo_db21',DB)}
+const DBKEY=SHARE?'wt_share_db1':'wt_demo_db21';
+function dbLoad(){if(DB)return DB;const d=ls.get(DBKEY);DB=d||(SHARE?{pw:'',numbers:{},wishes:[],gallery:{},hearts:[]}:demoSeed());return DB}
+function dbSave(){ls.set(DBKEY,DB)}
 function fail(m){throw new Error(m)}
 const MOCK={
   wt_change_no:a=>{const d=dbLoad();if(a.p_pw!==d.pw)fail('bad_pw');const w=d.wishes.find(x=>x.id===a.p_id);if(!w)fail('not_found');
     if(d.wishes.some(x=>x.class_no===a.p_class&&x.student_no===a.p_no&&x.id!==a.p_id))fail('no_taken');w.class_no=a.p_class;w.student_no=a.p_no;dbSave();return true},
   wt_teacher_edit:a=>{const d=dbLoad();if(a.p_pw!==d.pw)fail('bad_pw');const w=d.wishes.find(x=>x.id===a.p_id);if(!w)fail('not_found');const old=w.new||[];
-    w.bonus=w.bonus||{};w.bonus.rj=(w.bonus.rj||[]).filter(i=>(old[i]||'')===(a.p_new[i]||''));w.new=a.p_new;dbSave();return true},
+    w.bonus=w.bonus||{};w.bonus.rj=(w.bonus.rj||[]).filter(i=>(old[i]||'')===(a.p_new[i]||''));if(!w.bonus.orig)w.bonus.orig=[...old];w.new=a.p_new;dbSave();return true},
   wt_set_gallery:a=>{const d=dbLoad();if(a.p_pw!==d.pw)fail('bad_pw');d.gallery=d.gallery||{};d.gallery[a.p_class]=a.p_open;dbSave();return d.gallery},
   wt_get_gallery:a=>{const d=dbLoad();if(a.p_pw!==d.pw)fail('bad_pw');return d.gallery||{}},
   wt_gallery:a=>{const d=dbLoad();const me=d.wishes.find(x=>x.class_no===a.p_class&&x.student_no===a.p_no);if(!me||me.pin!==a.p_pin)fail('bad_pin');
@@ -736,7 +767,8 @@ const MOCK={
   wt_reset_pin:a=>{const d=dbLoad();if(a.p_pw!==d.pw)fail('bad_pw');if(!/^\d{4}$/.test(a.p_pin))fail('bad_pin_format');const w=d.wishes.find(x=>x.id===a.p_id);if(w)w.pin=a.p_pin;dbSave();return true},
   wt_reset_class:a=>{const d=dbLoad();if(a.p_pw!==d.pw)fail('bad_pw');if(a.p_mode==='delete_all')d.wishes=d.wishes.filter(x=>x.class_no!==a.p_class);else d.wishes.forEach(x=>{if(x.class_no===a.p_class){x.opened=false;x.presented=false}});dbSave();return true},
 };
-if(DEMO)$('demoBar').classList.remove('hidden');
+if(DEMO&&!SHARE)$('demoBar').classList.remove('hidden');
+if(SHARE)document.body.classList.add('share');
 setTimeout(()=>{$('hTree').innerHTML=myTreeHTML(3,[],{inv:[3,9,26,8,12,6,13,1,4,7,30,2,5,10,11,3],fx:['lights']},false)},0);
 setTimeout(()=>{const c=urlClass();if(c){$('startBtn').innerHTML=`<span class="hi">✏️</span><span>${GRADE}-${c}반 시작하기<span class="en">Class ${GRADE}-${c} · Start</span></span>`}
   if(location.hash==='#teacher')go('teacher')},0);
@@ -764,6 +796,7 @@ function ask(ko,en,{input=false,okKo='확인',okEn='OK',danger=false,pw=false,fr
 function go(id){
   ['home','slogin','swrite','tlogin','board','cards'].forEach(s=>$(s).classList.add('hidden'));
   closeHelper();
+  if(id==='student'&&SHARE){initLogin();S.cls=1;S.no=1;$('pin').value='0000';studentStart();return}
   if(id==='student'){$('slogin').classList.remove('hidden');initLogin();return}
   if(id==='teacher'){initTeacher();return}
   $(id).classList.remove('hidden');
@@ -846,6 +879,7 @@ function checkLine(raw,side){
   const iss=[];const add=(ko,en,fix,extra)=>{if(!iss.some(i=>i.ko===ko))iss.push({ko,en,fix,...extra})};
   let f=cleanBasic(raw||'');if(!f)return {empty:true};
   if(/\bI\s+want\s+to\s+I\s+want\s+to\b/i.test(f)){f=f.replace(/\b(I\s+want\s+to\s+)I\s+want\s+to\s+/i,'$1');add('"I want to"를 두 번 썼어요. 한 번만!','You wrote "I want to" twice.',true)}
+  if(side==='wish'&&/^I\s+(?:really\s+)?want\s+to\s*[.!?]*$/i.test(f.trim()))add('want to 다음에 하고 싶은 일을 써요. (예: I want to go to Jeju.)','Write what you want to do after "want to".',false);
   if(/[ㄱ-ㅎ가-힣]/.test(f))add('한글이 섞여 있어요. 단어 도우미로 찾아서 영어로 써요.','Write it in English. Try the Word Helper.',false);
   if(side!=='spell'&&BAD_RE.test(f))add('꿈 트리에는 모두가 기분 좋은 꿈을 걸어요. 다른 꿈으로 바꿔 볼까요?','Let\'s hang happy dreams on our tree. Try another one!',false);
   if(/^[a-z]/.test(f)){f=f[0].toUpperCase()+f.slice(1);add('문장 첫 글자는 대문자로 써요.','Start with a capital letter.',true)}
@@ -969,7 +1003,7 @@ async function studentStart(){
   try{
     const d=await rpc('wt_my',{p_class:S.cls,p_no:S.no,p_pin:pin});S.pin=pin;
     if(d)Object.assign(S,{_srv:[...(d.new||[])],name:d.name,nw:d.new||[],bonus:d.bonus||{},orn:okLines(d.new).length?(d.orn||0):0,exists:true});
-    else toast('처음이네요! 비밀번호를 꼭 기억해요 🔑','Welcome! Remember your PIN.');
+    else if(!SHARE)toast('처음이네요! 비밀번호를 꼭 기억해요 🔑','Welcome! Remember your PIN.');
     openWriter();
   }catch(e){errToast(e)}
 }
@@ -977,7 +1011,7 @@ const submitted=()=>okLines(validLines(S.nw,S.bonus)).length>=MIN_LINES;
 const draftKey=()=>`wt_draft_bkt_${S.cls}_${S.no}`;
 function openWriter(){
   $('slogin').classList.add('hidden');$('swrite').classList.remove('hidden');
-  $('whoLabel').innerHTML=B(`${GRADE}-${S.cls} · ${S.no}번`,`Class ${GRADE}-${S.cls} · No. ${S.no}`);
+  $('whoLabel').innerHTML=SHARE?B('🌟 나의 꿈 트리','My Dream Tree'):B(`${GRADE}-${S.cls} · ${S.no}번`,`Class ${GRADE}-${S.cls} · No. ${S.no}`);
   $('exBox').innerHTML=`<b>🌟 My Bucket List (예시 Example)</b><br>${EXAMPLE.map(esc).join('<br>')}`;
   S._fxPrev=[...(S.bonus.fx||[])];spLog=[];
   renderLines();updateTabs();showTab('t1');
@@ -1053,12 +1087,13 @@ function showOrnPick(){
   $('ornPick').querySelectorAll('.orn-pick').forEach(b=>b.onclick=()=>{ornSel=+b.dataset.o;$('ornPick').querySelectorAll('.orn-pick').forEach(x=>x.classList.toggle('on',x===b))});
 }
 async function saveOrn(){S.orn=ornSel;if(await saveAll(`제출 완료! 💰 ${points(S.nw,S.bonus)}포인트! 🛍 상점에서 오너먼트를 사요!`,'Submitted! Buy ornaments in the shop!')){$('tOrn').classList.add('hidden');showTab('t2')}}
-function updateTabs(){document.querySelectorAll('.tab').forEach(t=>{if(t.dataset.t==='t4')t.classList.toggle('locked',!submitted());if(t.dataset.t==='t2')t.classList.toggle('locked',!submitted());if(t.dataset.t==='t3')t.classList.toggle('locked',!submitted()||!shopOpen())})}
+function updateTabs(){document.querySelectorAll('.tab').forEach(t=>{if(t.dataset.t==='t5')t.classList.toggle('locked',!submitted());if(t.dataset.t==='t4')t.classList.toggle('locked',!submitted());if(t.dataset.t==='t2')t.classList.toggle('locked',!submitted());if(t.dataset.t==='t3')t.classList.toggle('locked',!submitted()||!shopOpen())})}
 function showTab(t){
   if(t!=='t1'&&!submitted())return toast('먼저 버킷리스트를 제출해요!','Submit your bucket list first.');
-  if(t==='t4'){['t1wrap','t2','t3','tOrn'].forEach(x=>$(x).classList.add('hidden'));$('t4').classList.remove('hidden');document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.t==='t4'));stopSpeak();loadForest();return}
+  if(t==='t5'){['t1wrap','t2','t3','t4','tOrn'].forEach(x=>$(x).classList.add('hidden'));$('t5').classList.remove('hidden');document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.t==='t5'));stopSpeak();openSave();return}
+  if(t==='t4'){['t1wrap','t2','t3','t5','tOrn'].forEach(x=>$(x).classList.add('hidden'));$('t4').classList.remove('hidden');document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.t==='t4'));stopSpeak();loadForest();return}
   if(t==='t3'&&!shopOpen())return toast('2단계(👑 1위 고르기 · 🔊 끝까지 듣기 · 🎤 녹음하기)를 먼저 마쳐요!','Finish Step 2 first.');
-  ['t1wrap','t2','t3','t4','tOrn'].forEach(x=>$(x).classList.add('hidden'));clearTimeout(forestT);$(t==='t1'?'t1wrap':t).classList.remove('hidden');
+  ['t1wrap','t2','t3','t4','t5','tOrn'].forEach(x=>$(x).classList.add('hidden'));clearTimeout(forestT);$(t==='t1'?'t1wrap':t).classList.remove('hidden');
   document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
   stopSpeak();
   if(t==='t1'){setTimeout(()=>{rows().forEach(checkInput);S._shown=liveLines().map(Boolean);lastLive=okLines(liveLines()).length;renderTreeCard(null,liveLines())},0)}
@@ -1076,6 +1111,7 @@ function renderTreeCard(pop,lines){
   const html=`<h3>🎄 나만의 꿈 트리<span class="en">My Dream Tree</span></h3>${myTreeHTML(S.orn,L,S.bonus,false,pop)}
     <div class="wallet">💰 ${pts} <small>포인트 · points</small></div>
     ${shopOpen()?`<button class="btn gold shopBtn" onclick="openShop()">🛍 오너먼트 상점<span class="en">Ornament Shop</span></button>
+      ${SHARE?`<button class="btn red" style="width:100%;margin-top:8px" onclick="showTab('t5')">📸 저장하고 패들릿에 올리기<span class="en">Save &amp; share</span></button>`:''}
       <button class="btn ${S.bonus.pub?'ghost':'green'} postBtn" onclick="togglePost()">${S.bonus.pub?'📌 게시 중 · 내리기<span class="en">Posted · Take down</span>':'📌 친구들 트리 숲에 게시하기<span class="en">Post my tree</span>'}</button>`
       :`<button class="btn gold shopBtn" disabled>🔒 오너먼트 상점<span class="en">${S.exists?`2단계 ${todoHTML()} 를 모두 하면 열려요`:'1·2단계를 마치면 열려요 · Finish Steps 1–2'}</span></button>`}
     <div class="en" style="margin-top:6px">✏️ 문장 +${PT.line} · 👑🔊🎤 2단계 +${PT.mission} · 🔮 주문 +${PT.spell} · 🔍 비밀 +${PT.secret}<br>${shopOpen()?'오너먼트를 끌어서 원하는 곳에 달아요. 누르면 빼거나 바꿔요.<br>Drag to move · Tap to remove or change.':'포인트는 지금부터 모여요. 상점이 열리면 쓸 수 있어요! Points are saved for the shop.'}</div>`;
@@ -1125,6 +1161,81 @@ function openForestTree(id){
   $('modal').classList.remove('hidden');$('mx').onclick=()=>$('modal').classList.add('hidden');
   if($('fHeart'))$('fHeart').onclick=()=>sendHeart(id);
 }
+/* 📸 4단계: 버킷리스트 + 꾸민 트리를 한 장 그림으로 */
+const IMGC={};function loadImg(src){return IMGC[src]||(IMGC[src]=new Promise(res=>{const im=new Image();im.onload=()=>res(im);im.onerror=()=>res(null);im.src=src}))}
+function padUrl(){const m=(location.hash+'&'+location.search).match(/padlet=([^&]+)/);let u=m?decodeURIComponent(m[1]):(window.PADLET_URL||'');return /^https:\/\/([a-z0-9-]+\.)?padlet\.(com|org)\//i.test(u)?u:''}
+function openSave(){const u=padUrl(),b=$('padBtn');if(u){b.href=u;b.classList.remove('hidden')}else b.classList.add('hidden');
+  $('cardName').value=ls.get('wt_share_name')||'';$('cardName').oninput=()=>{ls.set('wt_share_name',$('cardName').value)};drawCard().then(startPreview)}
+function wrapText(c,t,maxW){const w=t.split(' '),out=[];let cur='';w.forEach(x=>{const n=cur?cur+' '+x:x;if(c.measureText(n).width>maxW&&cur){out.push(cur);cur='  '+x}else cur=n});if(cur)out.push(cur);return out}
+async function drawCard(f=0,N=12,cv=$('cardCv')){
+  const c=cv.getContext('2d'),W=cv.width,H=cv.height,ph=f/N*Math.PI*2;
+  try{await document.fonts.load('800 30px Nunito')}catch(_){}
+  const bg=await loadImg('bucket_bg.jpg');c.clearRect(0,0,W,H);if(bg)c.drawImage(bg,0,0,W,H);else{c.fillStyle='#fdf6ec';c.fillRect(0,0,W,H)}
+  // 트리
+  const tx=1095,ty=150,tw=430,th=645,b=S.bonus||{},fx=b.fx||[];
+  if(fx.includes('star')){const g=c.createRadialGradient(tx+tw/2,ty+th*.1,10,tx+tw/2,ty+th*.1,150+30*Math.sin(ph));g.addColorStop(0,`rgba(255,230,120,${.65+.3*Math.sin(ph)})`);g.addColorStop(1,'rgba(255,230,120,0)');c.fillStyle=g;c.fillRect(tx-60,ty-60,tw+120,300)}
+  const tree=await loadImg('tree.png');if(tree)c.drawImage(tree,tx,ty,tw,th);
+  if(fx.includes('lights'))LIGHTS.forEach(([x,y],i)=>{const on=(i+f)%3!==0;c.save();c.globalAlpha=on?1:.25;c.fillStyle=LCOL[i%5];c.shadowColor=LCOL[i%5];c.shadowBlur=on?20:0;c.beginPath();c.arc(tx+tw*x/100,ty+th*y/100,on?8:6,0,7);c.fill();c.restore()});
+  const inv=b.inv||[],pos=b.pos||[],os=tw*.18;
+  for(let i=0;i<inv.length;i++){const [x,y]=(Array.isArray(pos[i])&&pos[i].length===2)?pos[i]:FILL[i%FILL.length];const im=await loadImg(`orn${inv[i]}.png`);if(im)c.drawImage(im,tx+tw*x/100-os/2,ty+th*y/100-os/2,os,os)}
+  for(const [k,src,x,y] of [['santa','santa.png',16,29],['bell','bell.png',84,29],['rudolph','rudolph.png',10,57],['gifts','gifts.png',90,57]]){if(!fx.includes(k))continue;const im=await loadImg(src),r=tw*.11,cx=tx+tw*x/100,cy=ty+th*y/100+6*Math.sin(ph+x);
+    c.save();c.shadowColor='#ffd54a';c.shadowBlur=25;c.fillStyle='#fff6cf';c.beginPath();c.arc(cx,cy,r,0,7);c.fill();c.restore();c.strokeStyle='#e0b43a';c.lineWidth=4;c.beginPath();c.arc(cx,cy,r,0,7);c.stroke();if(im)c.drawImage(im,cx-r*.8,cy-r*.8,r*1.6,r*1.6)}
+  if(fx.includes('snow')){c.fillStyle='rgba(255,255,255,.95)';c.strokeStyle='rgba(150,170,200,.5)';for(let i=0;i<70;i++){const x=((i*137)+12*Math.sin(ph+i))%W,y=((i*251)+f/N*H)%H;c.beginPath();c.arc(x,y,3+(i%3),0,7);c.fill();c.stroke()}}
+  // 반짝이: 불빛이 없어도 트리 위에 작은 별빛이 반짝여요
+  for(let i=0;i<12;i++){const a=Math.max(0,Math.sin(ph*2+i*1.7));if(a<.2)continue;const x=tx+tw*(.2+((i*37)%60)/100),y=ty+th*(.15+((i*53)%60)/100),z=9+14*a;
+    c.save();c.globalAlpha=a;c.fillStyle='#fff6c8';c.shadowColor='#ffe066';c.shadowBlur=14;c.beginPath();c.moveTo(x,y-z);c.lineTo(x+z*.25,y-z*.25);c.lineTo(x+z,y);c.lineTo(x+z*.25,y+z*.25);c.lineTo(x,y+z);c.lineTo(x-z*.25,y+z*.25);c.lineTo(x-z,y);c.lineTo(x-z*.25,y-z*.25);c.closePath();c.fill();c.restore()}
+  // 문장
+  const t=topOf(S.nw,b),L=rankedLines(S.nw,b),n=L.length,two=n>10,fs=n<=5?40:n<=7?34:n<=10?28:n<=14?24:20,lh=fs*1.5;
+  c.font=`800 ${fs}px Nunito, "Apple SD Gothic Neo", sans-serif`;c.fillStyle='#5a3e2b';c.textBaseline='middle';
+  const x0=150,colW=two?440:900,maxRows=Math.floor(560/lh);let lines=[];
+  L.forEach(x=>wrapText(c,(t&&x===t?'👑 ':'☐ ')+x,colW-10).forEach(z=>lines.push(z)));
+  const perCol=two?Math.ceil(lines.length/2):lines.length,yStart=230+Math.max(0,(560-Math.min(perCol,maxRows)*lh)/2);
+  lines.forEach((z,i)=>{const col=two&&i>=perCol?1:0,row=col?i-perCol:i;c.fillText(z,x0+col*(colW+20),yStart+row*lh)});
+  const nm=($('cardName').value||'').trim();
+  c.font='800 26px Nunito, sans-serif';c.fillStyle='#9c7b5b';c.textAlign='center';c.textBaseline='middle';c.fillText(nm?`— ${nm}'s Dream Tree —`:'— My Dream Tree —',W/2-60,H-58);c.textAlign='left';
+}
+/* ✨ 반짝이는 GIF 만들기 (라이브러리 없이 직접 인코딩) */
+function gifEncode(frames,w,h,pal,delay){
+  const out=[];const B=b=>out.push(b&255),W2=v=>{B(v);B(v>>8)},S=t=>{for(const ch of t)B(ch.charCodeAt(0))};
+  S('GIF89a');W2(w);W2(h);B(0xF7);B(0);B(0);for(let i=0;i<256;i++){const c=pal[i]||[0,0,0];B(c[0]);B(c[1]);B(c[2])}
+  B(0x21);B(0xFF);B(11);S('NETSCAPE2.0');B(3);B(1);W2(0);B(0);
+  for(const idx of frames){B(0x21);B(0xF9);B(4);B(0);W2(delay);B(0);B(0);B(0x2C);W2(0);W2(0);W2(w);W2(h);B(0);B(8);
+    // LZW
+    const clear=256,eoi=257;let size=9,next=258,dict=new Map(),buf=0,nb=0;const bytes=[];
+    const put=code=>{buf|=code<<nb;nb+=size;while(nb>=8){bytes.push(buf&255);buf>>>=8;nb-=8}};
+    put(clear);let cur=idx[0];
+    for(let i=1;i<idx.length;i++){const k=idx[i],key=cur*256+k,v=dict.get(key);
+      if(v!==undefined){cur=v;continue}
+      put(cur);if(next<4096){dict.set(key,next++);if(next>(1<<size)&&size<12)size++}else{put(clear);dict.clear();size=9;next=258}
+      cur=k}
+    put(cur);put(eoi);if(nb>0)bytes.push(buf&255);
+    for(let i=0;i<bytes.length;i+=255){const n=Math.min(255,bytes.length-i);B(n);for(let j=0;j<n;j++)out.push(bytes[i+j])}B(0)}
+  B(0x3B);return new Uint8Array(out)}
+function buildPalette(datas){ // 중앙값 자르기로 256색
+  let px=[];datas.forEach(d=>{for(let i=0;i<d.length;i+=4*7)px.push([d[i],d[i+1],d[i+2]])});
+  let boxes=[px];while(boxes.length<255){boxes.sort((a,b)=>b.length-a.length);const bx=boxes.shift();if(bx.length<2){boxes.push(bx);break}
+    let ch=0,rg=-1;for(let c=0;c<3;c++){let mn=255,mx=0;bx.forEach(p=>{if(p[c]<mn)mn=p[c];if(p[c]>mx)mx=p[c]});if(mx-mn>rg){rg=mx-mn;ch=c}}
+    bx.sort((a,b)=>a[ch]-b[ch]);const m=bx.length>>1;boxes.push(bx.slice(0,m),bx.slice(m))}
+  return boxes.map(bx=>{const s=[0,0,0];bx.forEach(p=>{s[0]+=p[0];s[1]+=p[1];s[2]+=p[2]});return s.map(v=>Math.round(v/Math.max(1,bx.length)))})}
+async function saveCardGif(){
+  toast('✨ 반짝이 GIF를 만드는 중이에요… 잠깐만요!','Making your sparkly GIF…');
+  const N=12,gw=836,gh=470,big=document.createElement('canvas');big.width=1672;big.height=941;
+  const sm=document.createElement('canvas');sm.width=gw;sm.height=gh;const sc=sm.getContext('2d');const datas=[];
+  for(let f=0;f<N;f++){await drawCard(f,N,big);sc.clearRect(0,0,gw,gh);sc.drawImage(big,0,0,gw,gh);datas.push(sc.getImageData(0,0,gw,gh).data);await new Promise(r=>setTimeout(r,0))}
+  const pal=buildPalette([datas[0],datas[N>>1]]);const cache=new Int16Array(32768).fill(-1);
+  const near=(r,g,b)=>{const k=(r>>3)<<10|(g>>3)<<5|(b>>3);let v=cache[k];if(v>=0)return v;let bd=1e9;pal.forEach((p,i)=>{const d=(p[0]-r)**2+(p[1]-g)**2+(p[2]-b)**2;if(d<bd){bd=d;v=i}});cache[k]=v;return v};
+  const frames=datas.map(d=>{const a=new Uint8Array(gw*gh);for(let i=0,j=0;j<a.length;i+=4,j++)a[j]=near(d[i],d[i+1],d[i+2]);return a});
+  await new Promise(r=>setTimeout(r,0));
+  const bin=gifEncode(frames,gw,gh,pal,14);
+  const nm=($('cardName').value||'').trim().replace(/[^\w가-힣]/g,'');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([bin],{type:'image/gif'}));a.download=`my_dream_tree${nm?'_'+nm:''}.gif`;document.body.appendChild(a);a.click();
+  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);toast('✨ 반짝이 GIF를 저장했어요! 패들릿에 올려요.','GIF saved! Upload it to Padlet.')}
+let prevT=null,prevF=0;function startPreview(){clearInterval(prevT);prevT=setInterval(()=>{if($('t5').classList.contains('hidden')){clearInterval(prevT);return}prevF=(prevF+1)%12;drawCard(prevF,12)},160)}
+function saveCardImg(){drawCard().then(()=>{$('cardCv').toBlob(bl=>{if(!bl)return toast('이미지를 만들지 못했어요.','Could not make the picture.');
+  const a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download=`my_dream_tree${($('cardName').value||'').trim()?'_'+$('cardName').value.trim().replace(/[^\w가-힣]/g,''):''}.png`;document.body.appendChild(a);a.click();
+  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},800);toast('💾 저장했어요! 이제 패들릿에 올려요.','Saved! Now upload it to Padlet.')},'image/png')})}
+async function shareReset(){if(!await ask('처음부터 다시 쓸까요? 쓴 글과 꾸민 트리가 모두 지워져요.','Start over? Everything will be erased.',{okKo:'지우기',okEn:'Erase',danger:true}))return;
+  try{localStorage.removeItem(DBKEY);Object.keys(localStorage).filter(k=>k.startsWith('wt_draft')).forEach(k=>localStorage.removeItem(k))}catch(_){}location.reload()}
 function renderNext(){const d=mDone(),n=ALL_M().length;
   $('nextBox').innerHTML=d>=n?`<button class="btn gold big" onclick="showTab('t3')">다음: 3단계로 가기 ➜<span class="en">Next: Step 3 · More &amp; Secret Spells</span></button>`
     :`<button class="btn big" disabled>🔒 3단계로 가기<span class="en">${todoHTML()} — 모두 ✅ 하면 열려요 · Finish all to go on</span></button>`}
@@ -1361,6 +1472,9 @@ async function castSpell(){
   const inp=$('spell'),raw=inp.value.trim();if(!raw)return;
   const isWant=/^i\s+(really\s+)?want\s+to\b/i.test(raw),isQ0=/^what\s+do\s+you\s+want\s+to\s+do\b/i.test(raw);
   if(!isWant&&!isQ0){$('fb_spell').innerHTML=`<span class="warn">🔮 주문은 완전한 문장으로만 걸려요! "I want to ~." 또는 "What do you want to do?"<span class="en">Spells must be full sentences: "I want to ~." or "What do you want to do?"</span></span>`;spLog.unshift({t:raw,ok:false});spLog=spLog.slice(0,8);renderSecrets();return}
+  const after=isWant?raw.replace(/^i\s+(really\s+)?want\s+to\b/i,'').replace(/[.!?]/g,'').trim().split(/\s+/).filter(Boolean):[];
+  const SOLO=/^(swim|dance|sing|run|fly|ski|skate|surf|dive|travel|cook|draw|paint|camp|hike|fish|sleep|read|win|rest|jump|shop|bake|study|relax|smile|laugh|exercise|sail|snowboard)$/i;
+  if(isWant&&(after.length===0||(after.length===1&&!SOLO.test(after[0])))){$('fb_spell').innerHTML=`<span class="warn">🔮 하고 싶은 일을 끝까지 써야 주문이 걸려요! (예: I want to swim. / I want to go skiing.)<span class="en">Finish the sentence! e.g. "I want to go skiing."</span></span>`;spLog.unshift({t:raw,ok:false});spLog=spLog.slice(0,8);renderSecrets();return}
   const r=checkLine(raw,isWant?'wish':'free');
   if(!r.ok){$('fb_spell').innerHTML=fbHTML(r,'spell');spLog.unshift({t:raw,ok:false});spLog=spLog.slice(0,8);renderSecrets();return}
   const v=r.fixed;inp.value='';inp._prev='';
@@ -1565,7 +1679,7 @@ async function openCards(){
   if(!P.length){$('cardList').innerHTML=`<p class="ko">${B('아직 제출한 버킷리스트가 없어요.','No bucket lists yet.')}</p>`;return}
   $('cardList').innerHTML=P.map(s=>`<div class="cm" data-id="${s.id}">
     <div class="cmBody">
-      <b class="ko" style="font-size:20px">${GRADE}-${TC} · ${s.no}번</b> <span class="ko" style="color:var(--sub);font-size:14px">(${finalLines(s.new,s.bonus).length}문장)</span>
+      <b class="ko" style="font-size:20px">${GRADE}-${TC} · ${s.no}번</b>${(s.bonus||{}).orig?` <span class="fixedTag" title="${esc((s.bonus.orig||[]).filter(Boolean).join('\n'))}">✨ 첨삭됨 · 원래 글은 마우스를 올려 보기</span>`:''} <span class="ko" style="color:var(--sub);font-size:14px">(${finalLines(s.new,s.bonus).length}문장)</span>
       <div class="cmLines">${(s.new||[]).map((x,i)=>x?`<div class="rvL ${rjOf(s.bonus).includes(i)?'rj':''}"><span>${topOf(s.new,s.bonus)===x?'👑':'☐'} ${esc(x)}</span><button class="rjBtn" data-rj="${i}" title="다시 쓰기 요청">${rjOf(s.bonus).includes(i)?'↩ 요청함 · 취소':'↩'}</button></div>`:'').join('')}</div>
       <label class="ko" style="font-size:14px;color:var(--sub)">✍️ 평어 <button class="btn ghost small" data-regen style="padding:2px 8px">${B('다시 만들기','Redo')}</button></label>
       <textarea class="cmCmt" rows="3">${esc(cmtOf(s))}</textarea>
@@ -1578,6 +1692,40 @@ async function openCards(){
       const on=rjOf(s.bonus).includes(+bt.dataset.rj);bt.closest('.rvL').classList.toggle('rj',on);bt.textContent=on?'↩ 요청함 · 취소':'↩';
       toast(on?'다시 쓰기를 요청했어요. 학생 화면에 표시돼요.':'요청을 취소했어요.',on?'Sent back to the student.':'Cancelled.')}catch(e){errToast(e)}});
   });
+}
+/* ✨ AI 첨삭: 반 전체 문장을 한 번에 고쳐 보고, 선생님이 확인한 것만 적용해요 */
+async function aiFixAll(){
+  const P=TREE.filter(s=>okLines(s.new).length);if(!P.length)return toast('첨삭할 글이 없어요.','Nothing to correct.');
+  const items=P.map(s=>({id:s.id,idx:(s.new||[]).map((x,i)=>x?i:-1).filter(i=>i>=0)})).map(o=>({...o,lines:o.idx.map(i=>TREE.find(t=>t.id===o.id).new[i])}));
+  toast('✨ AI가 문장을 고치는 중이에요… (10~30초)','AI is correcting…');
+  let res={};
+  try{
+    if(DEMO){items.forEach(it=>{res[it.id]=it.lines.map(x=>{const r=checkLine(x,'wish');return r.fixed&&r.fixed!==x?r.fixed:x})})}
+    else{const r=await fetch(`${SB_URL}/functions/v1/wt-fix`,{method:'POST',headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({pw:TPW,items:items.map(({id,lines})=>({id,lines}))})});
+      const d=await r.json().catch(()=>({}));
+      if(!r.ok||!d.results){const m={bad_pw:'선생님 비밀번호가 달라요.',no_key:'Supabase에 GEMINI_API_KEY가 아직 없어요.',gemini:'Gemini 오류: '+(d.detail||''),bad_ai:'AI 답을 읽지 못했어요. 한 번 더 눌러 주세요.'}[d.error]||('문제가 생겼어요: '+(d.error||r.status));return toast(m,'AI correction failed.')}
+      res=d.results}
+  }catch(e){return toast('연결에 실패했어요. 인터넷을 확인해 주세요.','Network error.')}
+  const CH=[];items.forEach(it=>{const fx=res[it.id]||[];it.idx.forEach((i,k)=>{const o=it.lines[k],n=(fx[k]||'').trim();if(n&&n!==o)CH.push({id:it.id,i,o,n})})});
+  if(!CH.length)return toast('고칠 곳이 없어요! 모두 잘 썼어요. 👏','Everything looks good!');
+  const no=id=>(TREE.find(t=>t.id===id)||{}).no;
+  $('modalBox').className='box wide';
+  $('modalBox').innerHTML=`<button class="x" id="mx">✕</button>
+    <h2 style="font-size:24px">${B(`✨ AI 첨삭 결과 · 고친 문장 ${CH.length}개`,`AI corrections · ${CH.length}`)}</h2>
+    <p class="ko" style="color:var(--sub);font-size:14px;margin:4px 0 8px">${B('체크한 것만 적용돼요. 이상한 고침은 체크를 풀거나 직접 고쳐 주세요. 학생 원래 글은 따로 남겨 둬요.','Only checked ones are applied. You can edit them.')}</p>
+    <div class="row" style="gap:8px;margin-bottom:6px"><button class="btn ghost small" id="fxAll">${B('모두 체크','Check all')}</button><button class="btn ghost small" id="fxNone">${B('모두 풀기','Uncheck all')}</button></div>
+    <div class="fxList">${CH.map((c,k)=>`<label class="fxRow"><input type="checkbox" data-k="${k}" checked><b>${no(c.id)}번</b><span class="fxO">${esc(c.o)}</span><span class="fxA">→</span><input class="fxN" data-k="${k}" value="${esc(c.n)}" maxlength="140"></label>`).join('')}</div>
+    <div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn ghost" id="fxNo">${B('취소','Cancel')}</button><button class="btn red" id="fxYes">${B('✅ 체크한 것 적용','Apply')}</button></div>`;
+  $('modal').classList.remove('hidden');
+  const close=()=>$('modal').classList.add('hidden');$('mx').onclick=close;$('fxNo').onclick=close;
+  $('fxAll').onclick=()=>document.querySelectorAll('.fxRow input[type=checkbox]').forEach(x=>x.checked=true);
+  $('fxNone').onclick=()=>document.querySelectorAll('.fxRow input[type=checkbox]').forEach(x=>x.checked=false);
+  $('fxYes').onclick=async()=>{
+    const by={};document.querySelectorAll('.fxRow input[type=checkbox]').forEach(cb=>{if(!cb.checked)return;const c=CH[+cb.dataset.k],v=document.querySelector(`.fxN[data-k="${cb.dataset.k}"]`).value.trim();if(!v)return;(by[c.id]=by[c.id]||[]).push([c.i,v])});
+    const ids=Object.keys(by);if(!ids.length)return close();
+    let ok=0;for(const id of ids){const st=TREE.find(t=>t.id===+id);const L=[...(st.new||[])];by[id].forEach(([i,v])=>L[i]=v);
+      try{await rpc('wt_teacher_edit',{p_pw:TPW,p_id:+id,p_new:L});ok++}catch(e){errToast(e)}}
+    close();await loadTree(true);openCards();toast(`✨ ${ok}명의 글을 첨삭했어요. 학생 화면·발표·출력에 바로 반영돼요.`,`Corrected ${ok} students.`)};
 }
 /* ✍️ 평어: 학생 글을 바탕으로 짧게 자동 작성 (선생님이 고치면 이 브라우저에 저장) */
 const cmtKey=s=>`wt_cmt_${TC}_${s.no}`;
@@ -1697,7 +1845,7 @@ async function printCards(){
   setTimeout(()=>{try{window.print()}catch(e){}},700);
 }
 
-Object.assign(window,{togglePost,pwDialog,toggleGallery,saveMore,pickTop,addRow,playMine,openShop,openQR,castSpell,go,studentStart,showTab,logout,toggleEx,checkAll,applyAll,submitMain,saveOrn,saveMissions,speakAll,stopSpeak,toggleRec,teacherLogin,randomPick,toggleNames,loadTree,printCards,openSettings,tLogout,toggleHelper,openCards,closeCards,aiAll,
+Object.assign(window,{aiFixAll,saveCardGif,saveCardImg,shareReset,togglePost,pwDialog,toggleGallery,saveMore,pickTop,addRow,playMine,openShop,openQR,castSpell,go,studentStart,showTab,logout,toggleEx,checkAll,applyAll,submitMain,saveOrn,saveMissions,speakAll,stopSpeak,toggleRec,teacherLogin,randomPick,toggleNames,loadTree,printCards,openSettings,tLogout,toggleHelper,openCards,closeCards,aiAll,
   _t:{checkLine,openOrn,getS:()=>S,promptOf:id=>promptOf(TREE.find(x=>x.id===id))}});
 }
 </script>
