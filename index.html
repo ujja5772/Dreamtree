@@ -329,6 +329,8 @@ body.helper-open #swrite .wrap{padding-right:360px}
 .secret .sh{font-size:13px;color:var(--sub);margin-top:2px}
 .spellLog{font-family:'Nunito';font-weight:800;font-size:15px;line-height:1.6}
 .spellLog .no{color:#9a5b00}
+.moreDreams{margin-top:8px}
+.fxL.big{width:3.6%;z-index:1;box-shadow:0 0 14px 6px currentColor}#ctree.lit>img{filter:drop-shadow(0 0 18px rgba(255,220,120,.75)) brightness(1.06)}
 .fxL{position:absolute;width:3.2%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 8px 3px currentColor;animation:blink 1.5s infinite;pointer-events:none}
 @keyframes blink{50%{opacity:.25}}
 .fxStar{position:absolute;left:50%;top:9%;width:34%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,230,120,.95),rgba(255,210,80,.35) 45%,transparent 70%);animation:glowS 2s infinite;pointer-events:none}
@@ -704,6 +706,8 @@ function dbLoad(){if(DB)return DB;const d=ls.get('wt_demo_db21');DB=d||demoSeed(
 function dbSave(){ls.set('wt_demo_db21',DB)}
 function fail(m){throw new Error(m)}
 const MOCK={
+  wt_change_no:a=>{const d=dbLoad();if(a.p_pw!==d.pw)fail('bad_pw');const w=d.wishes.find(x=>x.id===a.p_id);if(!w)fail('not_found');
+    if(d.wishes.some(x=>x.class_no===a.p_class&&x.student_no===a.p_no&&x.id!==a.p_id))fail('no_taken');w.class_no=a.p_class;w.student_no=a.p_no;dbSave();return true},
   wt_teacher_edit:a=>{const d=dbLoad();if(a.p_pw!==d.pw)fail('bad_pw');const w=d.wishes.find(x=>x.id===a.p_id);if(!w)fail('not_found');const old=w.new||[];
     w.bonus=w.bonus||{};w.bonus.rj=(w.bonus.rj||[]).filter(i=>(old[i]||'')===(a.p_new[i]||''));w.new=a.p_new;dbSave();return true},
   wt_set_gallery:a=>{const d=dbLoad();if(a.p_pw!==d.pw)fail('bad_pw');d.gallery=d.gallery||{};d.gallery[a.p_class]=a.p_open;dbSave();return d.gallery},
@@ -744,11 +748,11 @@ async function rpc(fn,args={}){
   if(!r.ok)throw new Error((d&&d.message)||'error');
   return d;
 }
-const ERR={bad_pin:['비밀번호가 달라요. 기억나지 않으면 선생님께!','Wrong PIN. Ask your teacher if you forgot it.'],bad_pin_format:['비밀번호는 숫자 4자리예요.','PIN must be 4 digits.'],bad_pw:['선생님 비밀번호가 달라요.','Wrong teacher password.'],pw_short:['비밀번호는 4자 이상이에요.','At least 4 characters.'],too_long:['글이 너무 길어요.','Too long.'],bad_no:['번호를 확인하세요.','Check your number.'],network:['인터넷 연결을 확인하세요.','Check the internet connection.']};
+const ERR={no_taken:['그 번호는 이미 다른 학생이 쓰고 있어요. 먼저 그 학생을 정리해 주세요.','That number is already used.'],bad_no:['반·번호를 확인해 주세요.','Check the class and number.'],bad_pin:['비밀번호가 달라요. 기억나지 않으면 선생님께!','Wrong PIN. Ask your teacher if you forgot it.'],bad_pin_format:['비밀번호는 숫자 4자리예요.','PIN must be 4 digits.'],bad_pw:['선생님 비밀번호가 달라요.','Wrong teacher password.'],pw_short:['비밀번호는 4자 이상이에요.','At least 4 characters.'],too_long:['글이 너무 길어요.','Too long.'],bad_no:['번호를 확인하세요.','Check your number.'],network:['인터넷 연결을 확인하세요.','Check the internet connection.']};
 function errToast(e){const m=ERR[e.message];m?toast(m[0],m[1]):toast('문제가 생겼어요: '+e.message,'Something went wrong.')}
-function ask(ko,en,{input=false,okKo='확인',okEn='OK',danger=false,pw=false}={}){
+function ask(ko,en,{input=false,okKo='확인',okEn='OK',danger=false,pw=false,free=false}={}){
   return new Promise(res=>{
-    $('dlgBox').innerHTML=`<h3>${esc(ko)}<span class="en">${esc(en)}</span></h3>${input?(pw?'<input id="dlgIn" type="password" maxlength="40" style="font-size:20px;text-align:center;max-width:260px">':'<input id="dlgIn" inputmode="numeric" maxlength="4" style="font-size:22px;text-align:center;letter-spacing:6px;max-width:200px">'):''}
+    $('dlgBox').innerHTML=`<h3>${esc(ko)}<span class="en">${esc(en)}</span></h3>${input?(pw?'<input id="dlgIn" type="password" maxlength="40" style="font-size:20px;text-align:center;max-width:260px">':free?'<input id="dlgIn" maxlength="6" style="font-size:22px;text-align:center;max-width:200px">':'<input id="dlgIn" inputmode="numeric" maxlength="4" style="font-size:22px;text-align:center;letter-spacing:6px;max-width:200px">'):''}
       <div class="modal-actions"><button class="btn ghost" id="dlgNo">${B('취소','Cancel')}</button><button class="btn ${danger?'red':''}" id="dlgYes">${B(okKo,okEn)}</button></div>`;
     $('dlg').classList.remove('hidden');if(input)setTimeout(()=>$('dlgIn').focus(),50);
     const done=v=>{$('dlg').classList.add('hidden');res(v)};
@@ -1206,15 +1210,22 @@ let voice=null;
 function pickVoice(){const vs=speechSynthesis.getVoices();voice=vs.find(v=>/en-US/i.test(v.lang)&&/Google|Samantha|Female/i.test(v.name))||vs.find(v=>/^en/i.test(v.lang))||null}
 if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
 let speakRun=0;
+const UTTS=[]; // 크롬에서 말하기 중간에 사라지지 않게 붙잡아 둬요
 function say(text,el,onend){
   if(!('speechSynthesis' in window))return toast('이 기기에서는 소리 듣기가 안 돼요.','Text-to-speech is not available.');
   const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=.85;if(voice)u.voice=voice;
-  u.onstart=()=>el&&el.classList.add('speaking');u.onend=()=>{el&&el.classList.remove('speaking');onend&&onend()};
+  UTTS.push(u);if(UTTS.length>40)UTTS.shift();
+  let done=false;const fin=()=>{if(done)return;done=true;clearTimeout(t);el&&el.classList.remove('speaking');onend&&onend()};
+  // 끝 신호가 안 오거나 오류가 나도 다음 문장으로 넘어가요
+  const t=setTimeout(fin,Math.max(5000,text.length*160));
+  u.onstart=()=>el&&el.classList.add('speaking');u.onend=fin;u.onerror=fin;
+  try{speechSynthesis.resume()}catch(_){}
   speechSynthesis.speak(u);
 }
 function speakOne(el){speakRun++;speechSynthesis.cancel();say(el.textContent,el)}
 function speakAll(){speechSynthesis.cancel();const run=++speakRun;const els=[...document.querySelectorAll('#script .s')];let i=0;
-  const next=()=>{if(run!==speakRun)return;if(i<els.length){const e=els[i++];say(e.textContent,e,next)}else earn('pl')};next()}
+  if(!els.length)return;
+  const next=()=>{if(run!==speakRun)return;if(i<els.length){const e=els[i++];say(e.textContent,e,next)}else earn('pl')};setTimeout(next,150)}
 function stopSpeak(){speakRun++;if('speechSynthesis' in window)speechSynthesis.cancel();document.querySelectorAll('.speaking').forEach(e=>e.classList.remove('speaking'))}
 let rec=null,chunks=[],recStart=0;
 const recKey=()=>`rec_${S.cls}_${S.no}`;
@@ -1333,7 +1344,7 @@ const SECRETS=[
   {k:'bell',icon:'🔔',name:'노래하는 종',en:'Singing bell',hint:'친구에게 꿈을 묻는 질문을 3번 써 보세요.',hEn:'Ask a friend about their dream 3 times.',prog:st=>`${Math.min(st.q,3)}/3`},
 ];
 let spLog=[];
-function spSt(){const b=S.bonus;b.sp=b.sp||{w:0,d:0,g:[],q:0};b.sp.g=b.sp.g||[];b.sp.ws=b.sp.ws||[];return b.sp}
+function spSt(){const b=S.bonus;b.sp=b.sp||{w:0,d:0,g:[],q:0};b.sp.g=b.sp.g||[];b.sp.ws=b.sp.ws||[];b.sp.pd=b.sp.pd||[];return b.sp}
 function topDream(){const t=topOf(S.nw,S.bonus)||okLines(S.nw)[0]||'';return norm(t).replace(/^i really want to /,'i want to ')}
 function renderSecrets(){
   const fx=S.bonus.fx||[],st=spSt();
@@ -1347,13 +1358,18 @@ guard($('spell'));
 $('spell').addEventListener('keydown',e=>{if(e.key==='Enter')castSpell()});
 async function castSpell(){
   const inp=$('spell'),raw=inp.value.trim();if(!raw)return;
-  const isWant=/^i\s+(really\s+)?want\s+to\b/i.test(raw);
+  const isWant=/^i\s+(really\s+)?want\s+to\b/i.test(raw),isQ0=/^what\s+do\s+you\s+want\s+to\s+do\b/i.test(raw);
+  if(!isWant&&!isQ0){$('fb_spell').innerHTML=`<span class="warn">🔮 주문은 완전한 문장으로만 걸려요! "I want to ~." 또는 "What do you want to do?"<span class="en">Spells must be full sentences: "I want to ~." or "What do you want to do?"</span></span>`;spLog.unshift({t:raw,ok:false});spLog=spLog.slice(0,8);renderSecrets();return}
   const r=checkLine(raw,isWant?'wish':'free');
   if(!r.ok){$('fb_spell').innerHTML=fbHTML(r,'spell');spLog.unshift({t:raw,ok:false});spLog=spLog.slice(0,8);renderSecrets();return}
-  const v=r.fixed;inp.value='';inp._prev='';$('fb_spell').innerHTML=`<span class="ok">✨ 주문 성공!${(spSt().c||0)<PT.spellCap?' +'+PT.spell+' 포인트':''}</span><span class="en" style="display:inline;margin-left:6px">Spell cast!</span>`;
+  const v=r.fixed;inp.value='';inp._prev='';
   spLog.unshift({t:v,ok:true});spLog=spLog.slice(0,8);
   const st=spSt(),n=norm(v),fx=new Set(S.bonus.fx||[]),before=fx.size;
-  st.c=(st.c||0)+1;
+  // 포인트는 처음 쓰는 완전한 문장(I want to ~. / What do you want to do?)에만 줘요
+  const isQ=/^what do you want to do\b.*\?$/i.test(v);
+  const pt=(isWant||isQ)&&!st.pd.includes(n)&&(st.c||0)<PT.spellCap;
+  if(pt){st.pd.push(n);st.c=(st.c||0)+1}
+  $('fb_spell').innerHTML=`<span class="ok">✨ 주문 성공!${pt?' +'+PT.spell+' 포인트':''}</span><span class="en" style="display:inline;margin-left:6px">Spell cast!</span>${pt?'':`<span class="en" style="display:block">이미 쓴 문장이라 포인트는 없어요. 새 문장을 써 봐요! · No points for repeats.</span>`}`;
   // 1위 꿈 반복은 별(★)에만, 불빛은 서로 다른 I want to 문장으로만 세요
   const isTop=isWant&&n.replace(/^i really want to /,'i want to ')===topDream();
   const isAnimal=isWant&&new RegExp(`\\b(${ANIMALS})\\b`,'i').test(v),isWith=/\bwith my\b/i.test(v),isWinter=/\bthis winter\b/i.test(v);
@@ -1423,11 +1439,17 @@ function slots(n){
     for(let k=0;k<cnt;k++)all.push({x:50-half+(2*half)*(k/(cnt-1))+((r%2)?1.2:-1.2),y})}
   const out=[];for(let i=0;i<n;i++)out.push(all[Math.floor(i*all.length/n)]);return out;
 }
+const LIT={};
 function renderBoard(){
   const P=pool(),n=P.length,pos=slots(Math.max(n,1)),sz=n<=12?15:n<=20?13:11.5;
   const pres=P.filter(x=>x.presented).length;
   $('ctree').innerHTML=`<img src="tree.png" alt="">`+P.map((s,i)=>`<button class="slot ${s.presented?'done':''} ${lastIds&&!lastIds.has(s.id)?'pop':''}" style="left:${pos[i].x}%;top:${pos[i].y}%;width:${sz}%" data-id="${s.id}">${ornHTML(repOrn(s))}${showNums?`<span class="tag">${s.no}</span>`:''}</button>`).join('')+
     `<div class="ccount">${B(`🎁 ${n}개 · 🎤 발표 ${pres}`,'ornaments · presented')}</div>`;
+  // 🎉 반 친구들이 모두 발표하면 트리에 불이 켜져요
+  const lit=n>0&&pres===n;$('ctree').classList.toggle('lit',lit);
+  if(lit)$('ctree').insertAdjacentHTML('beforeend',LIGHTS.map(([x,y],i)=>`<i class="fxL big" style="left:${x}%;top:${y}%;background:${LCOL[i%5]};color:${LCOL[i%5]};animation-delay:${(i%5)*0.3}s"></i>`).join(''));
+  if(lit&&LIT[TC]===false){toast('🎉 모두 발표 완료! 우리 반 트리에 불이 켜졌어요!','Everyone presented! The tree lights up!');const f=document.createElement('img');f.className='santaFly';f.src='santa_sleigh.png';document.body.appendChild(f);setTimeout(()=>f.remove(),5200)}
+  LIT[TC]=lit;
   lastIds=new Set(P.map(s=>s.id));
   $('ctree').querySelectorAll('.slot').forEach(b=>b.onclick=()=>openOrn(+b.dataset.id,b));
   const nums=numsCache[TC]||[];
@@ -1439,6 +1461,9 @@ function renderBoard(){
 }
 function setNameBtn(){$('nameBtn').innerHTML=showNums?B('🏷 번호 숨기기','Hide numbers'):B('🏷 번호 보이기','Show numbers')}
 function toggleNames(){showNums=!showNums;setNameBtn();renderBoard()}
+// 발표용: 1위 꿈 + 기본 5문장만 (더 쓴 문장은 버튼을 눌러야 보여요)
+function presLines(s){const b=s.bonus||{},t=topOf(s.new,b),V=validLines(s.new,b),base=V.slice(0,ROWS.length).filter(Boolean),extra=V.slice(ROWS.length).filter(Boolean);
+  const main=t?[t,...base.filter(x=>x!==t)]:base;return {main:main.map(x=>t&&x===t?'👑 '+x:x),extra:extra.filter(x=>x!==t)}}
 function allLinesOf(s){const t=topOf(s.new,s.bonus);return rankedLines(s.new,s.bonus).map(x=>t&&x===t?'👑 '+x:x)}
 function whoQ(line){const m=(line||'').match(/^I\s+(?:really\s+)?want\s+to\s+(.+?)[.!?]*$/i);return m?`Who wants to ${m[1]}?`:'Who wrote this?'}
 function randomPick(){
@@ -1465,7 +1490,9 @@ function openOrn(id,fromEl){
       <div class="readagain">🎤 주인공이 나와서 한 번 더 읽어요!<span class="en">Come up and read it once more!</span></div>
       <div class="row" style="justify-content:center;gap:24px;margin-top:10px;align-items:flex-start">
         <div style="width:200px;background:linear-gradient(#24496a,#3a6d86);border-radius:16px">${myTreeHTML(s.orn,s.new,s.bonus,false)}</div>
-        <div style="text-align:left"><div class="lines" style="font-family:Nunito;font-weight:800;font-size:${allLinesOf(s).length>12?15:allLinesOf(s).length>9?18:21}px;line-height:1.5">${allLinesOf(s).map(esc).join('<br>')}</div></div>
+        <div style="text-align:left"><div class="lines" style="font-family:Nunito;font-weight:800;font-size:21px;line-height:1.5">${presLines(s).main.map(esc).join('<br>')}</div>
+          ${presLines(s).extra.length?`<button class="btn ghost small moreDreams" onclick="this.nextElementSibling.classList.toggle('hidden');this.remove()">➕ 더 쓴 꿈 ${presLines(s).extra.length}개 보기<span class="en">Show ${presLines(s).extra.length} more</span></button>
+          <div class="lines hidden" style="font-family:Nunito;font-weight:700;font-size:16px;line-height:1.45;color:#556;margin-top:6px;max-height:30vh;overflow:auto">${presLines(s).extra.map(esc).join('<br>')}</div>`:''}</div>
       </div>
       <p class="ko" style="text-align:center;color:var(--sub);font-size:16px;margin:10px 0 0">친구들 반응<span class="en">Friends' reactions</span><b style="font-family:Nunito;font-size:20px;color:var(--ink)">Me, too! · Good luck! · You can do it!</b></p>
     </div>
@@ -1607,7 +1634,7 @@ function openSettings(){
     <div class="row"><input id="numsTxt" value="${esc(compress(numsCache[TC]||[]))}" style="flex:1"><button class="btn" id="saveNumsBtn">${B('저장','Save')}</button></div>
     <h3 style="font-size:20px;margin-top:20px">${B('제출한 학생','Submissions')}</h3><p class="ko" style="color:var(--sub);margin:2px 0 6px;font-size:14px">${B('✏️ 글 고치기로 학생 문장을 직접 고치거나 지울 수 있어요. 삭제하면 그 학생의 글·오너먼트·하트가 모두 지워져요.','Edit or delete a student\'s sentences.')}</p>
     <table><tr><th>${B('번호','No.')}</th><th>${B('오너먼트','Ornaments')}</th><th>${B('발표','Presented')}</th><th></th></tr>
-    ${TREE.map(s=>`<tr><td>${s.no}</td><td>🎁 ${collected(s.new,s.bonus)}</td><td>${s.presented?'✔':''}</td><td style="text-align:right"><button class="btn gold small" data-act="edit" data-id="${s.id}" data-no="${s.no}">${B('✏️ 글 고치기','Edit')}</button> <button class="btn ghost small" data-act="pin" data-id="${s.id}" data-no="${s.no}">${B('PIN 재설정','Reset PIN')}</button> <button class="btn ghost small" data-act="close" data-id="${s.id}">${B('발표 취소','Undo presented')}</button> <button class="btn red small" data-act="delete" data-id="${s.id}" data-no="${s.no}">${B('삭제','Delete')}</button></td></tr>`).join('')||`<tr><td colspan="4">${B('아직 없어요.','None yet.')}</td></tr>`}
+    ${TREE.map(s=>`<tr><td>${s.no}</td><td>🎁 ${collected(s.new,s.bonus)}</td><td>${s.presented?'✔':''}</td><td style="text-align:right"><button class="btn gold small" data-act="edit" data-id="${s.id}" data-no="${s.no}">${B('✏️ 글 고치기','Edit')}</button> <button class="btn ghost small" data-act="no" data-id="${s.id}" data-no="${s.no}">${B('🔢 번호 바꾸기','Change No.')}</button> <button class="btn ghost small" data-act="pin" data-id="${s.id}" data-no="${s.no}">${B('PIN 재설정','Reset PIN')}</button> <button class="btn ghost small" data-act="close" data-id="${s.id}">${B('발표 취소','Undo presented')}</button> <button class="btn red small" data-act="delete" data-id="${s.id}" data-no="${s.no}">${B('삭제','Delete')}</button></td></tr>`).join('')||`<tr><td colspan="4">${B('아직 없어요.','None yet.')}</td></tr>`}
     </table>
     <h3 style="font-size:20px;margin-top:20px">${B('반 전체','Whole class')}</h3>
     <div class="row"><button class="btn ghost" id="closeAllBtn">${B('발표 기록 모두 초기화','Reset all presentations')}</button><button class="btn red" id="delAllBtn">${B('이 반 글 모두 삭제','Delete all in this class')}</button></div>
@@ -1616,7 +1643,7 @@ function openSettings(){
   </div>`;
   $('mx').onclick=()=>$('modal').classList.add('hidden');$('saveNumsBtn').onclick=saveNums;$('pwBtn').onclick=changePw;
   $('closeAllBtn').onclick=()=>resetCls('close_all');$('delAllBtn').onclick=()=>resetCls('delete_all');
-  $('modalBox').querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>{const id=+b.dataset.id,no=b.dataset.no;if(b.dataset.act==='edit')editStudent(id);else if(b.dataset.act==='pin')resetPin(id,no);else if(b.dataset.act==='delete')delOne(id,no);else tAct(id,'close')});
+  $('modalBox').querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>{const id=+b.dataset.id,no=b.dataset.no;if(b.dataset.act==='edit')editStudent(id);else if(b.dataset.act==='no')changeNo(id,no);else if(b.dataset.act==='pin')resetPin(id,no);else if(b.dataset.act==='delete')delOne(id,no);else tAct(id,'close')});
   $('modal').classList.remove('hidden');
 }
 async function saveNums(){const a=parseNums($('numsTxt').value);try{await rpc('wt_set_numbers',{p_pw:TPW,p_class:TC,p_numbers:a});numsCache[TC]=a;toast(`${a.length}명 번호를 저장했어요.`,`Saved ${a.length} numbers.`);renderBoard()}catch(e){errToast(e)}}
@@ -1640,6 +1667,12 @@ function editStudent(id){
     $('modal').classList.remove('hidden')};
   const sync=()=>document.querySelectorAll('.edL').forEach(i=>L[+i.dataset.i]=i.value);
   draw();
+}
+async function changeNo(id,no){
+  const v=await ask(`${GRADE}-${TC} ${no}번 → 바꿀 번호 (반도 바꾸려면 "2-7"처럼)`,`New number (or class-number like 2-7)`,{input:true,pw:false,okKo:'바꾸기',okEn:'Change',free:true});if(!v)return;
+  const m=v.replace(/\s/g,'').match(/^(?:(\d)[-.](\d{1,2})|(\d{1,2}))$/);if(!m)return toast('번호를 숫자로 써 주세요. 예: 7 또는 2-7','Type a number like 7 or 2-7.');
+  const c=m[1]?+m[1]:TC,n=+(m[2]||m[3]);if(c<1||c>CLASSES||n<1||n>99)return toast('반·번호를 확인해 주세요.','Check the class and number.');
+  try{await rpc('wt_change_no',{p_pw:TPW,p_id:id,p_class:c,p_no:n});await loadTree(true);openSettings();toast(`${no}번 → ${c!==TC?`${GRADE}-${c}반 `:''}${n}번으로 바꿨어요. 학생은 새 번호와 같은 PIN으로 들어가요.`,'Number changed.')}catch(e){errToast(e)}
 }
 async function delOne(id,no){if(await ask(`${no}번 학생 글을 삭제할까요? 되돌릴 수 없어요.`,`Delete No. ${no}? This can't be undone.`,{okKo:'삭제',okEn:'Delete',danger:true}))tAct(id,'delete')}
 async function resetCls(mode){const del=mode==='delete_all';
