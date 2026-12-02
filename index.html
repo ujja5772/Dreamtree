@@ -90,10 +90,11 @@ input.okk{border-color:#8fd0ad}input.warn{border-color:#f0c264}
 body.helper-open #swrite .wrap{padding-right:360px}
 #helper .hd{padding:12px 14px;border-bottom:2px solid var(--line)}
 #helper .hd h3{font-size:22px}
-#helper .cats{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
-#helper .cat{background:#fff;border:2px solid var(--line);font-size:13px;padding:4px 8px;border-radius:999px;color:var(--ink);font-family:'Jua';font-weight:400}
+#helper .cats{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px;max-height:30vh;overflow-y:auto}
+#helper .cat{background:#fff;border:2px solid var(--line);font-size:13px;padding:3px 8px;border-radius:999px;color:var(--ink);font-family:'Jua';font-weight:400}
 #helper .cat.on{background:var(--green);border-color:var(--green);color:#fff}
-#helper .list{overflow:auto;flex:1;padding:8px 10px}
+#helper .list{overflow:auto;flex:1;min-height:40vh;padding:8px 10px}
+@media (max-height:820px){#helper .hd{padding:8px 12px}#helper .hd h3{font-size:18px}#helper .tip{display:none}#helper .cat{font-size:12px;padding:2px 7px}}
 .witem{display:block;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:10px;padding:7px 10px;margin-bottom:6px;color:var(--ink);font-weight:600}
 .witem{cursor:default;user-select:none}
 .witem .k{font-family:'Jua';font-size:15px;font-weight:400}
@@ -921,7 +922,7 @@ function closeHelper(){$('helper').classList.add('hidden');document.body.classLi
 function toggleHelper(){const open=$('helper').classList.contains('hidden');if(!open)return closeHelper();$('helper').classList.remove('hidden');document.body.classList.add('helper-open');renderHelper();$('hq').focus()}
 function renderHelper(){
   const V=window.VOCAB||{};
-  $('hcats').innerHTML=`<button class="cat ${hcat==='all'?'on':''}" data-c="all">전체 All</button>`+Object.entries(V).map(([k,v])=>`<button class="cat ${hcat===k?'on':''}" data-c="${k}">${v.ko} ${v.en}</button>`).join('');
+  $('hcats').innerHTML=`<button class="cat ${hcat==='all'?'on':''}" data-c="all">전체 All</button>`+Object.entries(V).map(([k,v])=>`<button class="cat ${hcat===k?'on':''}" data-c="${k}" title="${esc(v.en)}">${v.ko}</button>`).join('');
   $('hcats').querySelectorAll('.cat').forEach(b=>b.onclick=()=>{hcat=b.dataset.c;renderHelper()});
   const q=$('hq').value.trim().toLowerCase();
   let items=[];for(const [k,v] of Object.entries(V)){if(hcat!=='all'&&hcat!==k)continue;v.items.forEach(it=>{const [ko,base,past]=it.split('|');items.push({ko,base,past:past||base})})}
