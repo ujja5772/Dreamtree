@@ -642,7 +642,7 @@ img.santaFly{position:fixed;top:14%;left:-40%;width:min(520px,60vw);z-index:90;a
     <div class="count" id="countBox"></div>
     <div class="missing" id="missingBox"></div>
     <button class="btn red" onclick="randomPick()" style="font-size:19px;padding:12px">🎲 랜덤 뽑기<span class="en">Random pick</span></button>
-    <button class="btn" style="background:#5b5bd6;font-size:17px;padding:10px" onclick="surpriseQuiz()">⚡ 깜짝 퀴즈<span class="en">Pop quiz · from presented friends</span></button>
+    <button class="btn" style="background:#5b5bd6;font-size:17px;padding:10px" onclick="surpriseQuiz()">⚡ 깜짝 퀴즈<span class="en">Auto · or tap for more</span></button>
     <div class="ko" style="font-size:15px">번호로 부르기<span class="en">Call by number</span></div>
     <div class="nchips" id="nchips"></div>
     <button class="btn ghost" onclick="toggleNames()" id="nameBtn"></button>
@@ -1603,7 +1603,8 @@ function makeQuiz(){
   const own=P.map(s=>({s,L:presLines(s).main.map(bareL)}));
   const all=own.flatMap(o=>o.L.map(l=>({no:o.s.no,l,k:norm(l)})));
   const uniq=all.filter(a=>all.filter(b=>b.k===a.k).length===1);if(!uniq.length)return null;
-  const t=uniq[Math.floor(Math.random()*uniq.length)];
+  const qd=ls.get(qdKey())||[],fresh=uniq.filter(a=>!qd.includes(a.no)),pickFrom=fresh.length?fresh:uniq;
+  const t=pickFrom[Math.floor(Math.random()*pickFrom.length)];ls.set(qdKey(),[...new Set([...qd,t.no])]);
   if(Math.random()<.55||P.length<2){ // 누가? → 번호 고르기
     const others=shuf(P.filter(s=>s.no!==t.no).map(s=>s.no)).slice(0,3);
     return {q:whoQ(t.l),ko:'누구의 꿈일까요?',opts:shuf([t.no,...others]).map(n=>({t:`${n}번`,ok:n===t.no})),ans:`${t.no}번`,line:t.l}}
@@ -1612,15 +1613,19 @@ function makeQuiz(){
   if(wrong.length<2)return {q:whoQ(t.l),ko:'누구의 꿈일까요?',opts:shuf(P.map(s=>s.no)).slice(0,4).map(n=>({t:`${n}번`,ok:n===t.no})),ans:`${t.no}번`,line:t.l};
   return {q:`What does No. ${t.no} want to do?`,ko:`${t.no}번 친구가 하고 싶은 일은?`,opts:shuf([t,...wrong]).map(a=>({t:a.l,ok:a.k===t.k})),ans:t.l,line:t.l};
 }
-const QMAX=10,qzKey=()=>`wt_quiz_${TC}`;
-function surpriseQuiz(){
+const QMAX=10,qzKey=()=>`wt_quiz_${TC}`,qdKey=()=>`wt_quizzed_${TC}`;
+// 4명 발표가 끝날 때마다 2문제, 마지막 발표자가 끝나면 남은 문제를 모두
+function quizTarget(){const N=pool().length,p=pool().filter(x=>x.presented).length;if(N<2||p<2)return 0;if(p>=N)return QMAX;return Math.min(QMAX,Math.floor(p/4)*2)}
+function autoQuiz(){const due=quizTarget(),done=+(ls.get(qzKey())||0);if(due>done)surpriseQuiz(due)}
+function surpriseQuiz(until){
   let QZ=+(ls.get(qzKey())||0);
-  if(QZ>=QMAX){ask(`${GRADE}-${TC}반 깜짝 퀴즈 ${QMAX}문제가 끝났어요. 처음부터 다시 낼까요?`,'All 10 done. Start again from 1?',{okKo:'1번부터 다시',okEn:'Restart'}).then(ok=>{if(ok){ls.set(qzKey(),0);surpriseQuiz()}});return}
+  if(typeof until!=='number')until=null;
+  if(QZ>=QMAX){ask(`${GRADE}-${TC}반 깜짝 퀴즈 ${QMAX}문제가 끝났어요. 처음부터 다시 낼까요?`,'All 10 done. Start again from 1?',{okKo:'1번부터 다시',okEn:'Restart'}).then(ok=>{if(ok){ls.set(qzKey(),0);ls.set(qdKey(),[]);surpriseQuiz()}});return}
   const z=makeQuiz();if(!z)return toast('발표를 마친 친구가 2명 이상이어야 퀴즈를 낼 수 있어요.','Need 2+ presented friends.');
   QZ++;ls.set(qzKey(),QZ);const L='ABCD';
   $('modalBox').className='box ornBox quizBox';
   $('modalBox').innerHTML=`<button class="x" id="mx">✕</button>
-    <div class="qzHead">⚡ 깜짝 퀴즈 ${QZ} / ${QMAX}<span class="en">Pop Quiz · Question ${QZ}</span></div>
+    <div class="qzHead">⚡ 깜짝 퀴즈 ${QZ} / ${QMAX}<span class="en">Pop Quiz · Question ${QZ}${until?' · auto':''}</span></div>
     <div class="qzQ">${esc(z.q)}<span class="ko">${esc(z.ko)}</span></div>
     <div class="qzOpts ${z.opts[0].t.length>8?'long':''}">${z.opts.map((o,i)=>`<div class="qzO" data-ok="${o.ok?1:0}"><b>${L[i]}</b>${esc(o.t)}</div>`).join('')}</div>
     <div class="modal-actions"><button class="btn gold" id="qzShow">${B('🔍 정답 보기','Show answer')}</button><button class="btn" id="qzNext" style="background:#5b5bd6">${B('⚡ 다음 문제','Next')}</button><button class="btn ghost" id="qzEnd">${B('발표로 돌아가기','Back')}</button></div>
@@ -1628,7 +1633,9 @@ function surpriseQuiz(){
   $('modal').classList.remove('hidden');
   $('mx').onclick=$('qzEnd').onclick=()=>{$('modal').classList.add('hidden');$('modalBox').className='box'};
   $('qzShow').onclick=()=>{document.querySelectorAll('.qzO').forEach(o=>o.classList.add(o.dataset.ok==='1'?'right':'dim'))};
-  $('qzNext').onclick=surpriseQuiz;if(QZ>=QMAX){$('qzNext').innerHTML=B('🏁 끝! 채점해요','Done!');$('qzNext').onclick=()=>{$('modal').classList.add('hidden');$('modalBox').className='box';toast(`🏁 ${QMAX}문제 끝! 다 맞힌 친구는 ❤️ 하트포인트!`,'All done! Perfect score gets a heart point!')}}
+  $('qzNext').onclick=()=>surpriseQuiz(until);
+  if(until&&QZ>=until&&QZ<QMAX){$('qzNext').innerHTML=B('▶ 발표 계속하기','Back to presentations');$('qzNext').onclick=()=>{$('modal').classList.add('hidden');$('modalBox').className='box'}}
+  if(QZ>=QMAX){$('qzNext').innerHTML=B('🏁 끝! 채점해요','Done!');$('qzNext').onclick=()=>{$('modal').classList.add('hidden');$('modalBox').className='box';toast(`🏁 ${QMAX}문제 끝! 다 맞힌 친구는 ❤️ 하트포인트!`,'All done! Perfect score gets a heart point!')}}
 }
 function whoQ(line){const m=(line||'').match(/^I\s+(?:really\s+)?want\s+to\s+(.+?)[.!?]*$/i);return m?`Who wants to ${m[1]}?`:'Who wrote this?'}
 function randomPick(){
@@ -1669,7 +1676,7 @@ function openOrn(id,fromEl){
   $('mx').onclick=closeOrn;
   $('orev').onclick=()=>{$('modalBox').querySelector('.bigOrn').classList.add('hidden');$('ornWho').classList.remove('hidden');$('orev').classList.add('hidden');$('odone').classList.remove('hidden');
     if(!s.opened){s.opened=true;rpc('wt_teacher_action',{p_pw:TPW,p_id:id,p_action:'open'}).catch(()=>{})}};
-  $('odone').onclick=async()=>{try{const act=s.presented?'unpresent':'presented';await rpc('wt_teacher_action',{p_pw:TPW,p_id:id,p_action:act});s.presented=!s.presented;closeOrn();if(s.presented){const pc=pool().filter(x=>x.presented).length;if(pc>=4&&pc%4===0&&pc<pool().length)toast(`👏 ${pc}명 발표 완료! ⚡ 깜짝 퀴즈 타이밍이에요`,'Time for a pop quiz!');else toast('👏 잘했어요!','Great job!')}}catch(e){errToast(e)}};
+  $('odone').onclick=async()=>{try{const act=s.presented?'unpresent':'presented';await rpc('wt_teacher_action',{p_pw:TPW,p_id:id,p_action:act});s.presented=!s.presented;closeOrn();if(s.presented){toast('👏 잘했어요!','Great job!');if(quizTarget()>+(ls.get(qzKey())||0))setTimeout(()=>{toast('⚡ 깜짝 퀴즈!','Pop quiz!');autoQuiz()},1300)}}catch(e){errToast(e)}};
 }
 function closeOrn(){$('modal').classList.add('hidden');$('modalBox').className='box';renderBoard()}
 $('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeOrn()});
